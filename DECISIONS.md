@@ -281,3 +281,10 @@ Options: (1) keep them; (2) remove both.
 Chosen: (2), the maintainer's choice. The working rules for coding agents stay with the suite's plan, outside this repository. Twin entry: D-26 in the oxidation repo.
 Consequence: README layout and the ruff exclude no longer list `.agent/`; specs that cited `CLAUDE.md` now cite the README or Vol I ch01. Earlier DECISIONS and CHANGELOG entries that name those files are left as written.
 Register: none.
+
+## D-37 implant: Gibbons cells, ion masses, atomic mass constant and boron nuclear stopping taken from print
+Context: the A2 audit and R2 report (tcad-plan research/1203, 2026-12-04) found 18 last-digit misreads in the Gibbons range tables, ion masses that were not the sheet values their comment named, a CODATA 2018 atomic mass constant, and two different stand-ins for boron nuclear stopping.
+Options: ion masses A keep modern atomic weights and relabel them, B use the sheet header values. Boron stopping A keep a stand-in, B use the sheet value.
+Chosen: B and B, so every number traces to a page that was read. All 18 cells, the four masses and 31.45 keV/um were read on the sheet page images (PDF p.2, p.4, p.6, p.24), and the atomic mass constant on the CODATA 2022 card, on 2026-12-05. The elementary charge copy in `electrical.py` (1.602e-19) is left for the next version: the effect is 0.01 % and it would move a spec benchmark.
+Consequence: the boron amorphization dose at 100 keV is 1.6e15 cm^-2 (was 3.4e15 in Figure 8 and 2.1e15 in the damage self-test). Table moments move by up to 2.6 % (arsenic Rp at 20 keV). Stopping times move by under 0.1 %. Figures 4 and 8 redrawn. The D-35 disputes on the Gibbons cells are closed; the other three stay.
+Register: proposed C-50 (Gibbons misreads) and C-53 (ion-mass label) can be marked settled; not edited here.

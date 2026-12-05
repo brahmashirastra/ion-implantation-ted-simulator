@@ -86,7 +86,7 @@ axes 1: title='' xlabel='Depth $x$ (nm)' ylabel='Concentration $C$ (cm$^{-3}$)' 
   xlim: 0 750
   ylim: 1e+16 3e+20
   line '90 keV, $\\gamma = -1.05$' n=4001 x[0, 750] y[0, 6.63754e+19] sum_y=5.33337e+22
-  line '100 keV, $\\gamma = -1.11$' n=4001 x[0, 750] y[0, 6.3756e+19] sum_y=5.33336e+22
+  line '100 keV, $\\gamma = -1.11$' n=4001 x[0, 750] y[0, 6.40217e+19] sum_y=5.33336e+22
   label: (b)
 == fig05_trim_measurements.png
 caption: Local TRIM runs. (a) Table 8.1 range run below its 10 keV floor, as a ratio to TRIM; (b) the same for the straggle; (c) the one estimated moment, the kurtosis, against measurement; the percentages are how far eq 11 reads above each measured value.
@@ -158,26 +158,26 @@ axes 1: title='' xlabel='Normalized depth $z/R_p$' ylabel='Lateral straggle $\\s
   label: (b)
 == fig08_damage.png
 caption: Implant damage. (a) Amorphization threshold at 100 keV against the 5e13 cm^-2 of the section 8.9 example; (b) timeline of the stages: stopping time, eq 8.33, at 10, 100 and 200 keV, then cascade recombination and the anneal.
-source: ICF eqs 8.33-8.34, section 8.8 timescales; nuclear stopping from the Gibbons sheets at 100 keV (boron 1/25 of phosphorus, order stated); ranges ICF Table 8.1. Computed by damage.py.
+source: ICF eqs 8.33-8.34, section 8.8 timescales; nuclear stopping from the Gibbons sheets at 100 keV (boron 31.45 keV/um); ranges ICF Table 8.1. Computed by damage.py.
 axes 0: title='' xlabel='' ylabel='Dose $Q$ (cm$^{-2}$)' xscale=linear yscale=log
   ylim: 8e+12 2e+16
   line 'section 8.9 example dose' n=2 x[0, 1] y[5e+13, 5e+13] sum_y=1e+14
-  label: $3.4\times 10^{15}$
+  label: $1.6\times 10^{15}$
   label: $1.3\times 10^{14}$
   label: $3.5\times 10^{13}$
   label: (a)
 axes 1: title='' xlabel='Time $t$ (s)' ylabel='' xscale=log yscale=linear
   xlim: 1e-14 10000
   ylim: -0.7 2.7
-  line 'boron' n=1 x[1.12977e-13, 1.12977e-13] y[2.25, 2.25] sum_y=2.25
-  line n=1 x[2.23573e-13, 2.23573e-13] y[2.25, 2.25] sum_y=2.25
-  line n=1 x[2.71851e-13, 2.71851e-13] y[2.25, 2.25] sum_y=2.25
+  line 'boron' n=1 x[1.12931e-13, 1.12931e-13] y[2.25, 2.25] sum_y=2.25
+  line n=1 x[2.23482e-13, 2.23482e-13] y[2.25, 2.25] sum_y=2.25
+  line n=1 x[2.7174e-13, 2.7174e-13] y[2.25, 2.25] sum_y=2.25
   line 'phosphorus' n=1 x[7.97271e-14, 7.97271e-14] y[2, 2] sum_y=2
   line n=1 x[1.609e-13, 1.609e-13] y[2, 2] sum_y=2
   line n=1 x[2.05151e-13, 2.05151e-13] y[2, 2] sum_y=2
-  line 'arsenic' n=1 x[5.23406e-14, 5.23406e-14] y[1.75, 1.75] sum_y=1.75
-  line n=1 x[1.36353e-13, 1.36353e-13] y[1.75, 1.75] sum_y=1.75
-  line n=1 x[1.85309e-13, 1.85309e-13] y[1.75, 1.75] sum_y=1.75
+  line 'arsenic' n=1 x[5.23678e-14, 5.23678e-14] y[1.75, 1.75] sum_y=1.75
+  line n=1 x[1.36424e-13, 1.36424e-13] y[1.75, 1.75] sum_y=1.75
+  line n=1 x[1.85405e-13, 1.85405e-13] y[1.75, 1.75] sum_y=1.75
   line n=2 x[1, 1000] y[0, 0] sum_y=0
   line n=1 x[1e-11, 1e-11] y[1, 1] sum_y=1
   label: 0.052 to 0.27 ps

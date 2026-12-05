@@ -993,10 +993,6 @@ records:
     /1: imp.gibbons.As.20keV.dRp
     /2: imp.gibbons.As.20keV.gamma
   uncertainty: *id001
-  dispute: &id004
-    register: proposed C-50 (A2 audit 2026-12-04)
-    note: 'A2 audit 2026-12-04, research thread confirming (two readers, A2-literals cell table; R2 rows gibbons1975_si_sheets):
-      last-digit misread against the Gibbons sheet; code value not changed'
   source:
     key: gibbons1975
     citation: 'Gibbons, James F.; Johnson, William S.; Mylroie, Steven W., Projected Range Statistics: Semiconductors and
@@ -1016,6 +1012,7 @@ records:
     ref: VP1201c
     method: page image, tcad-plan vol1/VERIFY_REPORT.md row or constants/verify_pass_*.md pass (registry row imp.gibbons.As.20keV.Rp
       .. imp.gibbons.As.20keV.gamma)
+  notes: 'Rp corrected to the sheet value, page image viewed 2026-12-05 (D-37)'
 - site: range_tables.py#GIBBONS_LSS/arsenic/30
   quantity: 'Gibbons LSS arsenic in Si, 30 keV: Rp (um), dRp (um), gamma'
   code_units: *id003
@@ -1055,7 +1052,7 @@ records:
     transcribed_from: range_tables.py transcription of the sheet (not re-read in R1); cells /0 from the A2 audit report cell
       table, page image read by the audit
   uncertainty: *id001
-  dispute: *id004
+  notes: 'Rp corrected to the sheet value, page image viewed 2026-12-05 (D-37)'
 - site: range_tables.py#GIBBONS_LSS/arsenic/50
   quantity: 'Gibbons LSS arsenic in Si, 50 keV: Rp (um), dRp (um), gamma'
   code_units: *id003
@@ -1282,7 +1279,7 @@ records:
     transcribed_from: range_tables.py transcription of the sheet (not re-read in R1); cells /0 from the A2 audit report cell
       table, page image read by the audit
   uncertainty: *id001
-  dispute: *id004
+  notes: 'Rp corrected to the sheet value, page image viewed 2026-12-05 (D-37)'
 - site: range_tables.py#GIBBONS_LSS/arsenic/500
   quantity: 'Gibbons LSS arsenic in Si, 500 keV: Rp (um), dRp (um), gamma'
   code_units: *id003
@@ -1322,7 +1319,7 @@ records:
     transcribed_from: range_tables.py transcription of the sheet (not re-read in R1); cells /1 from the A2 audit report cell
       table, page image read by the audit
   uncertainty: *id001
-  dispute: *id004
+  notes: 'dRp corrected to the sheet value, page image viewed 2026-12-05 (D-37)'
 - site: range_tables.py#GIBBONS_LSS/phosphorus/10
   quantity: 'Gibbons LSS phosphorus in Si, 10 keV: Rp (um), dRp (um), gamma'
   code_units: *id003
@@ -1736,7 +1733,7 @@ records:
     transcribed_from: range_tables.py transcription of the sheet (not re-read in R1); cells /0 from the A2 audit report cell
       table, page image read by the audit
   uncertainty: *id001
-  dispute: *id004
+  notes: 'Rp corrected to the sheet value, page image viewed 2026-12-05 (D-37)'
 - site: range_tables.py#GIBBONS_LSS/phosphorus/220
   quantity: 'Gibbons LSS phosphorus in Si, 220 keV: Rp (um), dRp (um), gamma'
   code_units: *id003
@@ -1757,7 +1754,7 @@ records:
     transcribed_from: range_tables.py transcription of the sheet (not re-read in R1); cells /0 from the A2 audit report cell
       table, page image read by the audit
   uncertainty: *id001
-  dispute: *id004
+  notes: 'Rp corrected to the sheet value, page image viewed 2026-12-05 (D-37)'
 - site: range_tables.py#GIBBONS_LSS/phosphorus/240
   quantity: 'Gibbons LSS phosphorus in Si, 240 keV: Rp (um), dRp (um), gamma'
   code_units: *id003
@@ -2006,7 +2003,7 @@ records:
     transcribed_from: range_tables.py transcription of the sheet (not re-read in R1); cells /0 from the A2 audit report cell
       table, page image read by the audit
   uncertainty: *id001
-  dispute: *id004
+  notes: 'Rp corrected to the sheet value, page image viewed 2026-12-05 (D-37)'
 - site: range_tables.py#GIBBONS_LSS/phosphorus/500
   quantity: 'Gibbons LSS phosphorus in Si, 500 keV: Rp (um), dRp (um), gamma'
   code_units: *id003
@@ -2236,7 +2233,7 @@ records:
     transcribed_from: range_tables.py transcription of the sheet (not re-read in R1); cells /0 from the A2 audit report cell
       table, page image read by the audit
   uncertainty: *id001
-  dispute: *id004
+  notes: 'Rp corrected to the sheet value, page image viewed 2026-12-05 (D-37)'
 - site: range_tables.py#GIBBONS_LSS/antimony/20
   quantity: 'Gibbons LSS antimony in Si, 20 keV: Rp (um), dRp (um), gamma'
   code_units: *id003
@@ -2368,7 +2365,7 @@ records:
     transcribed_from: range_tables.py transcription of the sheet (not re-read in R1); cells /0 from the A2 audit report cell
       table, page image read by the audit
   uncertainty: *id001
-  dispute: *id004
+  notes: 'Rp corrected to the sheet value, page image viewed 2026-12-05 (D-37)'
 - site: range_tables.py#GIBBONS_LSS/antimony/80
   quantity: 'Gibbons LSS antimony in Si, 80 keV: Rp (um), dRp (um), gamma'
   code_units: *id003
@@ -2473,7 +2470,7 @@ records:
     transcribed_from: range_tables.py transcription of the sheet (not re-read in R1); cells /0 from the A2 audit report cell
       table, page image read by the audit
   uncertainty: *id001
-  dispute: *id004
+  notes: 'Rp corrected to the sheet value, page image viewed 2026-12-05 (D-37)'
 - site: range_tables.py#GIBBONS_LSS/antimony/130
   quantity: 'Gibbons LSS antimony in Si, 130 keV: Rp (um), dRp (um), gamma'
   code_units: *id003
@@ -2559,7 +2556,7 @@ records:
     transcribed_from: range_tables.py transcription of the sheet (not re-read in R1); cells /0 from the A2 audit report cell
       table, page image read by the audit
   uncertainty: *id001
-  dispute: *id004
+  notes: 'Rp corrected to the sheet value, page image viewed 2026-12-05 (D-37)'
 - site: range_tables.py#GIBBONS_LSS/antimony/170
   quantity: 'Gibbons LSS antimony in Si, 170 keV: Rp (um), dRp (um), gamma'
   code_units: *id003
@@ -2808,7 +2805,7 @@ records:
     transcribed_from: range_tables.py transcription of the sheet (not re-read in R1); cells /0 from the A2 audit report cell
       table, page image read by the audit
   uncertainty: *id001
-  dispute: *id004
+  notes: 'Rp corrected to the sheet value, page image viewed 2026-12-05 (D-37)'
 - site: range_tables.py#GIBBONS_LSS/antimony/400
   quantity: 'Gibbons LSS antimony in Si, 400 keV: Rp (um), dRp (um), gamma'
   code_units: *id003
@@ -2829,7 +2826,7 @@ records:
     transcribed_from: range_tables.py transcription of the sheet (not re-read in R1); cells /0 from the A2 audit report cell
       table, page image read by the audit
   uncertainty: *id001
-  dispute: *id004
+  notes: 'Rp corrected to the sheet value, page image viewed 2026-12-05 (D-37)'
 - site: range_tables.py#GIBBONS_LSS/antimony/420
   quantity: 'Gibbons LSS antimony in Si, 420 keV: Rp (um), dRp (um), gamma'
   code_units: *id003
@@ -2983,7 +2980,7 @@ records:
     transcribed_from: range_tables.py transcription of the sheet (not re-read in R1); cells /0 from the A2 audit report cell
       table, page image read by the audit
   uncertainty: *id001
-  dispute: *id004
+  notes: 'Rp corrected to the sheet value, page image viewed 2026-12-05 (D-37)'
 - site: range_tables.py#GIBBONS_LSS/antimony/700
   quantity: 'Gibbons LSS antimony in Si, 700 keV: Rp (um), dRp (um), gamma'
   code_units: *id003
@@ -3023,7 +3020,7 @@ records:
     transcribed_from: range_tables.py transcription of the sheet (not re-read in R1); cells /0 from the A2 audit report cell
       table, page image read by the audit
   uncertainty: *id001
-  dispute: *id004
+  notes: 'Rp corrected to the sheet value, page image viewed 2026-12-05 (D-37)'
 - site: range_tables.py#GIBBONS_LSS/antimony/800
   quantity: 'Gibbons LSS antimony in Si, 800 keV: Rp (um), dRp (um), gamma'
   code_units: *id003
@@ -3101,7 +3098,7 @@ records:
     transcribed_from: range_tables.py transcription of the sheet (not re-read in R1); cells /0 from the A2 audit report cell
       table, page image read by the audit
   uncertainty: *id001
-  dispute: *id004
+  notes: 'Rp corrected to the sheet value, page image viewed 2026-12-05 (D-37)'
 - site: range_tables.py#GIBBONS_LSS/antimony/1000
   quantity: 'Gibbons LSS antimony in Si, 1000 keV: Rp (um), dRp (um), gamma'
   code_units: *id003
@@ -3316,7 +3313,6 @@ records:
     /1: imp.gibbons.B.100keV.dRp
     /2: imp.gibbons.B.100keV.gamma
   uncertainty: *id001
-  dispute: *id004
   source:
     key: gibbons1975
     citation: 'Gibbons, James F.; Johnson, William S.; Mylroie, Steven W., Projected Range Statistics: Semiconductors and
@@ -3336,6 +3332,7 @@ records:
     ref: VP1201c
     method: page image, tcad-plan vol1/VERIFY_REPORT.md row or constants/verify_pass_*.md pass (registry row imp.gibbons.B.100keV.Rp
       .. imp.gibbons.B.100keV.gamma)
+  notes: 'dRp corrected to the sheet value, page image viewed 2026-12-05 (D-37)'
 - site: range_tables.py#GIBBONS_LSS/boron/120
   quantity: 'Gibbons LSS boron in Si, 120 keV: Rp (um), dRp (um), gamma'
   code_units: *id003
@@ -3356,7 +3353,7 @@ records:
     transcribed_from: range_tables.py transcription of the sheet (not re-read in R1); cells /2 from the A2 audit report cell
       table, page image read by the audit
   uncertainty: *id001
-  dispute: *id004
+  notes: 'gamma corrected to the sheet value, page image viewed 2026-12-05 (D-37)'
 - site: range_tables.py#GIBBONS_LSS/boron/140
   quantity: 'Gibbons LSS boron in Si, 140 keV: Rp (um), dRp (um), gamma'
   code_units: *id003
@@ -5162,16 +5159,60 @@ records:
   verified_by:
     ref: VP1202
     method: page image, tcad-plan vol1/VERIFY_REPORT.md row or constants/verify_pass_*.md pass (registry row fund.q.C)
-- site: damage.py#ION_MASS_AMU
-  quantity: ion masses for eq 8.33
-  code_units: u
-  status: second-hand
+- site: damage.py#U_KG
+  quantity: atomic mass constant (eq 8.33)
+  code_units: kg
+  status: verified in print
+  source:
+    key: codata2022
+    citation: 'National Institute of Standards; Technology, CODATA Recommended Values of the Fundamental Physical Constants:
+      2022,  (2024)'
+    page_pdf: 1
+    locator: 'NIST SP 961 (May 2024) CODATA 2022 card: m_u 1.660 539 068 92(52) x 10^-27 kg'
+  printed:
+    text: '1.66053906892e-27'
+    units: kg
+    transcribed_from: codata2022 PDF p.1, page image viewed 2026-12-05
+  verified_by:
+    ref: ready-2026-12-05
+    method: page image viewed 2026-12-05
+  uncertainty:
+    status: stated
+    value: 5.2e-37
+    kind: standard
+    printed: '1.660 539 068 92(52) x 10^-27'
+- site: damage.py#NSN_B_100KEV_GIBBONS
+  quantity: boron 100 keV nuclear stopping, Gibbons boron sheet
+  code_units: keV/um
+  status: verified in print
   source:
     key: gibbons1975
-    locator: 'data sheet headers (code label): PDF p.6 (B), p.24 (P), p.4 (As), p.2 (Sb)'
+    page_pdf: 6
+    locator: LSS sheet B in Si, 100 KEV row, nuclear energy loss column
     citation: 'Gibbons, James F.; Johnson, William S.; Mylroie, Steven W., Projected Range Statistics: Semiconductors and
       Related Materials, Dowden, Hutchinson \& Ross (1975)'
     isbn: 0470297395
+  printed:
+    text: '0.3145E 02'
+    units: keV/um
+    transcribed_from: gibbons1975 PDF p.6, page image viewed 2026-12-05
+  verified_by:
+    ref: ready-2026-12-05
+    method: page image viewed 2026-12-05
+  uncertainty:
+    status: not_stated
+    checked: 'gibbons1975 PDF p.6 viewed 2026-12-05: no uncertainty on the sheet'
+- site: damage.py#ION_MASS_AMU
+  quantity: ion masses for eq 8.33
+  code_units: u
+  status: verified in print
+  source:
+    key: gibbons1975
+    locator: 'data sheet headers: PDF p.6 (B), p.24 (P), p.4 (As), p.2 (Sb)'
+    citation: 'Gibbons, James F.; Johnson, William S.; Mylroie, Steven W., Projected Range Statistics: Semiconductors and
+      Related Materials, Dowden, Hutchinson \& Ross (1975)'
+    isbn: 0470297395
+    page_pdf: 6
   printed:
     cells:
       /boron: '11.000'
@@ -5179,10 +5220,13 @@ records:
       /arsenic: '75.000'
       /antimony: '121.000'
     units: u
-    transcribed_from: A2 audit report (headers read on the page images by the audit)
-  notes: the code carries modern standard atomic weights (11.009, 30.974, 74.922, 121.76), not the Gibbons headers its comment
-    names; A2 audit M7, proposed C-53
-  uncertainty: *id001
+    transcribed_from: gibbons1975 sheet headers, page images viewed 2026-12-05
+  verified_by:
+    ref: ready-2026-12-05
+    method: page images viewed 2026-12-05
+  uncertainty:
+    status: not_stated
+    checked: 'gibbons1975 sheet headers viewed 2026-12-05: ion mass printed without uncertainty'
 - site: damage.py#E_CR_EV_CM3
   quantity: critical deposited energy density for amorphization (eq 8.34)
   code_units: eV/cm**3
