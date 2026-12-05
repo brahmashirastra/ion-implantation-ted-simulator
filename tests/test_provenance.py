@@ -73,14 +73,19 @@ def test_disputed_values_stay_failing():
             "DISPUTED ted_anneal.py#OED_S_QUOTED"} <= set(P.failure_keys(res))
 
 
-def test_gibbons_misreads_break_on_exactly_the_audited_cells():
-    # A2 audit (proposed C-50): 18 last-digit misreads; the code keeps its values until the register decides
-    res = P.check()
-    broken = {w for cat, w, _ in res.failures if cat == "BROKEN" and "#GIBBONS_LSS/" in w}
-    assert len(broken) == 18
-    assert "range_tables.py#GIBBONS_LSS/boron/100/1" in broken and "range_tables.py#GIBBONS_LSS/arsenic/20/0" in broken
-    disputed = {w for cat, w, _ in res.failures if cat == "DISPUTED" and "#GIBBONS_LSS/" in w}
-    assert {b.rsplit("/", 1)[0] for b in broken} == disputed
+def test_gibbons_cells_corrected_to_the_sheets():
+    # gibbons1975 silicon sheets, page images (PDF p.2 Sb, p.4 As, p.6 B, p.24 P); D-37
+    from implant_diffusion.range_tables import GIBBONS_LSS
+    rp = {"phosphorus": {200: 0.2539, 220: 0.2798, 480: 0.5959}, "arsenic": {20: 0.0159, 40: 0.0269, 200: 0.1114},
+          "antimony": {10: 0.0088, 70: 0.0347, 120: 0.0529, 160: 0.0669, 380: 0.1439, 400: 0.1510, 650: 0.2421,
+                       750: 0.2796, 950: 0.3559}}
+    for species, rows in rp.items():
+        for energy, value in rows.items():
+            assert GIBBONS_LSS[species][energy][0] == value, (species, energy)
+    assert GIBBONS_LSS["arsenic"][1000][1] == 0.1425
+    assert GIBBONS_LSS["boron"][100][1] == 0.0710
+    assert GIBBONS_LSS["boron"][120][2] == -1.220
+    assert not [w for cat, w, _ in P.check().failures if cat in ("BROKEN", "DISPUTED") and "#GIBBONS_LSS/" in w]
 
 
 @pytest.mark.parametrize("text,value", [("1.04 × 10^5", 1.04e5), ("6.57 x 10^10", 6.57e10), ("28,600", 28600.0),
