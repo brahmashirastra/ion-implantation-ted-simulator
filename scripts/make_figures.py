@@ -53,6 +53,7 @@ from fvm_reference import D_UM2_PER_S_IN_CM2_S, F8_T, f8_box, f8_faces_um, semi_
 from implant_diffusion import paperstyle as ps
 from implant_diffusion.damage import (
     NSN_AS_100KEV_GIBBONS,
+    NSN_B_100KEV_GIBBONS,
     NSN_P_100KEV_GIBBONS,
     amorphization_dose_cm2,
     stopping_time_s,
@@ -646,7 +647,7 @@ def fig07_lateral_sources():
 # ---------------------------------------------------------------- 3 damage
 def fig08_damage():
     fig, (ax, bx) = plt.subplots(1, 2, figsize=TWO)
-    nsn = {"boron": NSN_P_100KEV_GIBBONS / 25.0, "phosphorus": NSN_P_100KEV_GIBBONS,
+    nsn = {"boron": NSN_B_100KEV_GIBBONS, "phosphorus": NSN_P_100KEV_GIBBONS,
            "arsenic": NSN_AS_100KEV_GIBBONS}
     order = ["boron", "phosphorus", "arsenic"]
     used = 5e13
@@ -697,7 +698,7 @@ def fig08_damage():
             "example; (b) timeline of the stages: stopping time, eq 8.33, at 10, 100 and 200 keV, then cascade recombination "
             "and the anneal.",
             "ICF eqs 8.33-8.34, section 8.8 timescales; nuclear stopping from the Gibbons sheets at 100 keV "
-            "(boron 1/25 of phosphorus, order stated); ranges ICF Table 8.1. Computed by damage.py.")
+            "(boron 31.45 keV/um); ranges ICF Table 8.1. Computed by damage.py.")
     _save(fig, "fig08_damage.png")
 
 

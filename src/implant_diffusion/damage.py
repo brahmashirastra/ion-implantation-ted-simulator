@@ -51,16 +51,16 @@ PLANE_SPACING_NM = 0.25   # Inter-plane spacing, section 8.8
 
 # Physical constants, CODATA, for eq 8.33 only.
 Q_C = 1.602176634e-19          # Elementary charge, coulomb
-U_KG = 1.66053906660e-27       # Atomic mass unit, kilogram
+U_KG = 1.66053906892e-27       # Atomic mass unit, kilogram
 
 # Ion masses in atomic mass units. Chapters 7 and 8 print none, so
-# these come from the headers of the Gibbons data sheets, which state
-# ion and substrate mass for each species. The SRIM defaults agree.
+# these are the values in the headers of the Gibbons silicon data
+# sheets (PDF p.6 B, p.24 P, p.4 As, p.2 Sb).
 ION_MASS_AMU = {
-    "boron": 11.009,
+    "boron": 11.000,
     "phosphorus": 30.974,
-    "arsenic": 74.922,
-    "antimony": 121.76,
+    "arsenic": 75.000,
+    "antimony": 121.000,
 }
 
 # Critical deposited energy density for amorphization, eq 8.34,
@@ -88,6 +88,10 @@ NSN_AS_100KEV_GIBBONS = 1431.0       # keV/um, Gibbons data sheet
 # it is the implant the section 8.9 TED example uses, so it decides
 # whether that example is inside the eq 8.46 assumption.
 NSN_P_100KEV_GIBBONS = 372.2         # keV/um
+
+# Boron at 100 keV, Gibbons boron data sheet (PDF p.6), nuclear energy
+# loss column.
+NSN_B_100KEV_GIBBONS = 31.45         # keV/um
 
 
 def kinchin_pease(e_nuclear_ev):
@@ -273,13 +277,13 @@ def _selftest(check=lambda label: None):
 
     check("7")
     # Test 7: the light-ion statement under eq 8.34. Boron's nuclear
-    # stopping is about fifty times smaller than arsenic's, so the
-    # dose needed runs past 1e15, which is the text's own conclusion.
-    phi_b = amorphization_dose_cm2(NSN_AS_100KEV_FIG_8_19 / 50.0)
-    print(f"(7) boron, with nuclear stopping about 50 times smaller: "
-          f"{phi_b:.2e} cm^-2 (text: greater than 1e15)")
+    # stopping is far smaller than arsenic's, so the dose needed runs
+    # past 1e15, which is the text's own conclusion. The stopping is
+    # the Gibbons boron sheet value.
+    phi_b = amorphization_dose_cm2(NSN_B_100KEV_GIBBONS)
+    print(f"(7) boron, Gibbons nuclear stopping {NSN_B_100KEV_GIBBONS} "
+          f"keV/um: {phi_b:.2e} cm^-2 (text: greater than 1e15)")
     assert phi_b > 1e15
-    assert abs(phi_b / phi_as - 50.0) < 1e-9
 
     check("8")
     # Test 8: the threshold sorts the implants this project runs. The
@@ -290,7 +294,7 @@ def _selftest(check=lambda label: None):
              ("arsenic 100 keV, 1e13", 1e13,
               NSN_AS_100KEV_FIG_8_19),
              ("boron 100 keV, 5e13", 5e13,
-              NSN_AS_100KEV_FIG_8_19 / 50.0)]
+              NSN_B_100KEV_GIBBONS)]
     verdicts = [(name, is_amorphizing(d, s)) for name, d, s in cases]
     print("(8) against the threshold: " + ", ".join(
         f"{n} {'amorphizes' if v else 'does not'}"

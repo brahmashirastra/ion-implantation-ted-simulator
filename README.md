@@ -206,11 +206,11 @@ stopping time (eq 8.33).
 
 ![Damage](docs/figures/fig08_damage.png)
 
-**Figure 8.** (a) The dose that amorphizes silicon at 100 keV, 3.4e15 cm⁻² for boron, 1.3e14 for phosphorus and
+**Figure 8.** (a) The dose that amorphizes silicon at 100 keV, 1.6e15 cm⁻² for boron, 1.3e14 for phosphorus and
 3.5e13 for arsenic (eq 8.34), against the 5e13 cm⁻² of the section 8.9 example (dashed). (b) A timeline of the stages
 on a log time axis: the stopping time of eq 8.33 at 10, 100 and 200 keV (left to right in each species row), then
 the cascade recombination and the anneal timescales of section 8.8. Nuclear
-stopping comes from the Gibbons sheets at 100 keV (boron taken as 1/25 of phosphorus, the order the text states) and
+stopping comes from the Gibbons sheets at 100 keV (31.45 keV/um for boron) and
 the ranges from ICF Table 8.1. Computed by `damage.py`. [PDF](docs/figures/pdf/fig08_damage.pdf)
 
 ### Diffusion
@@ -398,9 +398,7 @@ Each module still prints and asserts its own checks when run as a script: `pytho
 Every constant the model uses has a record saying where it was printed: the paper or book, the page, the table cell,
 the text exactly as printed and its units. `python scripts/check_provenance.py --list` rebuilds each chain from that
 text to the value the code uses, converting units with pint, and lists every number that is untraced, mismatched,
-unverified or disputed. The test suite fails if a new problem appears. Today the list names 18 cells of the Gibbons
-range tables whose last digit differs from the printed sheet; their code values are kept until the open question is
-settled.
+unverified or disputed. The test suite fails if a new problem appears.
 
 The functions in `implant_diffusion.typed` take and return quantities with units, so `Q_(1273.15, "K")` and
 `Q_(1000, "degC")` give the same diffusivity, a dose in m^-2 equals the same dose in cm^-2, and a bare number or a
