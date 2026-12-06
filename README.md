@@ -5,7 +5,7 @@ during an anneal, transient enhanced diffusion (TED) included, and what the fini
 The physics follows Plummer and Griffin, *Integrated Circuit Fabrication* (ICF), chapters 7 and 8, and cited sources
 take over where those chapters stop. The package is written for students and engineers who want to see where each
 number comes from. `PROVENANCE.md` traces every constant to a table, equation or page. A model with more than one
-source takes a named parameter set, and the code refuses an input outside the range its sources cover. The package
+source takes a named parameter set, and the code refuses nonsense inputs and inputs outside a printed range it carries. The package
 is the implant part of a three-repository suite for process and device simulation.
 
 ![TED inversion: the colder anneal moves boron further](docs/figures/demo_ted_inversion.gif)
@@ -331,6 +331,9 @@ ICF prints (eqs 7.1-7.4). Computed by `electrical.py` and `predep.py`.
 
 The package refuses these inputs:
 
+- negative or non-finite doses, times and depths where they are physical quantities, a zero straggle or range, a
+  surface concentration above the silicon atom density, and temperatures at or below absolute zero or above the
+  silicon melting point (1417 °C);
 - energies outside a table: Table 8.1 below 10 or above 200 keV, or a lateral source outside its energies;
 - a Pearson point outside every type region or below the bell-shape floor, and the Edgeworth series past a skewness
   of 1.20;
@@ -341,6 +344,11 @@ The package refuses these inputs:
 - tilted implants;
 - unknown mobility models, start-ups or boundary kinds, and a structure file whose version, units or hash do not
   match.
+
+`anneal_with_ted` warns (`AmorphizingDoseWarning`) when the dose reaches the amorphization dose of eq 8.34, where
+the closed-form TED transient does not apply. The threshold uses nuclear stopping at 100 keV for every energy and
+is not computed for antimony. Passing these checks does not mean a temperature is inside the range a diffusivity
+fit was measured over: only `haddara2000` prints one.
 
 A lateral `placeholder` runs, but every output flags it as `status: placeholder`, and `hobler1987` is flagged as
 second-hand. The package does not model channeling tails, dose reflection at low energy, solid-solubility clipping,

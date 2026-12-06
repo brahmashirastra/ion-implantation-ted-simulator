@@ -46,6 +46,8 @@ from __future__ import annotations
 
 import numpy as np
 
+from .refusals import check_nonnegative, check_positive
+
 E_D_EV = 15.0             # Displacement energy in silicon, section 8.8
 PLANE_SPACING_NM = 0.25   # Inter-plane spacing, section 8.8
 
@@ -102,7 +104,7 @@ def kinchin_pease(e_nuclear_ev):
     The factor of 2 is why: a moving atom below 2 E_d can displace one
     atom but then stops in its place, so it stops multiplying.
     """
-    return float(e_nuclear_ev) / (2.0 * E_D_EV)
+    return check_nonnegative("e_nuclear_ev", e_nuclear_ev) / (2.0 * E_D_EV)
 
 
 def stopping_time_s(species: str, energy_kev: float, rp_nm: float):
@@ -168,6 +170,8 @@ def amorphization_dose_cm2(nsn_kev_per_um, e_cr_ev_cm3=E_CR_EV_CM3):
 
     Returns the dose in ions per cm^2.
     """
+    check_positive("nsn_kev_per_um", nsn_kev_per_um)
+    check_positive("e_cr_ev_cm3", e_cr_ev_cm3)
     nsn_ev_per_cm = float(nsn_kev_per_um) * 1e3 / 1e-4
     return float(e_cr_ev_cm3) / nsn_ev_per_cm
 

@@ -75,13 +75,21 @@ from __future__ import annotations
 
 import hashlib
 import json
+import warnings
 from pathlib import Path
 
 import numpy as np
 
 from . import constants
+from .damage import (
+    NSN_AS_100KEV_GIBBONS,
+    NSN_B_100KEV_GIBBONS,
+    NSN_P_100KEV_GIBBONS,
+    amorphization_dose_cm2,
+)
 from .diffusivity import intrinsic_diffusivity, ni_intrinsic
 from .extrinsic import concentration_dependent_d, diffuse_variable
+from .refusals import check_nonnegative, check_positive
 from .solver import diffuse
 from .solvers.fvm import Grid, diffuse_fvm
 from .ted import (
@@ -290,6 +298,29 @@ def supersaturation_profile(x_um, rp_cm, s_max):
     return 1.0 + (float(s_max) - 1.0) * ramp
 
 
+# Species -> nuclear stopping at 100 keV (keV/um, Gibbons sheets). Antimony has none carried.
+_NSN_100KEV = {"boron": NSN_B_100KEV_GIBBONS, "phosphorus": NSN_P_100KEV_GIBBONS,
+               "arsenic": NSN_AS_100KEV_GIBBONS}
+
+
+class AmorphizingDoseWarning(UserWarning):
+    """The dose reaches the eq 8.34 threshold, where the closed-form +1 transient (eq 8.47) does not apply."""
+
+
+def _amorphization_check(sp, dose_cm2, depth_cm):
+    """Return the threshold used (cm^-2, None if no stopping value) and warn if the dose reaches it."""
+    nsn = _NSN_100KEV.get(sp)
+    if nsn is None:
+        return None
+    threshold = amorphization_dose_cm2(nsn)
+    if depth_cm is None and float(dose_cm2) >= threshold:
+        warnings.warn(f"{sp} dose {float(dose_cm2):.3g} cm^-2 reaches the amorphization dose {threshold:.2g} cm^-2 "
+                      f"(eq 8.34, 100 keV nuclear stopping). The transient of eq 8.47 assumes a lower dose; treat "
+                      f"the TED result as outside the model, or pass the regrowth depth as depth_cm.",
+                      AmorphizingDoseWarning, stacklevel=3)
+    return threshold
+
+
 def anneal_with_ted(x_um, c0_cm3, species, temp_c, time_s, rp_cm,
                     dose_cm2, depth_cm=None, depth_dependent=False,
                     concentration_dependent=False, ni_cm3=None,
@@ -363,6 +394,9 @@ def anneal_with_ted(x_um, c0_cm3, species, temp_c, time_s, rp_cm,
         return _anneal_with_hook(x_um, c0_cm3, sp, temp_c, time_s, supersaturation,
                                  concentration_dependent, ni_cm3, vacancy_model)
 
+    check_nonnegative("time_s", time_s)
+    check_nonnegative("dose_cm2", dose_cm2)
+    check_positive("rp_cm", rp_cm)
     d_a = intrinsic_diffusivity(sp, temp_c)
     # The supersaturation normally comes from eq 8.43, the implant's own
     # {311} population. An override accepts one measured or computed
@@ -375,6 +409,8 @@ def anneal_with_ted(x_um, c0_cm3, species, temp_c, time_s, rp_cm,
     if s <= 0.0:
         raise ValueError("supersaturation must be positive")
     tau = tau_enhanced_s(temp_c, rp_cm, dose_cm2, depth_cm)
+    threshold = (_amorphization_check(sp, dose_cm2, depth_cm)
+                 if supersaturation_override is None else None)
     t_enh = min(time_s, tau)
     t_norm = time_s - t_enh
 
@@ -401,7 +437,8 @@ def anneal_with_ted(x_um, c0_cm3, species, temp_c, time_s, rp_cm,
             "model": " with ".join(parts),
             "supersaturation_source": ("icf closed form, eq 8.43" if supersaturation_override is None
                                        else "supersaturation_override"),
-            "ted_set": DEFAULT_TED_SET}
+            "ted_set": DEFAULT_TED_SET,
+            "amorphization_dose_cm2": threshold}
 
     # Depth shape of the enhancement, 1 everywhere for the box. The figure
     # 8.39 ramp applies to the interstitial population, so it scales the

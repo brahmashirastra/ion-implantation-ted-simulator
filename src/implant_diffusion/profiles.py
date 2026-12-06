@@ -48,6 +48,8 @@ from dataclasses import dataclass
 
 import numpy as np
 
+from .refusals import check_nonnegative, check_positive
+
 # Section 1: Gaussian baseline (eq 8.9 with Dt = 0)
 
 def gaussian_profile(x_um, dose_cm2, rp_um, drp_um):
@@ -69,6 +71,8 @@ def gaussian_profile(x_um, dose_cm2, rp_um, drp_um):
     rp_um    : projected range Rp, um
     drp_um   : straggle dRp, um
     """
+    check_nonnegative("dose_cm2", dose_cm2)
+    check_positive("drp_um", drp_um)
     drp_cm = drp_um * 1e-4
     cp = dose_cm2 / (np.sqrt(2.0 * np.pi) * drp_cm)
     return cp * np.exp(-0.5 * ((np.asarray(x_um, float) - rp_um) / drp_um) ** 2)

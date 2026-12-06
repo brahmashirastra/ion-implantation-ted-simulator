@@ -1,0 +1,61 @@
+"""Nonsense inputs are refused, and a dose at the amorphization threshold warns (D-38). One case per bound."""
+import warnings
+
+import numpy as np
+import pytest
+
+from implant_diffusion import damage, diffusivity, predep, profiles, solver, ted
+from implant_diffusion.range_tables import build_implant_profile
+from implant_diffusion.ted_anneal import AmorphizingDoseWarning, anneal_with_ted
+
+X = np.linspace(0.0, 0.4, 201)
+
+BAD = [
+    lambda: diffusivity.intrinsic_diffusivity("boron", 1500.0),
+    lambda: diffusivity.intrinsic_diffusivity("boron", -300.0),
+    lambda: diffusivity.intrinsic_diffusivity("boron", float("nan")),
+    lambda: diffusivity.ni_intrinsic(2000.0),
+    lambda: diffusivity.effective_diffusivity("boron", 1000.0, -3.0),
+    lambda: ted.tau_enhanced_s(800.0, 1e-5, -1e13),
+    lambda: ted.tau_enhanced_s(800.0, 0.0, 1e13),
+    lambda: ted.tau_enhanced_s(800.0, 1e-5, 1e13, depth_cm=0.0),
+    lambda: ted.ted_dt_cm2("boron", 800.0, 1e-5, -1e13),
+    lambda: profiles.gaussian_profile(X, -1e14, 0.1, 0.03),
+    lambda: profiles.gaussian_profile(X, 1e14, 0.1, -0.03),
+    lambda: solver.diffuse(X, np.ones_like(X), 1e-14, -10.0),
+    lambda: predep.predep_dose_cm2(1e23, 1e-12),
+    lambda: predep.predep_dose_cm2(1e20, -1e-12),
+    lambda: damage.kinchin_pease(-100.0),
+    lambda: damage.amorphization_dose_cm2(0.0),
+    lambda: anneal_with_ted(X, np.ones_like(X), "boron", 800.0, -1.0, 1e-5, 5e13),
+    lambda: anneal_with_ted(X, np.ones_like(X), "boron", 800.0, 1.0, 1e-5, -5e13),
+]
+
+
+@pytest.mark.parametrize("call", BAD, ids=range(len(BAD)))
+def test_nonsense_input_is_refused(call):
+    with pytest.raises(ValueError):
+        call()
+
+
+def test_melting_point_itself_is_accepted():
+    assert diffusivity.intrinsic_diffusivity("boron", 1417.0) > 0.0
+
+
+def _anneal(dose, **kw):
+    c0, info = build_implant_profile(X, "boron", 10.0, dose)
+    return anneal_with_ted(X, c0, "boron", 800.0, 1.0, info["Rp_um"] * 1e-4, dose, **kw)[1]
+
+
+def test_amorphizing_dose_warns_and_reports_threshold():
+    with pytest.warns(AmorphizingDoseWarning):
+        info = _anneal(3e15)
+    assert info["amorphization_dose_cm2"] == pytest.approx(
+        damage.amorphization_dose_cm2(damage.NSN_B_100KEV_GIBBONS))
+
+
+@pytest.mark.parametrize("dose,kw", [(5e13, {}), (3e15, {"depth_cm": 5e-6}), (3e15, {"supersaturation_override": 9.0})])
+def test_no_warning_below_threshold_or_outside_the_closed_form(dose, kw):
+    with warnings.catch_warnings():
+        warnings.simplefilter("error", AmorphizingDoseWarning)
+        _anneal(dose, **kw)

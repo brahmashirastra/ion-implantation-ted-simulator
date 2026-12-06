@@ -7,6 +7,8 @@ All notable changes to this project, in the [Keep a Changelog](https://keepachan
 ### Added
 - Provenance records for every constant and a checker that rebuilds each chain from the printed text (`scripts/check_provenance.py`); unit-typed functions in `typed.py` (pint); SymPy re-derivations in `tests/derivations/`; source uncertainties carried into results (`uncertainty.py`). New dependencies pyyaml and pint; sympy in `dev`. D-35.
 
+- Nonsense inputs (negative doses or times, zero straggle, temperatures above the silicon melting point and others) now raise `ValueError`; `anneal_with_ted` warns with `AmorphizingDoseWarning` at amorphizing doses and reports `amorphization_dose_cm2`; the live TED panel says so in its title. D-38.
+
 ### Fixed
 - 18 cells of the Gibbons range tables now match the printed sheets; ion masses are the sheet values; the atomic mass constant is CODATA 2022. D-37.
 - Boron nuclear stopping at 100 keV is the sheet value (31.45 keV/um), so the boron amorphization dose is 1.6e15 cm^-2 (was 3.4e15 in Figure 8). D-37.

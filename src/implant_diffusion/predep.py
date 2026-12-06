@@ -57,6 +57,8 @@ import math
 import numpy as np
 
 from . import constants
+from .refusals import check_nonnegative
+from .ted import C_SI_CM3
 
 B_SOLID_SOLUBILITY_950C = 2.5e20   # cm^-3, boron, section 7.5 (approximate)
 
@@ -74,6 +76,9 @@ def erfc_predep_profile(x_um, cs_cm3, dt_cm2):
 
 def predep_dose_cm2(cs_cm3, dt_cm2):
     """Eq 7.27: Q = (2 Cs / sqrt(pi)) sqrt(Dt)."""
+    if check_nonnegative("cs_cm3", cs_cm3) > C_SI_CM3:
+        raise ValueError(f"cs_cm3 {cs_cm3:g} is above the silicon atom density {C_SI_CM3:g} cm^-3")
+    check_nonnegative("dt_cm2", dt_cm2)
     return 2.0 * float(cs_cm3) * math.sqrt(dt_cm2) / math.sqrt(math.pi)
 
 

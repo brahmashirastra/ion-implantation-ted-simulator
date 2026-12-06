@@ -13,6 +13,7 @@ from __future__ import annotations
 import numpy as np
 
 from . import constants
+from .refusals import check_nonnegative
 
 
 def diffuse(x_um, c0_cm3, d_cm2s, time_s):
@@ -30,6 +31,7 @@ def diffuse(x_um, c0_cm3, d_cm2s, time_s):
         raise ValueError("solver expects a uniform grid")
     if d_cm2s <= 0.0:
         raise ValueError("diffusivity must be positive")
+    check_nonnegative("time_s", time_s)
     dx_cm = dx_um * 1e-4
 
     # Eq 7.38: dt cannot exceed 0.5 dx^2 / D. Round the step count up,

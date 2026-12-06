@@ -784,6 +784,27 @@ records:
     method: page image, tcad-plan vol1/VERIFY_REPORT.md row or constants/verify_pass_*.md pass (registry row ted.icf.tau_Ea)
   conflicts:
   - C-29
+- site: refusals.py#SI_MELTING_C
+  quantity: melting point of silicon, upper bound of every temperature input
+  code_units: degC
+  status: verified in print
+  uncertainty:
+    status: not_stated
+    checked: plummer2023icf PDF p.142, viewed 2026-12-05
+  source:
+    key: plummer2023icf
+    citation: 'Plummer, James D.; Griffin, Peter B., Integrated Circuit Fabrication: Science and Technology, Cambridge University
+      Press (2023)'
+    doi: 10.1017/9781009303606
+    isbn: 978-1-009-30358-3
+    page_pdf: 142
+    locator: printed p.130, text above eq 4.11
+  printed:
+    units: degC
+    text: '1417'
+  verified_by:
+    ref: D-38
+    method: page image opened 2026-12-05
 - site: ted.py#C_SI_CM3
   quantity: silicon atom density used in diffusion
   code_units: cm**-3
