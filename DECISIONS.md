@@ -288,3 +288,10 @@ Options: ion masses A keep modern atomic weights and relabel them, B use the she
 Chosen: B and B, so every number traces to a page that was read. All 18 cells, the four masses and 31.45 keV/um were read on the sheet page images (PDF p.2, p.4, p.6, p.24), and the atomic mass constant on the CODATA 2022 card, on 2026-12-05. The elementary charge copy in `electrical.py` (1.602e-19) is left for the next version: the effect is 0.01 % and it would move a spec benchmark.
 Consequence: the boron amorphization dose at 100 keV is 1.6e15 cm^-2 (was 3.4e15 in Figure 8 and 2.1e15 in the damage self-test). Table moments move by up to 2.6 % (arsenic Rp at 20 keV). Stopping times move by under 0.1 %. Figures 4 and 8 redrawn. The D-35 disputes on the Gibbons cells are closed; the other three stay.
 Register: proposed C-50 (Gibbons misreads) and C-53 (ion-mass label) can be marked settled; not edited here.
+
+## D-38 implant: input refusals and an amorphizing-dose warning
+Context: the A2 audit (M1, M2) found that negative doses and times, temperatures above the melting point and similar inputs returned numbers, and that the closed-form TED transient ran at amorphizing doses without a flag.
+Options: temperature bound A none, B the silicon melting point, C a fitted range per diffusivity set (most sources held here print none). Amorphizing dose A refuse, B warn and compute, C apply the ICF Figure 8.34 tail rule.
+Chosen: B and B. The melting point 1417 C was read on the ICF page image (PDF p.142). A warning keeps source and drain doses usable as an illustration while saying the model does not cover them; the tail rule changes the physics and needs its own spec.
+Consequence: new `refusals.py` and `tests/test_refusals.py`; `anneal_with_ted` info gains `amorphization_dose_cm2`. The threshold uses 100 keV nuclear stopping (arsenic: the Gibbons value, not the Figure 8.19 reading) and is absent for antimony. The warning is silent with `depth_cm` or `supersaturation_override`. No number changes for accepted inputs; the V5 figure report is unchanged.
+Register: none.

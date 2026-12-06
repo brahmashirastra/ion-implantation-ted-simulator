@@ -79,6 +79,7 @@ from types import MappingProxyType
 from . import constants
 from .adapters import kt_ev
 from .diffusivity import arrhenius, intrinsic_diffusivity
+from .refusals import check_nonnegative, check_positive
 
 # Constants from the section 8.9 example, transcribed as printed.
 E_B_EV = 1.77            # Binding energy of I to a {311} cluster
@@ -281,7 +282,9 @@ def tau_enhanced_s(temp_c, rp_cm, dose_cm2, depth_cm=None):
 
     tau is linear in dose, key point 8 of section 8.9.
     """
-    d = rp_cm if depth_cm is None else depth_cm
+    check_positive("rp_cm", rp_cm)
+    check_nonnegative("dose_cm2", dose_cm2)
+    d = rp_cm if depth_cm is None else check_positive("depth_cm", depth_cm)
     prefactor = 4.0 * math.pi * A_CM ** 3 * d * dose_cm2 / D_I0_CM2S
     return prefactor * math.exp((E_B_EV + E_M_EV) / _kT(temp_c))
 
@@ -297,7 +300,9 @@ def ted_dt_cm2(species, temp_c, rp_cm, dose_cm2, depth_cm=None):
     carries about 3.5 eV, the self-diffusion denominator about 4.8 eV,
     so the budget grows as temperature falls.
     """
-    d = rp_cm if depth_cm is None else depth_cm
+    check_positive("rp_cm", rp_cm)
+    check_nonnegative("dose_cm2", dose_cm2)
+    d = rp_cm if depth_cm is None else check_positive("depth_cm", depth_cm)
     d_a = intrinsic_diffusivity(species, temp_c)
     d_self = intrinsic_diffusivity("silicon", temp_c)
     return d_a * dose_cm2 * d / (F_I_SELF * d_self * C_SI_CM3)

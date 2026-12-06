@@ -310,7 +310,11 @@ def ted_anneal(species="boron", energy_kev=10.0, dose_cm2=5e13, temp_c=800.0, ti
     ax.set_xlim(0, x[-1] * 1e3)
     ax.set_xlabel(DEPTH_NM)
     ax.set_ylabel(CONC)
-    ax.set_title(f"Anneal with TED: sets diffusivity {SN('icf')}, TED {SN('icf')}")
+    title = f"Anneal with TED: sets diffusivity {SN('icf')}, TED {SN('icf')}"
+    threshold = runs[0][4]["amorphization_dose_cm2"]
+    if threshold is not None and dose >= threshold:
+        title += f"\nOutside the TED model: dose reaches amorphization ({threshold:.2g} cm$^{{-2}}$ at 100 keV)"
+    ax.set_title(title)
     ax.legend(loc="upper right", fontsize=7)
     fig.tight_layout()
     fig.runs = [(tc, ts, info) for tc, ts, _, _, info in runs]

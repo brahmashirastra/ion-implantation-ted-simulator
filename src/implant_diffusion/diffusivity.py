@@ -52,6 +52,7 @@ from types import MappingProxyType
 
 from . import constants
 from .adapters import celsius_to_kelvin, kt_ev
+from .refusals import check_positive
 
 NI_1000C = 7.14e18         # ni at 1000 C, cm^-3 (Table 7.2, worked example)
 
@@ -214,7 +215,7 @@ def effective_diffusivity(species, temp_c, carrier_ratio, set=DEFAULT_DIFFUSIVIT
     At carrier_ratio = 1 both reduce to the intrinsic sum, eq 7.45. An
     intrinsic-only set (haddara2000) refuses any other ratio (D-13).
     """
-    r = float(carrier_ratio)
+    r = check_positive("carrier_ratio", carrier_ratio)
     sp = species.lower()
     if get_set(set).intrinsic_only:
         if r != 1.0:

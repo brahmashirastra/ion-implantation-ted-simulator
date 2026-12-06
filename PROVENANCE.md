@@ -1,7 +1,7 @@
 # Provenance
 
-Traces every constant, equation and number in the repository to its
-source. Where the model needs a value that no source supplies, that is
+Records the source of the constants, equations and numbers in the repository.
+The machine-checked list of what is not yet verified comes from `python scripts/check_provenance.py --list`. Where the model needs a value that no source supplies, that is
 said here and no code uses it; the model falls back to something
 simpler instead.
 
