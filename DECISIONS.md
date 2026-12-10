@@ -295,3 +295,9 @@ Options: temperature bound A none, B the silicon melting point, C a fitted range
 Chosen: B and B. The melting point 1417 C was read on the ICF page image (PDF p.142). A warning keeps source and drain doses usable as an illustration while saying the model does not cover them; the tail rule changes the physics and needs its own spec.
 Consequence: new `refusals.py` and `tests/test_refusals.py`; `anneal_with_ted` info gains `amorphization_dose_cm2`. The threshold uses 100 keV nuclear stopping (arsenic: the Gibbons value, not the Figure 8.19 reading) and is absent for antimony. The warning is silent with `depth_cm` or `supersaturation_override`. No number changes for accepted inputs; the V5 figure report is unchanged.
 Register: none.
+
+## D-39 implant: measured comparison bands, defaults and the OED handoff
+Context: a research run on 2026-12-08 transcribed Hofker 1975 Tables 4-II and 6-I (two readers) and compared the package with them. The deviations were known before the bands were set.
+Chosen: range moments against the accuracy the Gibbons tabulation states (Rp 10 %, straggle and skewness 20 %), because Hofker's own 1-10 % tolerance covers only the measurement; TED within a factor of 2.5; intrinsic diffusivity within 14 %, not widened to let the default pass. The default diffusivity stays `icf`. For the oxidation-enhanced-diffusion handoff no coefficient is calibrated to the AM82 data, because that data would then not test the model; the handoff stays an unvalidated number the caller supplies.
+Decided by: the assistant under the maintainer's delegation, 2026-12-08.
+Register: C-49, C-55 (tcad-plan).

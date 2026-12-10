@@ -327,6 +327,15 @@ clamped at 1e20) and `masetti1983` (Masetti et al. 1983 eqs 1, 4, Table I). (b) 
 ICF prints (eqs 7.1-7.4). Computed by `electrical.py` and `predep.py`.
 [PDF](docs/figures/pdf/fig16_electrical_readout.pdf)
 
+## Comparison with measurements
+
+`tests/test_validation_hofker.py` compares boron results with Hofker's 1975 SIMS measurements. The pass bands were
+chosen after the deviations were seen. Gibbons range and straggle are inside the table's stated accuracy at 30-200
+keV; the skewness misses at 50, 150 and 200 keV. The +1 transient model is within a factor of 2.5 except at 900 °C
+and 1e15 cm⁻². The default `icf` diffusivity is 16-34 % below the measurements and `fahey1989_suprem` is within
+14 %. Misses are strict expected failures, listed in [`LIMITATIONS.md`](LIMITATIONS.md) and
+[`DISPUTES.md`](DISPUTES.md).
+
 ## Refusals and limits
 
 The package refuses these inputs:

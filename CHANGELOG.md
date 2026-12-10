@@ -9,7 +9,11 @@ All notable changes to this project, in the [Keep a Changelog](https://keepachan
 
 - Nonsense inputs (negative doses or times, zero straggle, temperatures above the silicon melting point and others) now raise `ValueError`; `anneal_with_ted` warns with `AmorphizingDoseWarning` at amorphizing doses and reports `amorphization_dose_cm2`; the live TED panel says so in its title. D-38.
 
+### Added
+- Comparison with Hofker's 1975 boron measurements (`tests/test_validation_hofker.py`), `LIMITATIONS.md`, `DISPUTES.md`. D-39.
+
 ### Fixed
+- The moving-interface solver refuses a negative time, transfer coefficient or starting oxide. D-39.
 - 18 cells of the Gibbons range tables now match the printed sheets; ion masses are the sheet values; the atomic mass constant is CODATA 2022. D-37.
 - Boron nuclear stopping at 100 keV is the sheet value (31.45 keV/um), so the boron amorphization dose is 1.6e15 cm^-2 (was 3.4e15 in Figure 8). D-37.
 

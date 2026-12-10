@@ -262,6 +262,9 @@ def diffuse_with_moving_interface(x_um, c0_cm3, d_cm2s, time_s, species,
         raise ValueError("diffusivity must be positive")
     if growth_rate_um_min < 0.0:
         raise ValueError("growth rate must not be negative")
+    for name, value in (("time_s", time_s), ("h_cm_s", h), ("t_ox0_um", t_ox0_um), ("c_ox0_cm3", c_ox0_cm3)):
+        if not float(value) >= 0.0:
+            raise ValueError(f"{name} must not be negative, got {value}")
 
     dx_um = x[1] - x[0]
     if not np.allclose(np.diff(x), dx_um):
