@@ -31,9 +31,15 @@ def features(out):
 
 
 if __name__ == "__main__":
+    import sys
+    # usage: bic_profile_check.py [gaussian|hofker]  (initial profile; default gaussian)
+    bp.INIT = sys.argv[1] if len(sys.argv) > 1 else "gaussian"
     cases = [("none", {}), ("cap 1e19", dict(model="cap", c_cap=1e19)), ("cd r=1/3", dict(model="cd")),
-             ("cd r=1", dict(model="cd", r_trap=1.0)), ("cd r=1 ci x4", dict(model="cd", r_trap=1.0, ci_scale=4.0))]
-    print("measured     " + "  ".join(f"{k} {v:.2f}" for k, v in MEAS.items()))
+             ("cd r=1", dict(model="cd", r_trap=1.0)), ("cd r=1 ci x4", dict(model="cd", r_trap=1.0, ci_scale=4.0)),
+             ("cd r=1.5 ci.4", dict(model="cd", r_trap=1.5, ci_scale=0.4)),
+             ("cd r=2 ci.16", dict(model="cd", r_trap=2.0, ci_scale=0.16))]
+    print(f"init {bp.INIT}; 1e15 cm-2, 900 C, 35 min")
+    print("measured       " + "  ".join(f"{k} {v:.2f}" for k, v in MEAS.items()))
     for name, kw in cases:
         f = features(bp.anneal(1e15, 900, **kw))
-        print(f"{name:12s} " + "  ".join(f"{k} {v:.2f}" for k, v in f.items()))
+        print(f"{name:14s} " + "  ".join(f"{k} {v:.2f}" for k, v in f.items()))
