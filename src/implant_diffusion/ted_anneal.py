@@ -76,6 +76,7 @@ from __future__ import annotations
 import hashlib
 import json
 import warnings
+from collections.abc import Mapping
 from pathlib import Path
 
 import numpy as np
@@ -90,6 +91,7 @@ from .damage import (
 from .diffusivity import intrinsic_diffusivity, ni_intrinsic
 from .extrinsic import concentration_dependent_d, diffuse_variable
 from .refusals import check_nonnegative, check_positive
+from .segregation import SI_CONSUMED_FRACTION
 from .solver import diffuse
 from .solvers.fvm import Grid, diffuse_fvm
 from .ted import (
@@ -321,6 +323,29 @@ def _amorphization_check(sp, dose_cm2, depth_cm):
     return threshold
 
 
+HANDOFF_KEYS = ("quantity", "value", "temperature_C", "f_I_set", "K_set", "si_consumed_fraction")
+HANDOFF_F_I_SET = "icf"        # F_I_TABLE_7_4, in the oxidation repo's vocabulary
+
+
+def _check_handoff(record, temp_c):
+    """(S, convention) from an oxidation OED record, refusing one made under another convention (D-40)."""
+    missing = [k for k in HANDOFF_KEYS if k not in record]
+    if missing:
+        raise ValueError(f"supersaturation record is missing {', '.join(missing)}")
+    if record["quantity"] != "C_I/C_I*":
+        raise ValueError(f"supersaturation record quantity must be C_I/C_I*; got {record['quantity']!r}")
+    if record["f_I_set"] != HANDOFF_F_I_SET:
+        raise ValueError(f"supersaturation record was made under f_I set {record['f_I_set']!r}; this package uses "
+                         f"{HANDOFF_F_I_SET!r} (ICF Table 7.4), and the two are not interchangeable (C-49)")
+    if float(record["temperature_C"]) != float(temp_c):
+        raise ValueError(f"supersaturation record temperature is {record['temperature_C']} C; the anneal is at "
+                         f"{temp_c} C")
+    if float(record["si_consumed_fraction"]) != SI_CONSUMED_FRACTION:
+        raise ValueError(f"supersaturation record si_consumed_fraction is {record['si_consumed_fraction']}; this "
+                         f"package uses {SI_CONSUMED_FRACTION}")
+    return float(record["value"]), {k: record[k] for k in ("f_I_set", "K_set", "si_consumed_fraction")}
+
+
 def anneal_with_ted(x_um, c0_cm3, species, temp_c, time_s, rp_cm,
                     dose_cm2, depth_cm=None, depth_dependent=False,
                     concentration_dependent=False, ni_cm3=None,
@@ -360,6 +385,12 @@ def anneal_with_ted(x_um, c0_cm3, species, temp_c, time_s, rp_cm,
     passing it here gives oxidation-enhanced diffusion. Set vacancy_model
     to "steady_state" when doing so, since an oxidation lasts long enough
     for the vacancies to respond and a transient does not.
+
+    It also takes the oxidation repo's `oed_supersaturation` record, which
+    is refused unless its f_I set, temperature and Si-consumption basis match
+    this package (D-40). A bare number states no convention and is not
+    checked. Today the oxidation repo writes only f_I set `am82`, so its
+    record is refused.
 
     The options compose, so an anneal can carry any combination.
 
@@ -404,8 +435,12 @@ def anneal_with_ted(x_um, c0_cm3, species, temp_c, time_s, rp_cm,
     # enters: the Deal-Grove project reports the supersaturation a growing
     # oxide injects, and passing it here anneals under that instead. Nothing
     # about oxidation is computed in this project.
-    s = (_eq_8_43_supersaturation(temp_c) if supersaturation_override is None
-         else float(supersaturation_override))
+    convention = None
+    if isinstance(supersaturation_override, Mapping):
+        s, convention = _check_handoff(supersaturation_override, temp_c)
+    else:
+        s = (_eq_8_43_supersaturation(temp_c) if supersaturation_override is None
+             else float(supersaturation_override))
     if s <= 0.0:
         raise ValueError("supersaturation must be positive")
     tau = tau_enhanced_s(temp_c, rp_cm, dose_cm2, depth_cm)
@@ -437,6 +472,7 @@ def anneal_with_ted(x_um, c0_cm3, species, temp_c, time_s, rp_cm,
             "model": " with ".join(parts),
             "supersaturation_source": ("icf closed form, eq 8.43" if supersaturation_override is None
                                        else "supersaturation_override"),
+            "supersaturation_convention": convention,
             "ted_set": DEFAULT_TED_SET,
             "amorphization_dose_cm2": threshold}
 

@@ -91,7 +91,8 @@ from implant_diffusion.range_tables import (
     gibbons_moments,
     range_statistics,
 )
-from implant_diffusion.segregation import SEGREGATION_M, diffuse_with_moving_interface, diffuse_with_segregation
+from implant_diffusion.segregation import (SEGREGATION_M, WET_1000C_RATE_UM_MIN, diffuse_with_moving_interface,
+                                         diffuse_with_segregation)
 from implant_diffusion.solvers import Grid, diffuse_fvm
 from implant_diffusion.ted import TED_SETS, supersaturation, tau_enhanced_s
 from implant_diffusion.ted_anneal import anneal_with_ted
@@ -979,7 +980,7 @@ def fig15_segregation():
     ax.plot(xf * 1e3, flat / 1e18, color=GREY, ls=":", label="initial, uniform")
     for (sp, color), ls in zip((("phosphorus", BLUE), ("boron", MAGENTA)), ("-", "--")):
         cc, _ = diffuse_with_moving_interface(xf, flat, intrinsic_diffusivity(sp, 1000.0), 1800.0, sp, 1e-6,
-                                              growth_rate_um_min=0.0069, t_ox0_um=0.2)
+                                              growth_rate_um_min=WET_1000C_RATE_UM_MIN, t_ox0_um=0.2)
         ax.plot(xf * 1e3, cc / 1e18, color=color, ls=ls, label=f"{sp}, $m = {SEGREGATION_M[sp]:g}$")
     ax.set_xlim(0, 300)
     ax.set_ylim(0, 2.1)

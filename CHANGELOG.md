@@ -4,6 +4,9 @@ All notable changes to this project, in the [Keep a Changelog](https://keepachan
 
 ## [Unreleased]
 
+### Changed
+- `anneal_with_ted` accepts the oxidation repo's OED supersaturation record and refuses one made under another f_I set, temperature or Si-consumption basis. The wet growth rate of the pile-up example is a named, sourced constant. D-40.
+
 ### Added
 - Provenance records for every constant and a checker that rebuilds each chain from the printed text (`scripts/check_provenance.py`); unit-typed functions in `typed.py` (pint); SymPy re-derivations in `tests/derivations/`; source uncertainties carried into results (`uncertainty.py`). New dependencies pyyaml and pint; sympy in `dev`. D-35.
 

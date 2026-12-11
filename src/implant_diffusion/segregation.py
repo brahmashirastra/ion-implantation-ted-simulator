@@ -67,6 +67,10 @@ SEGREGATION_M = {
 # (no imports between suite repos); disputed against 1/2.2 = 0.4545 (provenance record, A2 audit).
 SI_CONSUMED_FRACTION = 0.44
 
+# Wet O2, 1000 C, (100) Si, oxide 0.2 um: dx/dt = B/(A + 2x) with plummer2023icf Table 6-1 (PDF p264), B/A divided
+# by 1.68 for (100). Own calculation, tests/test_wet_rate.py. Drives self-test 8 and README Figure 15.
+WET_1000C_RATE_UM_MIN = 0.0069
+
 
 def interface_flux(c_si_surface, c_oxide, m, h_cm_s):
     """
@@ -508,7 +512,7 @@ def _selftest(check=lambda label: None):
     # oxidation, opposite signs, from eq 7.50 alone.
     xf = np.linspace(0.0, 0.30, 601)          # 0.5 nm grid
     flat = np.full_like(xf, 1e18)             # uniform doping, as fig 7.21
-    growth = 0.0069                           # um/min, wet 1000 C near 0.2 um
+    growth = WET_1000C_RATE_UM_MIN
     out = {}
     for sp in ("phosphorus", "boron"):
         d_sp = intrinsic_diffusivity(sp, 1000.0)

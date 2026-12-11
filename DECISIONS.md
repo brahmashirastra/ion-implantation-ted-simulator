@@ -301,3 +301,10 @@ Context: a research run on 2026-12-08 transcribed Hofker 1975 Tables 4-II and 6-
 Chosen: range moments against the accuracy the Gibbons tabulation states (Rp 10 %, straggle and skewness 20 %), because Hofker's own 1-10 % tolerance covers only the measurement; TED within a factor of 2.5; intrinsic diffusivity within 14 %, not widened to let the default pass. The default diffusivity stays `icf`. For the oxidation-enhanced-diffusion handoff no coefficient is calibrated to the AM82 data, because that data would then not test the model; the handoff stays an unvalidated number the caller supplies.
 Decided by: the assistant under the maintainer's delegation, 2026-12-08.
 Register: C-49, C-55 (tcad-plan).
+
+## D-40 implant: the OED handoff record is checked; the wet growth rate is cited
+Context: tcad-plan DONE.md D11 asks that the oxidation-to-implant handoff carry its convention and that this package refuse a mismatch. The 0.0069 um/min rate of the pile-up example had no source.
+Options: handoff A keep a bare number only; B also accept the oxidation repo's record and refuse a mismatch; C calibrate a coefficient under this package's f_I (declined in D-39). Rate A cite it as a rounded value of ICF Table 6-1; B replace it with the unrounded value.
+Chosen: B for the handoff, A for the rate. `anneal_with_ted` refuses a record whose quantity, f_I set, temperature or Si-consumption fraction differ. A bare number is still accepted, states no convention and is not checked. The rate stays 0.0069 (0.6 % below the computed 0.006938), so no figure changes.
+Consequence: the oxidation repo writes only f_I set `am82`, so its record is always refused and the AM82 comparison (IM-V3) still cannot run. `tests/test_oed_handoff.py`, `tests/test_wet_rate.py`.
+Register: C-49 stays open.
