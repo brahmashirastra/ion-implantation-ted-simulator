@@ -658,10 +658,12 @@ records:
 - site: ted.py#D_I0_CM2S
   quantity: interstitial diffusivity prefactor d_I
   code_units: cm**2/s
-  status: second-hand
+  status: verified in print
   source:
     key: plummer2023icf
-    locator: section 8.9 example, d_I = 51 exp(-1.8/kT) (page not recorded)
+    page_pdf: 405
+    locator: 'section 8.9: "A reasonable value for the diffusion coefficient of interstitials is given by d_I = 51 exp(-1.8/kT)
+      cm^2 s^-1" (book p.393)'
     citation: 'Plummer, James D.; Griffin, Peter B., Integrated Circuit Fabrication: Science and Technology, Cambridge University
       Press (2023)'
     doi: 10.1017/9781009303606
@@ -669,15 +671,22 @@ records:
   printed:
     text: '51.0'
     units: as code
-    transcribed_from: ted.py (second-hand, PROVENANCE.md ted.py ledger)
-  uncertainty: *id001
+    transcribed_from: plummer2023icf PDF p.405, page image read 2026-12-11
+  uncertainty:
+    status: not_stated
+    checked: 'plummer2023icf PDF p.405: printed as an approximate value with no stated uncertainty'
+  verified_by:
+    ref: plummer2023icf p405
+    method: page image read in the 2026-12-11 provenance round
 - site: ted.py#E_M_EV
   quantity: interstitial migration energy
   code_units: eV
-  status: second-hand
+  status: verified in print
   source:
     key: plummer2023icf
-    locator: section 8.9 example, d_I = 51 exp(-1.8/kT) (page not recorded)
+    page_pdf: 405
+    locator: 'section 8.9: "A reasonable value for the diffusion coefficient of interstitials is given by d_I = 51 exp(-1.8/kT)
+      cm^2 s^-1" (book p.393)'
     citation: 'Plummer, James D.; Griffin, Peter B., Integrated Circuit Fabrication: Science and Technology, Cambridge University
       Press (2023)'
     doi: 10.1017/9781009303606
@@ -685,8 +694,13 @@ records:
   printed:
     text: '1.8'
     units: as code
-    transcribed_from: ted.py (second-hand, PROVENANCE.md ted.py ledger)
-  uncertainty: *id001
+    transcribed_from: plummer2023icf PDF p.405, page image read 2026-12-11
+  uncertainty:
+    status: not_stated
+    checked: 'plummer2023icf PDF p.405: printed as an approximate value with no stated uncertainty'
+  verified_by:
+    ref: plummer2023icf p405
+    method: page image read in the 2026-12-11 provenance round
 - site: ted.py#S_PREFACTOR_PRINTED
   quantity: printed supersaturation prefactor
   code_units: '1'
@@ -5942,7 +5956,7 @@ records:
 - site: range_tables.py#LOW_ENERGY_KEV
   quantity: lowest Table 8.1 energy (the low-energy band below it is measured)
   code_units: keV
-  status: second-hand
+  status: verified in print
   source:
     key: plummer2023icf
     locator: Table 8.1 first row, printed p.357
@@ -5954,15 +5968,21 @@ records:
   printed:
     text: '10.0'
     units: as code
-    transcribed_from: range_tables.py (not re-read in R1)
-  uncertainty: *id001
+    transcribed_from: plummer2023icf PDF p.369, Table 8.1 first row (10 keV); page image read 2026-12-11
+  uncertainty:
+    status: not_stated
+    checked: 'plummer2023icf PDF p.369: table energy, no uncertainty printed'
+  verified_by:
+    ref: plummer2023icf p369
+    method: page image read in the 2026-12-11 provenance round (Table 8.1 read in full)
 - site: damage.py#E_D_EV
   quantity: displacement energy in silicon
   code_units: eV
-  status: second-hand
+  status: verified in print
   source:
     key: plummer2023icf
-    locator: section 8.8 (page not recorded)
+    page_pdf: 390
+    locator: 'section 8.8 text: displacement energy E_d "approximately 15 eV in silicon" (book p.378)'
     citation: 'Plummer, James D.; Griffin, Peter B., Integrated Circuit Fabrication: Science and Technology, Cambridge University
       Press (2023)'
     doi: 10.1017/9781009303606
@@ -5970,15 +5990,21 @@ records:
   printed:
     text: '15.0'
     units: as code
-    transcribed_from: damage.py (second-hand)
-  uncertainty: *id001
+    transcribed_from: plummer2023icf PDF p.390, page image read 2026-12-11
+  uncertainty:
+    status: not_stated
+    checked: 'plummer2023icf PDF p.390: printed as an approximate value with no stated uncertainty'
+  verified_by:
+    ref: plummer2023icf p390
+    method: page image read in the 2026-12-11 provenance round
 - site: damage.py#PLANE_SPACING_NM
   quantity: inter-plane spacing
   code_units: nm
-  status: second-hand
+  status: verified in print
   source:
     key: plummer2023icf
-    locator: section 8.8 (page not recorded)
+    page_pdf: 390
+    locator: 'section 8.8 text: "0.25 nm average inter-plane spacing" (book p.378)'
     citation: 'Plummer, James D.; Griffin, Peter B., Integrated Circuit Fabrication: Science and Technology, Cambridge University
       Press (2023)'
     doi: 10.1017/9781009303606
@@ -5986,8 +6012,13 @@ records:
   printed:
     text: '0.25'
     units: as code
-    transcribed_from: damage.py (second-hand)
-  uncertainty: *id001
+    transcribed_from: plummer2023icf PDF p.390, page image read 2026-12-11
+  uncertainty:
+    status: not_stated
+    checked: 'plummer2023icf PDF p.390: printed as an approximate value with no stated uncertainty'
+  verified_by:
+    ref: plummer2023icf p390
+    method: page image read in the 2026-12-11 provenance round
 - site: damage.py#Q_C
   quantity: elementary charge (eq 8.33)
   code_units: C
@@ -6111,7 +6142,7 @@ records:
 - site: damage.py#NSN_AS_100KEV_GIBBONS
   quantity: arsenic 100 keV nuclear stopping, Gibbons column 9
   code_units: keV/um
-  status: second-hand
+  status: verified in print
   source:
     key: gibbons1975
     locator: LSS sheet As in Si, 100 KEV row, column 9
@@ -6122,12 +6153,18 @@ records:
   printed:
     text: '1431.0'
     units: as code
-    transcribed_from: damage.py; A2 audit compared it with the page
-  uncertainty: *id001
+    transcribed_from: gibbons1975_si_sheets PDF p.4, 100 KEV row, nuclear energy loss column printed 0.1431E 04 keV/micron;
+      page image read 2026-12-11
+  uncertainty:
+    status: not_stated
+    checked: 'gibbons1975_si_sheets PDF p.4 (arsenic in Si sheet): printed without uncertainty'
+  verified_by:
+    ref: gibbons1975_si_sheets p4
+    method: page image read in the 2026-12-11 provenance round
 - site: damage.py#NSN_P_100KEV_GIBBONS
   quantity: phosphorus 100 keV nuclear stopping, Gibbons column 9
   code_units: keV/um
-  status: second-hand
+  status: verified in print
   source:
     key: gibbons1975
     locator: LSS sheet P in Si, 100 KEV row, column 9
@@ -6138,8 +6175,14 @@ records:
   printed:
     text: '372.2'
     units: as code
-    transcribed_from: damage.py; A2 audit compared it with the page
-  uncertainty: *id001
+    transcribed_from: gibbons1975_si_sheets PDF p.24, 100 KEV row, nuclear energy loss column printed 0.3722E 03 keV/micron;
+      page image read 2026-12-11
+  uncertainty:
+    status: not_stated
+    checked: 'gibbons1975_si_sheets PDF p.24 (phosphorus in Si sheet): printed without uncertainty'
+  verified_by:
+    ref: gibbons1975_si_sheets p24
+    method: page image read in the 2026-12-11 provenance round
 - site: electrical.py#Q_COULOMB
   quantity: electronic charge (Gibbons unit list)
   code_units: C
@@ -7109,10 +7152,11 @@ records:
 - site: segregation.py#SEGREGATION_M
   quantity: segregation coefficient m = C_Si / C_SiO2 (eq 7.50, approximate)
   code_units: '1'
-  status: second-hand
+  status: verified in print
   source:
     key: plummer2023icf
-    locator: eq 7.50 text (page not recorded)
+    page_pdf: 335
+    locator: 'eq 7.50: m = C_Si/C_SiO2 approx 0.3 for boron, 10 for arsenic, antimony and phosphorus (book p.323)'
     citation: 'Plummer, James D.; Griffin, Peter B., Integrated Circuit Fabrication: Science and Technology, Cambridge University
       Press (2023)'
     doi: 10.1017/9781009303606
@@ -7124,8 +7168,13 @@ records:
       /antimony: '10.0'
       /phosphorus: '10.0'
     units: as code
-    transcribed_from: segregation.py (second-hand)
-  uncertainty: *id001
+    transcribed_from: plummer2023icf PDF p.335, page image read 2026-12-11
+  uncertainty:
+    status: not_stated
+    checked: 'plummer2023icf PDF p.335: printed as an approximate value with no stated uncertainty'
+  verified_by:
+    ref: plummer2023icf p335
+    method: page image read in the 2026-12-11 provenance round
 - site: segregation.py#WET_1000C_RATE_UM_MIN
   quantity: wet O2 growth rate at 1000 C, (100) Si, 0.2 um oxide
   code_units: um/min
@@ -7144,30 +7193,40 @@ records:
 - site: segregation.py#SI_CONSUMED_FRACTION
   quantity: silicon consumed per unit oxide grown
   code_units: '1'
-  status: second-hand
+  status: own calculation
+  formula: N1_O2 / N_Si
+  inputs:
+    N1_O2: 2.2e+22
+    N_Si: 5.0e+22
+  input_sources:
+    N1_O2: 'plummer2023icf PDF p.262 (book p.250): "For O2 oxidation N1 = 2.2 x 10^22 cm^-3"; page image read 2026-12-11'
+    N_Si: 'plummer2023icf PDF p.613 (Appendix A.5): "Atomic density 5 x 10^22 cm^-3"; page image read 2026-12-11'
   source:
     key: plummer2023icf
-    locator: ch 6 text (44 percent), page not recorded
     citation: 'Plummer, James D.; Griffin, Peter B., Integrated Circuit Fabrication: Science and Technology, Cambridge University
       Press (2023)'
     doi: 10.1017/9781009303606
     isbn: 978-1-009-30358-3
-  printed:
-    text: '0.44'
-    units: '1'
-    transcribed_from: segregation.py comment '44 percent ... ICF chapter 6'; not read on a page
+  notes: The book never prints 0.44. Fig. 6.4 (PDF p.258) draws 1 unit of silicon becoming 1 below plus 1.2 above the original
+    surface (2.2 total, text p.257), i.e. 1/2.2 = 0.4545; the 0.44 follows from the two rounded densities above. Default 0.44
+    chosen by the maintainer, C-51 settled 2026-12-08; 0.455 kept in DISPUTES.md. Same derivation and value as the oxidation
+    repo kinetics.py#SI_CONSUMED_FRACTION.
+  conflicts:
+  - C-51
   dispute:
-    register: proposed C-51 (A2 audit 2026-12-04)
-    note: 0.44 vs 1/2.2 = 0.4545 (ICF Fig. 6.4 caption prints a 2.2 thickness expansion); the oxidation repo keeps its own
-      copy; research thread confirming
-  uncertainty: *id001
+    register: C-51 (default 0.44 settled by the maintainer 2026-12-08; listed in DISPUTES.md)
+    note: 0.44 from the rounded densities vs 1/2.2 = 0.4545 from the same book's Fig. 6.4; kept failing on purpose
+  uncertainty:
+    status: not_stated
+    checked: 'plummer2023icf PDF p.262 and p.613: both densities printed without uncertainty'
 - site: predep.py#B_SOLID_SOLUBILITY_950C
   quantity: boron solid solubility at 950 C (approximate)
   code_units: cm**-3
-  status: second-hand
+  status: verified in print
   source:
     key: plummer2023icf
-    locator: section 7.5 (page not recorded)
+    page_pdf: 325
+    locator: 'section 7.5 worked example: "the solid solubility at 950 C is approximately 2.5x10^20 cm-3" (book p.313)'
     citation: 'Plummer, James D.; Griffin, Peter B., Integrated Circuit Fabrication: Science and Technology, Cambridge University
       Press (2023)'
     doi: 10.1017/9781009303606
@@ -7175,8 +7234,13 @@ records:
   printed:
     text: '2.5e+20'
     units: as code
-    transcribed_from: predep.py (second-hand)
-  uncertainty: *id001
+    transcribed_from: plummer2023icf PDF p.325, page image read 2026-12-11
+  uncertainty:
+    status: not_stated
+    checked: 'plummer2023icf PDF p.325: printed as an approximate value with no stated uncertainty'
+  verified_by:
+    ref: plummer2023icf p325
+    method: page image read in the 2026-12-11 provenance round
 - site: profiles.py#TYPE_V_REL_TOL
   quantity: relative tolerance for 'on the type V curve'
   code_units: '1'

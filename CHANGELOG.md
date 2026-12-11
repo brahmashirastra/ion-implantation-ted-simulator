@@ -5,6 +5,7 @@ All notable changes to this project, in the [Keep a Changelog](https://keepachan
 ## [Unreleased]
 
 ### Changed
+- Provenance: nine single values read on their pages (ICF eq 7.50 segregation, boron solubility at 950 C, displacement energy, plane spacing, d_I = 51 exp(-1.8/kT), Table 8.1 lowest energy; Gibbons As and P nuclear stopping at 100 keV); none differed. The silicon-consumed fraction is now the oxidation repo's own calculation (2.2e22/5.0e22 = 0.44), still disputed on purpose (C-51). Unverified 39 -> 29, incomplete 26 -> 19.
 - Gibbons SiO2 range tables (B, P, As, Sb, 10 to 200 keV) read on the sheet images (PDF p.57, 39, 59, 61): nine misread digits corrected, two of them above 1 % (P at 10 keV, Rp +4.9 % and dRp +9 %; B at 10 keV, Rp +2.8 %). Unverified 43 -> 39. D-41.
 - Provenance: all 124 Gibbons LSS rows the code uses (B, As, P, Sb in Si; Rp, dRp, gamma) are read on the sheets (PDF p.6, 4, 24, 2); 110 were second-hand, none differed. Unverified 153 -> 43.
 - Provenance: every number now has a record (168 untraced SRIM and TRIM table entries are recorded as unverified local runs whose raw output is not archived). All 60 ICF Table 8.1 records are read on the page (PDF p.369); 40 were second-hand. Checker: 0 untraced; unverified 191 -> 153.

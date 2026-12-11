@@ -63,8 +63,10 @@ SEGREGATION_M = {
     "phosphorus": 10.0,
 }
 
-# Silicon consumed per unit oxide grown, ICF chapter 6 (44 percent). The oxidation repo keeps its own copy
-# (no imports between suite repos); disputed against 1/2.2 = 0.4545 (provenance record, A2 audit).
+# Silicon consumed per unit oxide grown: N1(O2)/N(Si) = 2.2e22/5.0e22 = 0.44, both densities as ICF prints
+# them (PDF p.262 and Appendix A.5, p.613). ICF's 2.2x expansion (Fig. 6.4) gives 1/2.2 = 0.4545 instead; the
+# book never prints 0.44. The maintainer chose 0.44 (C-51). The oxidation repo keeps its own copy (no imports
+# between suite repos).
 SI_CONSUMED_FRACTION = 0.44
 
 # Wet O2, 1000 C, (100) Si, oxide 0.2 um: dx/dt = B/(A + 2x) with plummer2023icf Table 6-1 (PDF p264), B/A divided
