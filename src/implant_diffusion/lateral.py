@@ -59,12 +59,13 @@ GIBBONS_DRPERP_UM = {
 }
 
 # Hobler, Langer, Selberherr 1987 (SSE 30, 445-455), amorphous Si, valid 10-300 keV (p.448).
-# Coefficients as transcribed in tcad-plan refs/sources_C_process.md 4c (one reader): second-hand.
+# Coefficients read on the page images 2026-12-11 (PDF p.4 Table 1, p.5 Table 2, p.8 Table 5; second
+# reader after tcad-plan refs/sources_C_process.md 4c). Phosphorus Table 1 a3 corrected 0.000826 -> 0.000828.
 # Table 1: Rp = a1 E^a2 + a3 (um, E keV); Table 2: sigma_z, same form; Table 5: sigma_x, a1..a9 of eq 10.
 HOBLER_ENERGY_RANGE_KEV = (10.0, 300.0)
 HOBLER_RP = {
     "boron": (0.00969, 0.767, -0.01815),
-    "phosphorus": (0.001555, 0.958, 0.000826),
+    "phosphorus": (0.001555, 0.958, 0.000828),
     "arsenic": (0.000688, 0.983, 0.003962),
     "antimony": (0.000668, 0.921, 0.005072),
 }

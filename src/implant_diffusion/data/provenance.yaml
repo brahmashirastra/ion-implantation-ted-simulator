@@ -7028,10 +7028,11 @@ records:
 - site: lateral.py#HOBLER_ENERGY_RANGE_KEV
   quantity: Hobler fit validity range
   code_units: keV
-  status: second-hand
+  status: verified in print
   source:
     key: hobler1987
-    locator: text, printed p.448
+    page_pdf: 4
+    locator: 'text: "the fitting formulae are valid only in the range of 10-300 keV", printed p.448'
     citation: Hobler, G.; Langer, E.; Selberherr, S., "Two-Dimensional Modeling of Ion Implantation with Spatial Moments",
       Solid-State Electronics 30, 445-455 (1987)
   printed:
@@ -7039,16 +7040,23 @@ records:
       /0: '10.0'
       /1: '300.0'
     units: as code
-    transcribed_from: lateral.py (second-hand, one reader)
-  uncertainty: *id001
+    transcribed_from: hobler1987 PDF p.4, page image read 2026-12-11 (second reader; the first was tcad-plan refs/sources_C_process.md
+      4c)
+  uncertainty:
+    status: not_stated
+    checked: 'hobler1987 PDF p.4: coefficients printed without uncertainty'
+  verified_by:
+    ref: hobler1987 p4
+    method: page image read in the 2026-12-11 provenance round, every cell the code uses
 - site: lateral.py#HOBLER_RP
   quantity: Hobler Table 1 coefficients
   code_units:
     /*/*: '1'
-  status: second-hand
+  status: verified in print
   source:
     key: hobler1987
-    locator: Table 1 (page not recorded); transcribed in tcad-plan refs/sources_C_process.md 4c, one reader
+    page_pdf: 4
+    locator: Table 1, projected range Rp, a1..a3 for B, P, As, Sb, printed p.448
     citation: Hobler, G.; Langer, E.; Selberherr, S., "Two-Dimensional Modeling of Ion Implantation with Spatial Moments",
       Solid-State Electronics 30, 445-455 (1987)
   printed:
@@ -7058,7 +7066,7 @@ records:
       /boron/2: '-0.01815'
       /phosphorus/0: '0.001555'
       /phosphorus/1: '0.958'
-      /phosphorus/2: '0.000826'
+      /phosphorus/2: '0.000828'
       /arsenic/0: '0.000688'
       /arsenic/1: '0.983'
       /arsenic/2: '0.003962'
@@ -7066,17 +7074,25 @@ records:
       /antimony/1: '0.921'
       /antimony/2: '0.005072'
     units: as code
-    transcribed_from: lateral.py (second-hand, one reader)
+    transcribed_from: hobler1987 PDF p.4, page image read 2026-12-11 (second reader; the first was tcad-plan refs/sources_C_process.md
+      4c)
   notes: coefficients of fits in um and keV; units carried per term
-  uncertainty: *id001
+  uncertainty:
+    status: not_stated
+    checked: 'hobler1987 PDF p.4: coefficients printed without uncertainty; Table 1 prints the fit mean square error per species
+      (B 1.41 %, P 0.57 %, As 0.59 %, Sb 0.57 %), which is the quality of the fit, not an uncertainty of the coefficients'
+  verified_by:
+    ref: hobler1987 p4
+    method: page image read in the 2026-12-11 provenance round, every cell the code uses
 - site: lateral.py#HOBLER_SIGMA_Z
   quantity: Hobler Table 2 coefficients
   code_units:
     /*/*: '1'
-  status: second-hand
+  status: verified in print
   source:
     key: hobler1987
-    locator: Table 2 (page not recorded); transcribed in tcad-plan refs/sources_C_process.md 4c, one reader
+    page_pdf: 5
+    locator: Table 2, vertical standard deviation sigma_z, a1..a3 for B, P, As, Sb, printed p.449
     citation: Hobler, G.; Langer, E.; Selberherr, S., "Two-Dimensional Modeling of Ion Implantation with Spatial Moments",
       Solid-State Electronics 30, 445-455 (1987)
   printed:
@@ -7094,17 +7110,25 @@ records:
       /antimony/1: '0.884'
       /antimony/2: '0.000923'
     units: as code
-    transcribed_from: lateral.py (second-hand, one reader)
+    transcribed_from: hobler1987 PDF p.5, page image read 2026-12-11 (second reader; the first was tcad-plan refs/sources_C_process.md
+      4c)
   notes: coefficients of fits in um and keV; units carried per term
-  uncertainty: *id001
+  uncertainty:
+    status: not_stated
+    checked: 'hobler1987 PDF p.5: coefficients printed without uncertainty; Table 2 prints the fit mean square error per species
+      (B 1.92 %, P 1.73 %, As 0.30 %, Sb 0.35 %), which is the quality of the fit, not an uncertainty of the coefficients'
+  verified_by:
+    ref: hobler1987 p5
+    method: page image read in the 2026-12-11 provenance round, every cell the code uses
 - site: lateral.py#HOBLER_SIGMA_X
   quantity: Hobler Table 5, eq 10 coefficients
   code_units:
     /*/*: '1'
-  status: second-hand
+  status: verified in print
   source:
     key: hobler1987
-    locator: Table 5, eq 10 (page not recorded); transcribed in tcad-plan refs/sources_C_process.md 4c, one reader
+    page_pdf: 8
+    locator: Table 5, lateral standard deviation sigma_x (eq 10), a1..a9 for B, P, As, Sb, printed p.452
     citation: Hobler, G.; Langer, E.; Selberherr, S., "Two-Dimensional Modeling of Ion Implantation with Spatial Moments",
       Solid-State Electronics 30, 445-455 (1987)
   printed:
@@ -7146,9 +7170,15 @@ records:
       /antimony/7: '-0.000425'
       /antimony/8: '0.7529'
     units: as code
-    transcribed_from: lateral.py (second-hand, one reader)
+    transcribed_from: hobler1987 PDF p.8, page image read 2026-12-11 (second reader; the first was tcad-plan refs/sources_C_process.md
+      4c)
   notes: coefficients of fits in um and keV; units carried per term
-  uncertainty: *id001
+  uncertainty:
+    status: not_stated
+    checked: 'hobler1987 PDF p.8: coefficients printed without uncertainty'
+  verified_by:
+    ref: hobler1987 p8
+    method: page image read in the 2026-12-11 provenance round, every cell the code uses
 - site: segregation.py#SEGREGATION_M
   quantity: segregation coefficient m = C_Si / C_SiO2 (eq 7.50, approximate)
   code_units: '1'

@@ -314,3 +314,9 @@ Context: the four `GIBBONS_SIO2` tables (B, P, As, Sb in SiO2, 10 to 200 keV, Rp
 Options: A keep the code values and mark the nine differing cells disputed; B correct them to the sheets, as D-37 did for the silicon sheets.
 Chosen: B. Decided by the assistant under the maintainer's delegation for overnight provenance work, 2026-12-11; easy to revert. Corrected: B 10 keV Rp 0.0290 -> 0.0298, B 140 keV Rp 0.4175 -> 0.4179, P 10 keV 0.0103/0.0044 -> 0.0108/0.0048, As 60 keV dRp 0.0098 -> 0.0099, Sb 70 keV dRp 0.0079 -> 0.0078, Sb 110 keV Rp 0.0407 -> 0.0406, Sb 160 keV dRp 0.0148 -> 0.0149, Sb 190 keV Rp 0.0635 -> 0.0639.
 Consequence: seven are last-digit changes (under 1 %). Two are larger: P at 10 keV, Rp +4.9 % and dRp +9 %; B at 10 keV, Rp +2.8 %. These move oxide-mask ranges only near 10 keV (log-log interpolation to 20 keV). The SiO2 atomic density inputs (0.2663e23 Si, 0.5326e23 O) were read on the p.57 header. No spec benchmark uses these cells.
+
+## D-42 implant: Hobler 1987 coefficients read a second time
+Context: C-41, T-I5-2. The Hobler Table 1, 2 and 5 coefficients and the 10-300 keV range had one reader (tcad-plan refs/sources_C_process.md 4c). All were read on the page images (hobler1987 PDF p.4, 5, 8) on 2026-12-11.
+Options: A keep the code value where it differs and mark it disputed; B correct it to the page.
+Chosen: B. Decided by the assistant under the maintainer's delegation for overnight provenance work, 2026-12-11. One cell differed: phosphorus Table 1 a3, 0.000826 -> 0.000828.
+Consequence: phosphorus Rp moves by 2e-6 um (constant term), far below the fit's printed 0.57 % mean square error. The T-I5-2 skip in tests/test_lateral.py is left as it is; whether a second reading lifts it is the maintainer's call. tcad-plan refs/sources_C_process.md 4c still prints 0.000826 (single-writer file, not edited here).
