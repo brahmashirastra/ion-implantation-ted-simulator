@@ -94,8 +94,8 @@ ICF_TABLE_7_3 = {
                    "Dmm": (44.2, 4.37)},
 }
 
-# fair1981: B Table 7.2, As Table 7.3 (fair1981_ch7); P and Sb carry the same terms as icf (Vol I ch03
-# tab:imp:dsets). Three-term P, B D+ 0.76 (C-05); As 0.066 / 12.0 (C-27).
+# fair1981: B Table 7.2, As, P and Sb Table 7.3 (fair1981_ch7 PDF p.28, p.30); P and Sb are the same numbers
+# ICF Table 7.3 prints (Vol I ch03 tab:imp:dsets calls them "as icf"). Three-term P, B D+ 0.76 (C-05); As 0.066 / 12.0 (C-27).
 FAIR1981_TERMS = {
     "boron":      {"D0": (0.037, 3.46), "Dp": (0.76, 3.46)},
     "arsenic":    {"D0": (0.066, 3.44), "Dm": (12.0, 4.05)},
@@ -104,7 +104,8 @@ FAIR1981_TERMS = {
                    "Dmm": (44.2, 4.37)},
 }
 
-# fahey1989_suprem: Table IV (fahey1989). P D0 3.84 (D-2, C-45), other P terms and Sb as Fair.
+# fahey1989_suprem: Table IV (fahey1989 PDF p.88), every term as printed. P D0 3.84 (D-2, C-45); the other
+# P terms and Sb equal Fair's.
 FAHEY1989_SUPREM_TERMS = {
     "boron":      {"D0": (0.278, 3.40), "Dp": (0.23, 3.40)},
     "arsenic":    {"D0": (8.0, 4.05),   "Dm": (12.8, 4.05)},

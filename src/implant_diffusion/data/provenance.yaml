@@ -386,10 +386,11 @@ records:
   code_units:
     /*/0: cm**2/s
     /*/1: eV
-  status: second-hand
+  status: verified in print
   source:
     key: fair1981_ch7
-    locator: Vol I ch03 tab:imp:dsets assigns the icf Table 7.3 terms to P and Sb in this set; no page in fair1981_ch7
+    page_pdf: 30
+    locator: Table 7.3, Sb row (D0, Q, D-, Q-); the same numbers ICF Table 7.3 prints
     citation: Fair, Richard B., Concentration Profiles of Diffused Dopants in Silicon, North-Holland (1981)
   printed:
     cells:
@@ -398,18 +399,25 @@ records:
       /Dm/0: '15.0'
       /Dm/1: '4.08'
     units: as code
-    transcribed_from: diffusivity.py (second-hand, Vol I ch03)
+    transcribed_from: fair1981_ch7 PDF p.30, page image read 2026-12-11
   same_as: diffusivity.py#ICF_TABLE_7_3/antimony
-  uncertainty: *id001
+  uncertainty:
+    status: not_stated
+    checked: 'fair1981_ch7 PDF p.30: printed without uncertainty'
+  verified_by:
+    ref: fair1981_ch7 p30
+    method: page image read in the 2026-12-11 provenance round, every cell the code uses
 - site: diffusivity.py#FAIR1981_TERMS/phosphorus
   quantity: 'fair1981 set, phosphorus: the icf terms (Vol I ch03 tab:imp:dsets)'
   code_units:
     /*/0: cm**2/s
     /*/1: eV
-  status: second-hand
+  status: verified in print
   source:
     key: fair1981_ch7
-    locator: Vol I ch03 tab:imp:dsets assigns the icf Table 7.3 terms to P and Sb in this set; no page in fair1981_ch7
+    page_pdf: 30
+    locator: Table 7.3, P row (D0, Q, D-, Q-, D=, Q=); the same numbers ICF Table 7.3 prints, which is why Vol I ch03 tab:imp:dsets
+      calls them "as icf"
     citation: Fair, Richard B., Concentration Profiles of Diffused Dopants in Silicon, North-Holland (1981)
   printed:
     cells:
@@ -420,18 +428,24 @@ records:
       /Dmm/0: '44.2'
       /Dmm/1: '4.37'
     units: as code
-    transcribed_from: diffusivity.py (second-hand, Vol I ch03)
+    transcribed_from: fair1981_ch7 PDF p.30, page image read 2026-12-11
   same_as: diffusivity.py#ICF_TABLE_7_3/phosphorus
-  uncertainty: *id001
+  uncertainty:
+    status: not_stated
+    checked: 'fair1981_ch7 PDF p.30: printed without uncertainty'
+  verified_by:
+    ref: fair1981_ch7 p30
+    method: page image read in the 2026-12-11 provenance round, every cell the code uses
 - site: diffusivity.py#FAHEY1989_SUPREM_TERMS/antimony
   quantity: 'fahey1989_suprem set, Sb: as Fair'
   code_units:
     /*/0: cm**2/s
     /*/1: eV
-  status: second-hand
+  status: verified in print
   source:
     key: fahey1989
-    locator: 'Vol I appB tab:b-diff: Sb as Fair; no page in fahey1989'
+    page_pdf: 88
+    locator: 'Table IV (diffusion parameters used in SUPREM), Sb row: D0 0.214, E0 3.65, D- 15.0, E- 4.08'
     citation: Fahey, P. M.; Griffin, P. B.; Plummer, J. D., "Point Defects and Dopant Diffusion in Silicon", Reviews of Modern
       Physics 61, 289-384 (1989)
     doi: 10.1103/RevModPhys.61.289
@@ -442,18 +456,24 @@ records:
       /Dm/0: '15.0'
       /Dm/1: '4.08'
     units: as code
-    transcribed_from: diffusivity.py (second-hand, Vol I appB)
+    transcribed_from: fahey1989 PDF p.88, page image read 2026-12-11
   same_as: diffusivity.py#FAIR1981_TERMS/antimony
-  uncertainty: *id001
+  uncertainty:
+    status: not_stated
+    checked: 'fahey1989 PDF p.88: printed without uncertainty'
+  verified_by:
+    ref: fahey1989 p88
+    method: page image read in the 2026-12-11 provenance round, every cell the code uses
 - site: diffusivity.py#FAHEY1989_SUPREM_TERMS/phosphorus
   quantity: 'fahey1989_suprem set, P: D0 3.84 (D-2), D- and D= as Fair'
   code_units:
     /*/0: cm**2/s
     /*/1: eV
-  status: second-hand
+  status: verified in print
   source:
     key: fahey1989
-    locator: Vol I ch03 tab:imp:dsets; D-2 (C-45); no page
+    page_pdf: 88
+    locator: 'Table IV (diffusion parameters used in SUPREM), P row: D0 3.84, E0 3.66, D- 4.44, E- 4.00, D= 44.2, E= 4.37'
     citation: Fahey, P. M.; Griffin, P. B.; Plummer, J. D., "Point Defects and Dopant Diffusion in Silicon", Reviews of Modern
       Physics 61, 289-384 (1989)
     doi: 10.1103/RevModPhys.61.289
@@ -466,10 +486,15 @@ records:
       /Dmm/0: '44.2'
       /Dmm/1: '4.37'
     units: as code
-    transcribed_from: diffusivity.py (second-hand, Vol I ch03)
+    transcribed_from: fahey1989 PDF p.88, page image read 2026-12-11
   conflicts:
   - C-45
-  uncertainty: *id001
+  uncertainty:
+    status: not_stated
+    checked: 'fahey1989 PDF p.88: printed without uncertainty'
+  verified_by:
+    ref: fahey1989 p88
+    method: page image read in the 2026-12-11 provenance round, every cell the code uses
 - site: diffusivity.py#HADDARA2000_TERMS/boron/Dint
   quantity: haddara2000 boron intrinsic D (eq 4)
   code_units:
@@ -6255,33 +6280,43 @@ records:
 - site: electrical.py#MU_N_LIGHT
   quantity: lightly doped Si electron drift mobility, 300 K
   code_units: cm**2/(V*s)
-  status: second-hand
+  status: verified in print
   source:
     key: sze_ng2007
-    locator: Appendix H, Properties of Si (no registry row)
     page_pdf: 1429
+    locator: Appendix H, Properties of Si and GaAs, drift mobility, electrons, Si column
     citation: Sze, S. M.; Ng, Kwok K., Physics of Semiconductor Devices, Wiley (2007)
     isbn: 978-0-471-14323-9
   printed:
     text: '1450.0'
     units: as code
-    transcribed_from: electrical.py (second-hand)
-  uncertainty: *id001
+    transcribed_from: sze_ng2007 PDF p.1429, page image read 2026-12-11
+  uncertainty:
+    status: not_stated
+    checked: 'sze_ng2007 PDF p.1429: printed without uncertainty'
+  verified_by:
+    ref: sze_ng2007 p1429
+    method: page image read in the 2026-12-11 provenance round, every cell the code uses
 - site: electrical.py#MU_P_LIGHT
   quantity: lightly doped Si hole drift mobility, 300 K
   code_units: cm**2/(V*s)
-  status: second-hand
+  status: verified in print
   source:
     key: sze_ng2007
-    locator: Appendix H, Properties of Si (no registry row)
     page_pdf: 1429
+    locator: Appendix H, Properties of Si and GaAs, drift mobility, holes, Si column
     citation: Sze, S. M.; Ng, Kwok K., Physics of Semiconductor Devices, Wiley (2007)
     isbn: 978-0-471-14323-9
   printed:
     text: '500.0'
     units: as code
-    transcribed_from: electrical.py (second-hand)
-  uncertainty: *id001
+    transcribed_from: sze_ng2007 PDF p.1429, page image read 2026-12-11
+  uncertainty:
+    status: not_stated
+    checked: 'sze_ng2007 PDF p.1429: printed without uncertainty'
+  verified_by:
+    ref: sze_ng2007 p1429
+    method: page image read in the 2026-12-11 provenance round, every cell the code uses
 - site: electrical.py#CAUGHEY_THOMAS/n
   quantity: 'Caughey-Thomas Table I (n): mu_max, mu_min, alpha, N_ref'
   code_units:
