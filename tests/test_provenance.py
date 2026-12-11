@@ -88,6 +88,17 @@ def test_gibbons_cells_corrected_to_the_sheets():
     assert not [w for cat, w, _ in P.check().failures if cat in ("BROKEN", "DISPUTED") and "#GIBBONS_LSS/" in w]
 
 
+def test_gibbons_sio2_cells_corrected_to_the_sheets():
+    # gibbons1975 SiO2 sheets, page images read 2026-12-11 (excerpt PDF p.57 B, p.39 P, p.59 As, p.61 Sb); D-41
+    from implant_diffusion.range_tables import GIBBONS_SIO2 as G
+    assert G["boron"][10] == (0.0298, 0.0143) and G["boron"][140][0] == 0.4179
+    assert G["phosphorus"][10] == (0.0108, 0.0048)
+    assert G["arsenic"][60][1] == 0.0099
+    assert G["antimony"][70][1] == 0.0078 and G["antimony"][110][0] == 0.0406
+    assert G["antimony"][160][1] == 0.0149 and G["antimony"][190][0] == 0.0639
+    assert not [w for cat, w, _ in P.check().failures if "#GIBBONS_SIO2/" in w]
+
+
 @pytest.mark.parametrize("text,value", [("1.04 × 10^5", 1.04e5), ("6.57 x 10^10", 6.57e10), ("28,600", 28600.0),
                                         ("8.617 333 262", 8.617333262), ("−0.5", -0.5), ("1.04e5", 1.04e5)])
 def test_printed_number_parser(text, value):

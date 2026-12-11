@@ -308,3 +308,9 @@ Options: handoff A keep a bare number only; B also accept the oxidation repo's r
 Chosen: B for the handoff, A for the rate. `anneal_with_ted` refuses a record whose quantity, f_I set, temperature or Si-consumption fraction differ. A bare number is still accepted, states no convention and is not checked. The rate stays 0.0069 (0.6 % below the computed 0.006938), so no figure changes.
 Consequence: the oxidation repo writes only f_I set `am82`, so its record is always refused and the AM82 comparison (IM-V3) still cannot run. `tests/test_oed_handoff.py`, `tests/test_wet_rate.py`.
 Register: C-49 stays open.
+
+## D-41 implant: Gibbons SiO2 cells taken from print
+Context: the four `GIBBONS_SIO2` tables (B, P, As, Sb in SiO2, 10 to 200 keV, Rp and dRp) were second-hand with no page recorded. All 80 rows were read on the sheet page images (gibbons1975_sio2_excerpt PDF p.57, 39, 59, 61) on 2026-12-11.
+Options: A keep the code values and mark the nine differing cells disputed; B correct them to the sheets, as D-37 did for the silicon sheets.
+Chosen: B. Decided by the assistant under the maintainer's delegation for overnight provenance work, 2026-12-11; easy to revert. Corrected: B 10 keV Rp 0.0290 -> 0.0298, B 140 keV Rp 0.4175 -> 0.4179, P 10 keV 0.0103/0.0044 -> 0.0108/0.0048, As 60 keV dRp 0.0098 -> 0.0099, Sb 70 keV dRp 0.0079 -> 0.0078, Sb 110 keV Rp 0.0407 -> 0.0406, Sb 160 keV dRp 0.0148 -> 0.0149, Sb 190 keV Rp 0.0635 -> 0.0639.
+Consequence: seven are last-digit changes (under 1 %). Two are larger: P at 10 keV, Rp +4.9 % and dRp +9 %; B at 10 keV, Rp +2.8 %. These move oxide-mask ranges only near 10 keV (log-log interpolation to 20 keV). The SiO2 atomic density inputs (0.2663e23 Si, 0.5326e23 O) were read on the p.57 header. No spec benchmark uses these cells.

@@ -21,10 +21,6 @@ INCOMPLETE predep.py#B_SOLID_SOLUBILITY_950C
 INCOMPLETE range_tables.py#ASHWORTH_ANCHORS/arsenic,100.0,45
 INCOMPLETE range_tables.py#ASHWORTH_ANCHORS/boron,40.0,0
 INCOMPLETE range_tables.py#ASHWORTH_ANCHORS/boron,40.0,45
-INCOMPLETE range_tables.py#GIBBONS_SIO2/antimony
-INCOMPLETE range_tables.py#GIBBONS_SIO2/arsenic
-INCOMPLETE range_tables.py#GIBBONS_SIO2/boron
-INCOMPLETE range_tables.py#GIBBONS_SIO2/phosphorus
 INCOMPLETE range_tables.py#SRIM_SR_NM
 INCOMPLETE range_tables.py#TRIM_RUNS
 INCOMPLETE segregation.py#SEGREGATION_M
@@ -99,10 +95,6 @@ UNCERTAINTY range_tables.py#ASHWORTH_ANCHORS/arsenic,100.0,0
 UNCERTAINTY range_tables.py#ASHWORTH_ANCHORS/arsenic,100.0,45
 UNCERTAINTY range_tables.py#ASHWORTH_ANCHORS/boron,40.0,0
 UNCERTAINTY range_tables.py#ASHWORTH_ANCHORS/boron,40.0,45
-UNCERTAINTY range_tables.py#GIBBONS_SIO2/antimony
-UNCERTAINTY range_tables.py#GIBBONS_SIO2/arsenic
-UNCERTAINTY range_tables.py#GIBBONS_SIO2/boron
-UNCERTAINTY range_tables.py#GIBBONS_SIO2/phosphorus
 UNCERTAINTY range_tables.py#LOW_ENERGY_KEV
 UNCERTAINTY range_tables.py#N_SIO2_CM3
 UNCERTAINTY range_tables.py#N_SI_CM3
@@ -149,10 +141,6 @@ UNVERIFIED range_tables.py#ASHWORTH_ANCHORS/arsenic,100.0,0
 UNVERIFIED range_tables.py#ASHWORTH_ANCHORS/arsenic,100.0,45
 UNVERIFIED range_tables.py#ASHWORTH_ANCHORS/boron,40.0,0
 UNVERIFIED range_tables.py#ASHWORTH_ANCHORS/boron,40.0,45
-UNVERIFIED range_tables.py#GIBBONS_SIO2/antimony
-UNVERIFIED range_tables.py#GIBBONS_SIO2/arsenic
-UNVERIFIED range_tables.py#GIBBONS_SIO2/boron
-UNVERIFIED range_tables.py#GIBBONS_SIO2/phosphorus
 UNVERIFIED range_tables.py#LOW_ENERGY_KEV
 UNVERIFIED range_tables.py#SRIM_SR_NM
 UNVERIFIED range_tables.py#TRIM_RUNS
