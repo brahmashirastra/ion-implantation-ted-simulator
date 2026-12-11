@@ -990,7 +990,7 @@ records:
     /0: um
     /1: um
     /2: '1'
-  status: second-hand
+  status: verified in print
   source:
     key: gibbons1975
     page_pdf: 4
@@ -1004,8 +1004,13 @@ records:
       /1: '0.0036'
       /2: '0.675'
     units: as code
-    transcribed_from: range_tables.py transcription of the sheet (not re-read in R1)
-  uncertainty: *id001
+    transcribed_from: gibbons1975_si_sheets PDF p.4, page image read 2026-12-11 (200 dpi crops)
+  verified_by:
+    ref: gibbons1975_si_sheets p4
+    method: page image read in the 2026-12-11 provenance round, Rp, dRp and gamma columns, every row the code uses
+  uncertainty:
+    status: not_stated
+    checked: 'gibbons1975_si_sheets PDF p.4 (arsenic in Si sheet): printed without uncertainty'
 - site: range_tables.py#GIBBONS_LSS/arsenic/20
   quantity: 'Gibbons LSS arsenic in Si, 20 keV: Rp (um), dRp (um), gamma'
   code_units: *id003
@@ -1013,7 +1018,9 @@ records:
     /0: imp.gibbons.As.20keV.Rp
     /1: imp.gibbons.As.20keV.dRp
     /2: imp.gibbons.As.20keV.gamma
-  uncertainty: *id001
+  uncertainty:
+    status: not_stated
+    checked: 'gibbons1975_si_sheets PDF p.4 (arsenic in Si sheet): printed without uncertainty'
   source:
     key: gibbons1975
     citation: 'Gibbons, James F.; Johnson, William S.; Mylroie, Steven W., Projected Range Statistics: Semiconductors and
@@ -1037,7 +1044,7 @@ records:
 - site: range_tables.py#GIBBONS_LSS/arsenic/30
   quantity: 'Gibbons LSS arsenic in Si, 30 keV: Rp (um), dRp (um), gamma'
   code_units: *id003
-  status: second-hand
+  status: verified in print
   source:
     key: gibbons1975
     page_pdf: 4
@@ -1048,15 +1055,20 @@ records:
   printed:
     cells:
       /0: '0.0215'
-      /1: '0.008'
+      /1: '0.0080'
       /2: '0.635'
     units: as code
-    transcribed_from: range_tables.py transcription of the sheet (not re-read in R1)
-  uncertainty: *id001
+    transcribed_from: gibbons1975_si_sheets PDF p.4, page image read 2026-12-11 (200 dpi crops)
+  verified_by:
+    ref: gibbons1975_si_sheets p4
+    method: page image read in the 2026-12-11 provenance round, Rp, dRp and gamma columns, every row the code uses
+  uncertainty:
+    status: not_stated
+    checked: 'gibbons1975_si_sheets PDF p.4 (arsenic in Si sheet): printed without uncertainty'
 - site: range_tables.py#GIBBONS_LSS/arsenic/40
   quantity: 'Gibbons LSS arsenic in Si, 40 keV: Rp (um), dRp (um), gamma'
   code_units: *id003
-  status: second-hand
+  status: verified in print
   source:
     key: gibbons1975
     page_pdf: 4
@@ -1070,9 +1082,14 @@ records:
       /1: '0.0099'
       /2: '0.627'
     units: as code
-    transcribed_from: range_tables.py transcription of the sheet (not re-read in R1); cells /0 from the A2 audit report cell
+    transcribed_from: gibbons1975_si_sheets PDF p.4, page image read 2026-12-11 (200 dpi crops)
+  verified_by:
+    ref: gibbons1975_si_sheets p4
+    method: page image read in the 2026-12-11 provenance round, Rp, dRp and gamma columns, every row the code uses
       table, page image read by the audit
-  uncertainty: *id001
+  uncertainty:
+    status: not_stated
+    checked: 'gibbons1975_si_sheets PDF p.4 (arsenic in Si sheet): printed without uncertainty'
   notes: Rp corrected to the sheet value, page image viewed 2026-12-05 (D-37)
 - site: range_tables.py#GIBBONS_LSS/arsenic/50
   quantity: 'Gibbons LSS arsenic in Si, 50 keV: Rp (um), dRp (um), gamma'
@@ -1081,7 +1098,9 @@ records:
     /0: imp.gibbons.As.50keV.Rp
     /1: imp.gibbons.As.50keV.dRp
     /2: imp.gibbons.As.50keV.gamma
-  uncertainty: *id001
+  uncertainty:
+    status: not_stated
+    checked: 'gibbons1975_si_sheets PDF p.4 (arsenic in Si sheet): printed without uncertainty'
   source:
     key: gibbons1975
     citation: 'Gibbons, James F.; Johnson, William S.; Mylroie, Steven W., Projected Range Statistics: Semiconductors and
@@ -1104,7 +1123,7 @@ records:
 - site: range_tables.py#GIBBONS_LSS/arsenic/60
   quantity: 'Gibbons LSS arsenic in Si, 60 keV: Rp (um), dRp (um), gamma'
   code_units: *id003
-  status: second-hand
+  status: verified in print
   source:
     key: gibbons1975
     page_pdf: 4
@@ -1118,12 +1137,17 @@ records:
       /1: '0.0136'
       /2: '0.611'
     units: as code
-    transcribed_from: range_tables.py transcription of the sheet (not re-read in R1)
-  uncertainty: *id001
+    transcribed_from: gibbons1975_si_sheets PDF p.4, page image read 2026-12-11 (200 dpi crops)
+  verified_by:
+    ref: gibbons1975_si_sheets p4
+    method: page image read in the 2026-12-11 provenance round, Rp, dRp and gamma columns, every row the code uses
+  uncertainty:
+    status: not_stated
+    checked: 'gibbons1975_si_sheets PDF p.4 (arsenic in Si sheet): printed without uncertainty'
 - site: range_tables.py#GIBBONS_LSS/arsenic/70
   quantity: 'Gibbons LSS arsenic in Si, 70 keV: Rp (um), dRp (um), gamma'
   code_units: *id003
-  status: second-hand
+  status: verified in print
   source:
     key: gibbons1975
     page_pdf: 4
@@ -1137,12 +1161,17 @@ records:
       /1: '0.0154'
       /2: '0.604'
     units: as code
-    transcribed_from: range_tables.py transcription of the sheet (not re-read in R1)
-  uncertainty: *id001
+    transcribed_from: gibbons1975_si_sheets PDF p.4, page image read 2026-12-11 (200 dpi crops)
+  verified_by:
+    ref: gibbons1975_si_sheets p4
+    method: page image read in the 2026-12-11 provenance round, Rp, dRp and gamma columns, every row the code uses
+  uncertainty:
+    status: not_stated
+    checked: 'gibbons1975_si_sheets PDF p.4 (arsenic in Si sheet): printed without uncertainty'
 - site: range_tables.py#GIBBONS_LSS/arsenic/80
   quantity: 'Gibbons LSS arsenic in Si, 80 keV: Rp (um), dRp (um), gamma'
   code_units: *id003
-  status: second-hand
+  status: verified in print
   source:
     key: gibbons1975
     page_pdf: 4
@@ -1156,12 +1185,17 @@ records:
       /1: '0.0172'
       /2: '0.597'
     units: as code
-    transcribed_from: range_tables.py transcription of the sheet (not re-read in R1)
-  uncertainty: *id001
+    transcribed_from: gibbons1975_si_sheets PDF p.4, page image read 2026-12-11 (200 dpi crops)
+  verified_by:
+    ref: gibbons1975_si_sheets p4
+    method: page image read in the 2026-12-11 provenance round, Rp, dRp and gamma columns, every row the code uses
+  uncertainty:
+    status: not_stated
+    checked: 'gibbons1975_si_sheets PDF p.4 (arsenic in Si sheet): printed without uncertainty'
 - site: range_tables.py#GIBBONS_LSS/arsenic/90
   quantity: 'Gibbons LSS arsenic in Si, 90 keV: Rp (um), dRp (um), gamma'
   code_units: *id003
-  status: second-hand
+  status: verified in print
   source:
     key: gibbons1975
     page_pdf: 4
@@ -1171,12 +1205,17 @@ records:
     isbn: 0470297395
   printed:
     cells:
-      /0: '0.053'
+      /0: '0.0530'
       /1: '0.0189'
-      /2: '0.59'
+      /2: '0.590'
     units: as code
-    transcribed_from: range_tables.py transcription of the sheet (not re-read in R1)
-  uncertainty: *id001
+    transcribed_from: gibbons1975_si_sheets PDF p.4, page image read 2026-12-11 (200 dpi crops)
+  verified_by:
+    ref: gibbons1975_si_sheets p4
+    method: page image read in the 2026-12-11 provenance round, Rp, dRp and gamma columns, every row the code uses
+  uncertainty:
+    status: not_stated
+    checked: 'gibbons1975_si_sheets PDF p.4 (arsenic in Si sheet): printed without uncertainty'
 - site: range_tables.py#GIBBONS_LSS/arsenic/100
   quantity: 'Gibbons LSS arsenic in Si, 100 keV: Rp (um), dRp (um), gamma'
   code_units: *id003
@@ -1184,7 +1223,9 @@ records:
     /0: imp.gibbons.As.100keV.Rp
     /1: imp.gibbons.As.100keV.dRp
     /2: imp.gibbons.As.100keV.gamma
-  uncertainty: *id001
+  uncertainty:
+    status: not_stated
+    checked: 'gibbons1975_si_sheets PDF p.4 (arsenic in Si sheet): printed without uncertainty'
   source:
     key: gibbons1975
     citation: 'Gibbons, James F.; Johnson, William S.; Mylroie, Steven W., Projected Range Statistics: Semiconductors and
@@ -1207,7 +1248,7 @@ records:
 - site: range_tables.py#GIBBONS_LSS/arsenic/120
   quantity: 'Gibbons LSS arsenic in Si, 120 keV: Rp (um), dRp (um), gamma'
   code_units: *id003
-  status: second-hand
+  status: verified in print
   source:
     key: gibbons1975
     page_pdf: 4
@@ -1221,12 +1262,17 @@ records:
       /1: '0.0241'
       /2: '0.569'
     units: as code
-    transcribed_from: range_tables.py transcription of the sheet (not re-read in R1)
-  uncertainty: *id001
+    transcribed_from: gibbons1975_si_sheets PDF p.4, page image read 2026-12-11 (200 dpi crops)
+  verified_by:
+    ref: gibbons1975_si_sheets p4
+    method: page image read in the 2026-12-11 provenance round, Rp, dRp and gamma columns, every row the code uses
+  uncertainty:
+    status: not_stated
+    checked: 'gibbons1975_si_sheets PDF p.4 (arsenic in Si sheet): printed without uncertainty'
 - site: range_tables.py#GIBBONS_LSS/arsenic/140
   quantity: 'Gibbons LSS arsenic in Si, 140 keV: Rp (um), dRp (um), gamma'
   code_units: *id003
-  status: second-hand
+  status: verified in print
   source:
     key: gibbons1975
     page_pdf: 4
@@ -1240,12 +1286,17 @@ records:
       /1: '0.0275'
       /2: '0.557'
     units: as code
-    transcribed_from: range_tables.py transcription of the sheet (not re-read in R1)
-  uncertainty: *id001
+    transcribed_from: gibbons1975_si_sheets PDF p.4, page image read 2026-12-11 (200 dpi crops)
+  verified_by:
+    ref: gibbons1975_si_sheets p4
+    method: page image read in the 2026-12-11 provenance round, Rp, dRp and gamma columns, every row the code uses
+  uncertainty:
+    status: not_stated
+    checked: 'gibbons1975_si_sheets PDF p.4 (arsenic in Si sheet): printed without uncertainty'
 - site: range_tables.py#GIBBONS_LSS/arsenic/160
   quantity: 'Gibbons LSS arsenic in Si, 160 keV: Rp (um), dRp (um), gamma'
   code_units: *id003
-  status: second-hand
+  status: verified in print
   source:
     key: gibbons1975
     page_pdf: 4
@@ -1259,12 +1310,17 @@ records:
       /1: '0.0308'
       /2: '0.544'
     units: as code
-    transcribed_from: range_tables.py transcription of the sheet (not re-read in R1)
-  uncertainty: *id001
+    transcribed_from: gibbons1975_si_sheets PDF p.4, page image read 2026-12-11 (200 dpi crops)
+  verified_by:
+    ref: gibbons1975_si_sheets p4
+    method: page image read in the 2026-12-11 provenance round, Rp, dRp and gamma columns, every row the code uses
+  uncertainty:
+    status: not_stated
+    checked: 'gibbons1975_si_sheets PDF p.4 (arsenic in Si sheet): printed without uncertainty'
 - site: range_tables.py#GIBBONS_LSS/arsenic/180
   quantity: 'Gibbons LSS arsenic in Si, 180 keV: Rp (um), dRp (um), gamma'
   code_units: *id003
-  status: second-hand
+  status: verified in print
   source:
     key: gibbons1975
     page_pdf: 4
@@ -1278,12 +1334,17 @@ records:
       /1: '0.0341'
       /2: '0.529'
     units: as code
-    transcribed_from: range_tables.py transcription of the sheet (not re-read in R1)
-  uncertainty: *id001
+    transcribed_from: gibbons1975_si_sheets PDF p.4, page image read 2026-12-11 (200 dpi crops)
+  verified_by:
+    ref: gibbons1975_si_sheets p4
+    method: page image read in the 2026-12-11 provenance round, Rp, dRp and gamma columns, every row the code uses
+  uncertainty:
+    status: not_stated
+    checked: 'gibbons1975_si_sheets PDF p.4 (arsenic in Si sheet): printed without uncertainty'
 - site: range_tables.py#GIBBONS_LSS/arsenic/200
   quantity: 'Gibbons LSS arsenic in Si, 200 keV: Rp (um), dRp (um), gamma'
   code_units: *id003
-  status: second-hand
+  status: verified in print
   source:
     key: gibbons1975
     page_pdf: 4
@@ -1297,14 +1358,19 @@ records:
       /1: '0.0374'
       /2: '0.522'
     units: as code
-    transcribed_from: range_tables.py transcription of the sheet (not re-read in R1); cells /0 from the A2 audit report cell
+    transcribed_from: gibbons1975_si_sheets PDF p.4, page image read 2026-12-11 (200 dpi crops)
+  verified_by:
+    ref: gibbons1975_si_sheets p4
+    method: page image read in the 2026-12-11 provenance round, Rp, dRp and gamma columns, every row the code uses
       table, page image read by the audit
-  uncertainty: *id001
+  uncertainty:
+    status: not_stated
+    checked: 'gibbons1975_si_sheets PDF p.4 (arsenic in Si sheet): printed without uncertainty'
   notes: Rp corrected to the sheet value, page image viewed 2026-12-05 (D-37)
 - site: range_tables.py#GIBBONS_LSS/arsenic/500
   quantity: 'Gibbons LSS arsenic in Si, 500 keV: Rp (um), dRp (um), gamma'
   code_units: *id003
-  status: second-hand
+  status: verified in print
   source:
     key: gibbons1975
     page_pdf: 4
@@ -1318,12 +1384,17 @@ records:
       /1: '0.0826'
       /2: '0.317'
     units: as code
-    transcribed_from: range_tables.py transcription of the sheet (not re-read in R1)
-  uncertainty: *id001
+    transcribed_from: gibbons1975_si_sheets PDF p.4, page image read 2026-12-11 (200 dpi crops)
+  verified_by:
+    ref: gibbons1975_si_sheets p4
+    method: page image read in the 2026-12-11 provenance round, Rp, dRp and gamma columns, every row the code uses
+  uncertainty:
+    status: not_stated
+    checked: 'gibbons1975_si_sheets PDF p.4 (arsenic in Si sheet): printed without uncertainty'
 - site: range_tables.py#GIBBONS_LSS/arsenic/1000
   quantity: 'Gibbons LSS arsenic in Si, 1000 keV: Rp (um), dRp (um), gamma'
   code_units: *id003
-  status: second-hand
+  status: verified in print
   source:
     key: gibbons1975
     page_pdf: 4
@@ -1337,14 +1408,19 @@ records:
       /1: '0.1425'
       /2: '0.147'
     units: as code
-    transcribed_from: range_tables.py transcription of the sheet (not re-read in R1); cells /1 from the A2 audit report cell
+    transcribed_from: gibbons1975_si_sheets PDF p.4, page image read 2026-12-11 (200 dpi crops)
+  verified_by:
+    ref: gibbons1975_si_sheets p4
+    method: page image read in the 2026-12-11 provenance round, Rp, dRp and gamma columns, every row the code uses
       table, page image read by the audit
-  uncertainty: *id001
+  uncertainty:
+    status: not_stated
+    checked: 'gibbons1975_si_sheets PDF p.4 (arsenic in Si sheet): printed without uncertainty'
   notes: dRp corrected to the sheet value, page image viewed 2026-12-05 (D-37)
 - site: range_tables.py#GIBBONS_LSS/phosphorus/10
   quantity: 'Gibbons LSS phosphorus in Si, 10 keV: Rp (um), dRp (um), gamma'
   code_units: *id003
-  status: second-hand
+  status: verified in print
   source:
     key: gibbons1975
     page_pdf: 24
@@ -1358,8 +1434,13 @@ records:
       /1: '0.0069'
       /2: '0.641'
     units: as code
-    transcribed_from: range_tables.py transcription of the sheet (not re-read in R1)
-  uncertainty: *id001
+    transcribed_from: gibbons1975_si_sheets PDF p.24, page image read 2026-12-11 (200 dpi crops)
+  verified_by:
+    ref: gibbons1975_si_sheets p24
+    method: page image read in the 2026-12-11 provenance round, Rp, dRp and gamma columns, every row the code uses
+  uncertainty:
+    status: not_stated
+    checked: 'gibbons1975_si_sheets PDF p.24 (phosphorus in Si sheet): printed without uncertainty'
 - site: range_tables.py#GIBBONS_LSS/phosphorus/20
   quantity: 'Gibbons LSS phosphorus in Si, 20 keV: Rp (um), dRp (um), gamma'
   code_units: *id003
@@ -1367,7 +1448,9 @@ records:
     /0: imp.gibbons.P.20keV.Rp
     /1: imp.gibbons.P.20keV.dRp
     /2: imp.gibbons.P.20keV.gamma
-  uncertainty: *id001
+  uncertainty:
+    status: not_stated
+    checked: 'gibbons1975_si_sheets PDF p.24 (phosphorus in Si sheet): printed without uncertainty'
   source:
     key: gibbons1975
     citation: 'Gibbons, James F.; Johnson, William S.; Mylroie, Steven W., Projected Range Statistics: Semiconductors and
@@ -1390,7 +1473,7 @@ records:
 - site: range_tables.py#GIBBONS_LSS/phosphorus/30
   quantity: 'Gibbons LSS phosphorus in Si, 30 keV: Rp (um), dRp (um), gamma'
   code_units: *id003
-  status: second-hand
+  status: verified in print
   source:
     key: gibbons1975
     page_pdf: 24
@@ -1404,12 +1487,17 @@ records:
       /1: '0.0166'
       /2: '0.459'
     units: as code
-    transcribed_from: range_tables.py transcription of the sheet (not re-read in R1)
-  uncertainty: *id001
+    transcribed_from: gibbons1975_si_sheets PDF p.24, page image read 2026-12-11 (200 dpi crops)
+  verified_by:
+    ref: gibbons1975_si_sheets p24
+    method: page image read in the 2026-12-11 provenance round, Rp, dRp and gamma columns, every row the code uses
+  uncertainty:
+    status: not_stated
+    checked: 'gibbons1975_si_sheets PDF p.24 (phosphorus in Si sheet): printed without uncertainty'
 - site: range_tables.py#GIBBONS_LSS/phosphorus/40
   quantity: 'Gibbons LSS phosphorus in Si, 40 keV: Rp (um), dRp (um), gamma'
   code_units: *id003
-  status: second-hand
+  status: verified in print
   source:
     key: gibbons1975
     page_pdf: 24
@@ -1423,8 +1511,13 @@ records:
       /1: '0.0212'
       /2: '0.384'
     units: as code
-    transcribed_from: range_tables.py transcription of the sheet (not re-read in R1)
-  uncertainty: *id001
+    transcribed_from: gibbons1975_si_sheets PDF p.24, page image read 2026-12-11 (200 dpi crops)
+  verified_by:
+    ref: gibbons1975_si_sheets p24
+    method: page image read in the 2026-12-11 provenance round, Rp, dRp and gamma columns, every row the code uses
+  uncertainty:
+    status: not_stated
+    checked: 'gibbons1975_si_sheets PDF p.24 (phosphorus in Si sheet): printed without uncertainty'
 - site: range_tables.py#GIBBONS_LSS/phosphorus/50
   quantity: 'Gibbons LSS phosphorus in Si, 50 keV: Rp (um), dRp (um), gamma'
   code_units: *id003
@@ -1432,7 +1525,9 @@ records:
     /0: imp.gibbons.P.50keV.Rp
     /1: imp.gibbons.P.50keV.dRp
     /2: imp.gibbons.P.50keV.gamma
-  uncertainty: *id001
+  uncertainty:
+    status: not_stated
+    checked: 'gibbons1975_si_sheets PDF p.24 (phosphorus in Si sheet): printed without uncertainty'
   source:
     key: gibbons1975
     citation: 'Gibbons, James F.; Johnson, William S.; Mylroie, Steven W., Projected Range Statistics: Semiconductors and
@@ -1455,7 +1550,7 @@ records:
 - site: range_tables.py#GIBBONS_LSS/phosphorus/60
   quantity: 'Gibbons LSS phosphorus in Si, 60 keV: Rp (um), dRp (um), gamma'
   code_units: *id003
-  status: second-hand
+  status: verified in print
   source:
     key: gibbons1975
     page_pdf: 24
@@ -1465,16 +1560,21 @@ records:
     isbn: 0470297395
   printed:
     cells:
-      /0: '0.073'
+      /0: '0.0730'
       /1: '0.0298'
       /2: '0.261'
     units: as code
-    transcribed_from: range_tables.py transcription of the sheet (not re-read in R1)
-  uncertainty: *id001
+    transcribed_from: gibbons1975_si_sheets PDF p.24, page image read 2026-12-11 (200 dpi crops)
+  verified_by:
+    ref: gibbons1975_si_sheets p24
+    method: page image read in the 2026-12-11 provenance round, Rp, dRp and gamma columns, every row the code uses
+  uncertainty:
+    status: not_stated
+    checked: 'gibbons1975_si_sheets PDF p.24 (phosphorus in Si sheet): printed without uncertainty'
 - site: range_tables.py#GIBBONS_LSS/phosphorus/70
   quantity: 'Gibbons LSS phosphorus in Si, 70 keV: Rp (um), dRp (um), gamma'
   code_units: *id003
-  status: second-hand
+  status: verified in print
   source:
     key: gibbons1975
     page_pdf: 24
@@ -1485,15 +1585,20 @@ records:
   printed:
     cells:
       /0: '0.0855'
-      /1: '0.034'
+      /1: '0.0340'
       /2: '0.209'
     units: as code
-    transcribed_from: range_tables.py transcription of the sheet (not re-read in R1)
-  uncertainty: *id001
+    transcribed_from: gibbons1975_si_sheets PDF p.24, page image read 2026-12-11 (200 dpi crops)
+  verified_by:
+    ref: gibbons1975_si_sheets p24
+    method: page image read in the 2026-12-11 provenance round, Rp, dRp and gamma columns, every row the code uses
+  uncertainty:
+    status: not_stated
+    checked: 'gibbons1975_si_sheets PDF p.24 (phosphorus in Si sheet): printed without uncertainty'
 - site: range_tables.py#GIBBONS_LSS/phosphorus/80
   quantity: 'Gibbons LSS phosphorus in Si, 80 keV: Rp (um), dRp (um), gamma'
   code_units: *id003
-  status: second-hand
+  status: verified in print
   source:
     key: gibbons1975
     page_pdf: 24
@@ -1504,15 +1609,20 @@ records:
   printed:
     cells:
       /0: '0.0981'
-      /1: '0.038'
+      /1: '0.0380'
       /2: '0.162'
     units: as code
-    transcribed_from: range_tables.py transcription of the sheet (not re-read in R1)
-  uncertainty: *id001
+    transcribed_from: gibbons1975_si_sheets PDF p.24, page image read 2026-12-11 (200 dpi crops)
+  verified_by:
+    ref: gibbons1975_si_sheets p24
+    method: page image read in the 2026-12-11 provenance round, Rp, dRp and gamma columns, every row the code uses
+  uncertainty:
+    status: not_stated
+    checked: 'gibbons1975_si_sheets PDF p.24 (phosphorus in Si sheet): printed without uncertainty'
 - site: range_tables.py#GIBBONS_LSS/phosphorus/90
   quantity: 'Gibbons LSS phosphorus in Si, 90 keV: Rp (um), dRp (um), gamma'
   code_units: *id003
-  status: second-hand
+  status: verified in print
   source:
     key: gibbons1975
     page_pdf: 24
@@ -1526,8 +1636,13 @@ records:
       /1: '0.0418'
       /2: '0.119'
     units: as code
-    transcribed_from: range_tables.py transcription of the sheet (not re-read in R1)
-  uncertainty: *id001
+    transcribed_from: gibbons1975_si_sheets PDF p.24, page image read 2026-12-11 (200 dpi crops)
+  verified_by:
+    ref: gibbons1975_si_sheets p24
+    method: page image read in the 2026-12-11 provenance round, Rp, dRp and gamma columns, every row the code uses
+  uncertainty:
+    status: not_stated
+    checked: 'gibbons1975_si_sheets PDF p.24 (phosphorus in Si sheet): printed without uncertainty'
 - site: range_tables.py#GIBBONS_LSS/phosphorus/100
   quantity: 'Gibbons LSS phosphorus in Si, 100 keV: Rp (um), dRp (um), gamma'
   code_units: *id003
@@ -1535,7 +1650,9 @@ records:
     /0: imp.gibbons.P.100keV.Rp
     /1: imp.gibbons.P.100keV.dRp
     /2: imp.gibbons.P.100keV.gamma
-  uncertainty: *id001
+  uncertainty:
+    status: not_stated
+    checked: 'gibbons1975_si_sheets PDF p.24 (phosphorus in Si sheet): printed without uncertainty'
   source:
     key: gibbons1975
     citation: 'Gibbons, James F.; Johnson, William S.; Mylroie, Steven W., Projected Range Statistics: Semiconductors and
@@ -1558,7 +1675,7 @@ records:
 - site: range_tables.py#GIBBONS_LSS/phosphorus/110
   quantity: 'Gibbons LSS phosphorus in Si, 110 keV: Rp (um), dRp (um), gamma'
   code_units: *id003
-  status: second-hand
+  status: verified in print
   source:
     key: gibbons1975
     page_pdf: 24
@@ -1572,12 +1689,17 @@ records:
       /1: '0.0492'
       /2: '0.044'
     units: as code
-    transcribed_from: range_tables.py transcription of the sheet (not re-read in R1)
-  uncertainty: *id001
+    transcribed_from: gibbons1975_si_sheets PDF p.24, page image read 2026-12-11 (200 dpi crops)
+  verified_by:
+    ref: gibbons1975_si_sheets p24
+    method: page image read in the 2026-12-11 provenance round, Rp, dRp and gamma columns, every row the code uses
+  uncertainty:
+    status: not_stated
+    checked: 'gibbons1975_si_sheets PDF p.24 (phosphorus in Si sheet): printed without uncertainty'
 - site: range_tables.py#GIBBONS_LSS/phosphorus/120
   quantity: 'Gibbons LSS phosphorus in Si, 120 keV: Rp (um), dRp (um), gamma'
   code_units: *id003
-  status: second-hand
+  status: verified in print
   source:
     key: gibbons1975
     page_pdf: 24
@@ -1591,12 +1713,17 @@ records:
       /1: '0.0528'
       /2: '0.011'
     units: as code
-    transcribed_from: range_tables.py transcription of the sheet (not re-read in R1)
-  uncertainty: *id001
+    transcribed_from: gibbons1975_si_sheets PDF p.24, page image read 2026-12-11 (200 dpi crops)
+  verified_by:
+    ref: gibbons1975_si_sheets p24
+    method: page image read in the 2026-12-11 provenance round, Rp, dRp and gamma columns, every row the code uses
+  uncertainty:
+    status: not_stated
+    checked: 'gibbons1975_si_sheets PDF p.24 (phosphorus in Si sheet): printed without uncertainty'
 - site: range_tables.py#GIBBONS_LSS/phosphorus/130
   quantity: 'Gibbons LSS phosphorus in Si, 130 keV: Rp (um), dRp (um), gamma'
   code_units: *id003
-  status: second-hand
+  status: verified in print
   source:
     key: gibbons1975
     page_pdf: 24
@@ -1610,12 +1737,17 @@ records:
       /1: '0.0562'
       /2: '-0.021'
     units: as code
-    transcribed_from: range_tables.py transcription of the sheet (not re-read in R1)
-  uncertainty: *id001
+    transcribed_from: gibbons1975_si_sheets PDF p.24, page image read 2026-12-11 (200 dpi crops)
+  verified_by:
+    ref: gibbons1975_si_sheets p24
+    method: page image read in the 2026-12-11 provenance round, Rp, dRp and gamma columns, every row the code uses
+  uncertainty:
+    status: not_stated
+    checked: 'gibbons1975_si_sheets PDF p.24 (phosphorus in Si sheet): printed without uncertainty'
 - site: range_tables.py#GIBBONS_LSS/phosphorus/140
   quantity: 'Gibbons LSS phosphorus in Si, 140 keV: Rp (um), dRp (um), gamma'
   code_units: *id003
-  status: second-hand
+  status: verified in print
   source:
     key: gibbons1975
     page_pdf: 24
@@ -1629,8 +1761,13 @@ records:
       /1: '0.0595'
       /2: '-0.049'
     units: as code
-    transcribed_from: range_tables.py transcription of the sheet (not re-read in R1)
-  uncertainty: *id001
+    transcribed_from: gibbons1975_si_sheets PDF p.24, page image read 2026-12-11 (200 dpi crops)
+  verified_by:
+    ref: gibbons1975_si_sheets p24
+    method: page image read in the 2026-12-11 provenance round, Rp, dRp and gamma columns, every row the code uses
+  uncertainty:
+    status: not_stated
+    checked: 'gibbons1975_si_sheets PDF p.24 (phosphorus in Si sheet): printed without uncertainty'
 - site: range_tables.py#GIBBONS_LSS/phosphorus/150
   quantity: 'Gibbons LSS phosphorus in Si, 150 keV: Rp (um), dRp (um), gamma'
   code_units: *id003
@@ -1638,7 +1775,9 @@ records:
     /0: imp.gibbons.P.150keV.Rp
     /1: imp.gibbons.P.150keV.dRp
     /2: imp.gibbons.P.150keV.gamma
-  uncertainty: *id001
+  uncertainty:
+    status: not_stated
+    checked: 'gibbons1975_si_sheets PDF p.24 (phosphorus in Si sheet): printed without uncertainty'
   source:
     key: gibbons1975
     citation: 'Gibbons, James F.; Johnson, William S.; Mylroie, Steven W., Projected Range Statistics: Semiconductors and
@@ -1661,7 +1800,7 @@ records:
 - site: range_tables.py#GIBBONS_LSS/phosphorus/160
   quantity: 'Gibbons LSS phosphorus in Si, 160 keV: Rp (um), dRp (um), gamma'
   code_units: *id003
-  status: second-hand
+  status: verified in print
   source:
     key: gibbons1975
     page_pdf: 24
@@ -1673,14 +1812,19 @@ records:
     cells:
       /0: '0.2019'
       /1: '0.0659'
-      /2: '-0.1'
+      /2: '-0.100'
     units: as code
-    transcribed_from: range_tables.py transcription of the sheet (not re-read in R1)
-  uncertainty: *id001
+    transcribed_from: gibbons1975_si_sheets PDF p.24, page image read 2026-12-11 (200 dpi crops)
+  verified_by:
+    ref: gibbons1975_si_sheets p24
+    method: page image read in the 2026-12-11 provenance round, Rp, dRp and gamma columns, every row the code uses
+  uncertainty:
+    status: not_stated
+    checked: 'gibbons1975_si_sheets PDF p.24 (phosphorus in Si sheet): printed without uncertainty'
 - site: range_tables.py#GIBBONS_LSS/phosphorus/170
   quantity: 'Gibbons LSS phosphorus in Si, 170 keV: Rp (um), dRp (um), gamma'
   code_units: *id003
-  status: second-hand
+  status: verified in print
   source:
     key: gibbons1975
     page_pdf: 24
@@ -1694,12 +1838,17 @@ records:
       /1: '0.0689'
       /2: '-0.122'
     units: as code
-    transcribed_from: range_tables.py transcription of the sheet (not re-read in R1)
-  uncertainty: *id001
+    transcribed_from: gibbons1975_si_sheets PDF p.24, page image read 2026-12-11 (200 dpi crops)
+  verified_by:
+    ref: gibbons1975_si_sheets p24
+    method: page image read in the 2026-12-11 provenance round, Rp, dRp and gamma columns, every row the code uses
+  uncertainty:
+    status: not_stated
+    checked: 'gibbons1975_si_sheets PDF p.24 (phosphorus in Si sheet): printed without uncertainty'
 - site: range_tables.py#GIBBONS_LSS/phosphorus/180
   quantity: 'Gibbons LSS phosphorus in Si, 180 keV: Rp (um), dRp (um), gamma'
   code_units: *id003
-  status: second-hand
+  status: verified in print
   source:
     key: gibbons1975
     page_pdf: 24
@@ -1713,12 +1862,17 @@ records:
       /1: '0.0719'
       /2: '-0.141'
     units: as code
-    transcribed_from: range_tables.py transcription of the sheet (not re-read in R1)
-  uncertainty: *id001
+    transcribed_from: gibbons1975_si_sheets PDF p.24, page image read 2026-12-11 (200 dpi crops)
+  verified_by:
+    ref: gibbons1975_si_sheets p24
+    method: page image read in the 2026-12-11 provenance round, Rp, dRp and gamma columns, every row the code uses
+  uncertainty:
+    status: not_stated
+    checked: 'gibbons1975_si_sheets PDF p.24 (phosphorus in Si sheet): printed without uncertainty'
 - site: range_tables.py#GIBBONS_LSS/phosphorus/190
   quantity: 'Gibbons LSS phosphorus in Si, 190 keV: Rp (um), dRp (um), gamma'
   code_units: *id003
-  status: second-hand
+  status: verified in print
   source:
     key: gibbons1975
     page_pdf: 24
@@ -1732,12 +1886,17 @@ records:
       /1: '0.0747'
       /2: '-0.158'
     units: as code
-    transcribed_from: range_tables.py transcription of the sheet (not re-read in R1)
-  uncertainty: *id001
+    transcribed_from: gibbons1975_si_sheets PDF p.24, page image read 2026-12-11 (200 dpi crops)
+  verified_by:
+    ref: gibbons1975_si_sheets p24
+    method: page image read in the 2026-12-11 provenance round, Rp, dRp and gamma columns, every row the code uses
+  uncertainty:
+    status: not_stated
+    checked: 'gibbons1975_si_sheets PDF p.24 (phosphorus in Si sheet): printed without uncertainty'
 - site: range_tables.py#GIBBONS_LSS/phosphorus/200
   quantity: 'Gibbons LSS phosphorus in Si, 200 keV: Rp (um), dRp (um), gamma'
   code_units: *id003
-  status: second-hand
+  status: verified in print
   source:
     key: gibbons1975
     page_pdf: 24
@@ -1751,14 +1910,19 @@ records:
       /1: '0.0775'
       /2: '-0.181'
     units: as code
-    transcribed_from: range_tables.py transcription of the sheet (not re-read in R1); cells /0 from the A2 audit report cell
+    transcribed_from: gibbons1975_si_sheets PDF p.24, page image read 2026-12-11 (200 dpi crops)
+  verified_by:
+    ref: gibbons1975_si_sheets p24
+    method: page image read in the 2026-12-11 provenance round, Rp, dRp and gamma columns, every row the code uses
       table, page image read by the audit
-  uncertainty: *id001
+  uncertainty:
+    status: not_stated
+    checked: 'gibbons1975_si_sheets PDF p.24 (phosphorus in Si sheet): printed without uncertainty'
   notes: Rp corrected to the sheet value, page image viewed 2026-12-05 (D-37)
 - site: range_tables.py#GIBBONS_LSS/phosphorus/220
   quantity: 'Gibbons LSS phosphorus in Si, 220 keV: Rp (um), dRp (um), gamma'
   code_units: *id003
-  status: second-hand
+  status: verified in print
   source:
     key: gibbons1975
     page_pdf: 24
@@ -1772,14 +1936,19 @@ records:
       /1: '0.0829'
       /2: '-0.224'
     units: as code
-    transcribed_from: range_tables.py transcription of the sheet (not re-read in R1); cells /0 from the A2 audit report cell
+    transcribed_from: gibbons1975_si_sheets PDF p.24, page image read 2026-12-11 (200 dpi crops)
+  verified_by:
+    ref: gibbons1975_si_sheets p24
+    method: page image read in the 2026-12-11 provenance round, Rp, dRp and gamma columns, every row the code uses
       table, page image read by the audit
-  uncertainty: *id001
+  uncertainty:
+    status: not_stated
+    checked: 'gibbons1975_si_sheets PDF p.24 (phosphorus in Si sheet): printed without uncertainty'
   notes: Rp corrected to the sheet value, page image viewed 2026-12-05 (D-37)
 - site: range_tables.py#GIBBONS_LSS/phosphorus/240
   quantity: 'Gibbons LSS phosphorus in Si, 240 keV: Rp (um), dRp (um), gamma'
   code_units: *id003
-  status: second-hand
+  status: verified in print
   source:
     key: gibbons1975
     page_pdf: 24
@@ -1790,15 +1959,20 @@ records:
   printed:
     cells:
       /0: '0.3054'
-      /1: '0.088'
+      /1: '0.0880'
       /2: '-0.263'
     units: as code
-    transcribed_from: range_tables.py transcription of the sheet (not re-read in R1)
-  uncertainty: *id001
+    transcribed_from: gibbons1975_si_sheets PDF p.24, page image read 2026-12-11 (200 dpi crops)
+  verified_by:
+    ref: gibbons1975_si_sheets p24
+    method: page image read in the 2026-12-11 provenance round, Rp, dRp and gamma columns, every row the code uses
+  uncertainty:
+    status: not_stated
+    checked: 'gibbons1975_si_sheets PDF p.24 (phosphorus in Si sheet): printed without uncertainty'
 - site: range_tables.py#GIBBONS_LSS/phosphorus/260
   quantity: 'Gibbons LSS phosphorus in Si, 260 keV: Rp (um), dRp (um), gamma'
   code_units: *id003
-  status: second-hand
+  status: verified in print
   source:
     key: gibbons1975
     page_pdf: 24
@@ -1812,12 +1986,17 @@ records:
       /1: '0.0928'
       /2: '-0.298'
     units: as code
-    transcribed_from: range_tables.py transcription of the sheet (not re-read in R1)
-  uncertainty: *id001
+    transcribed_from: gibbons1975_si_sheets PDF p.24, page image read 2026-12-11 (200 dpi crops)
+  verified_by:
+    ref: gibbons1975_si_sheets p24
+    method: page image read in the 2026-12-11 provenance round, Rp, dRp and gamma columns, every row the code uses
+  uncertainty:
+    status: not_stated
+    checked: 'gibbons1975_si_sheets PDF p.24 (phosphorus in Si sheet): printed without uncertainty'
 - site: range_tables.py#GIBBONS_LSS/phosphorus/280
   quantity: 'Gibbons LSS phosphorus in Si, 280 keV: Rp (um), dRp (um), gamma'
   code_units: *id003
-  status: second-hand
+  status: verified in print
   source:
     key: gibbons1975
     page_pdf: 24
@@ -1831,12 +2010,17 @@ records:
       /1: '0.0974'
       /2: '-0.332'
     units: as code
-    transcribed_from: range_tables.py transcription of the sheet (not re-read in R1)
-  uncertainty: *id001
+    transcribed_from: gibbons1975_si_sheets PDF p.24, page image read 2026-12-11 (200 dpi crops)
+  verified_by:
+    ref: gibbons1975_si_sheets p24
+    method: page image read in the 2026-12-11 provenance round, Rp, dRp and gamma columns, every row the code uses
+  uncertainty:
+    status: not_stated
+    checked: 'gibbons1975_si_sheets PDF p.24 (phosphorus in Si sheet): printed without uncertainty'
 - site: range_tables.py#GIBBONS_LSS/phosphorus/300
   quantity: 'Gibbons LSS phosphorus in Si, 300 keV: Rp (um), dRp (um), gamma'
   code_units: *id003
-  status: second-hand
+  status: verified in print
   source:
     key: gibbons1975
     page_pdf: 24
@@ -1850,12 +2034,17 @@ records:
       /1: '0.1017'
       /2: '-0.365'
     units: as code
-    transcribed_from: range_tables.py transcription of the sheet (not re-read in R1)
-  uncertainty: *id001
+    transcribed_from: gibbons1975_si_sheets PDF p.24, page image read 2026-12-11 (200 dpi crops)
+  verified_by:
+    ref: gibbons1975_si_sheets p24
+    method: page image read in the 2026-12-11 provenance round, Rp, dRp and gamma columns, every row the code uses
+  uncertainty:
+    status: not_stated
+    checked: 'gibbons1975_si_sheets PDF p.24 (phosphorus in Si sheet): printed without uncertainty'
 - site: range_tables.py#GIBBONS_LSS/phosphorus/320
   quantity: 'Gibbons LSS phosphorus in Si, 320 keV: Rp (um), dRp (um), gamma'
   code_units: *id003
-  status: second-hand
+  status: verified in print
   source:
     key: gibbons1975
     page_pdf: 24
@@ -1865,16 +2054,21 @@ records:
     isbn: 0470297395
   printed:
     cells:
-      /0: '0.406'
+      /0: '0.4060'
       /1: '0.1059'
       /2: '-0.396'
     units: as code
-    transcribed_from: range_tables.py transcription of the sheet (not re-read in R1)
-  uncertainty: *id001
+    transcribed_from: gibbons1975_si_sheets PDF p.24, page image read 2026-12-11 (200 dpi crops)
+  verified_by:
+    ref: gibbons1975_si_sheets p24
+    method: page image read in the 2026-12-11 provenance round, Rp, dRp and gamma columns, every row the code uses
+  uncertainty:
+    status: not_stated
+    checked: 'gibbons1975_si_sheets PDF p.24 (phosphorus in Si sheet): printed without uncertainty'
 - site: range_tables.py#GIBBONS_LSS/phosphorus/340
   quantity: 'Gibbons LSS phosphorus in Si, 340 keV: Rp (um), dRp (um), gamma'
   code_units: *id003
-  status: second-hand
+  status: verified in print
   source:
     key: gibbons1975
     page_pdf: 24
@@ -1888,12 +2082,17 @@ records:
       /1: '0.1098'
       /2: '-0.424'
     units: as code
-    transcribed_from: range_tables.py transcription of the sheet (not re-read in R1)
-  uncertainty: *id001
+    transcribed_from: gibbons1975_si_sheets PDF p.24, page image read 2026-12-11 (200 dpi crops)
+  verified_by:
+    ref: gibbons1975_si_sheets p24
+    method: page image read in the 2026-12-11 provenance round, Rp, dRp and gamma columns, every row the code uses
+  uncertainty:
+    status: not_stated
+    checked: 'gibbons1975_si_sheets PDF p.24 (phosphorus in Si sheet): printed without uncertainty'
 - site: range_tables.py#GIBBONS_LSS/phosphorus/360
   quantity: 'Gibbons LSS phosphorus in Si, 360 keV: Rp (um), dRp (um), gamma'
   code_units: *id003
-  status: second-hand
+  status: verified in print
   source:
     key: gibbons1975
     page_pdf: 24
@@ -1907,12 +2106,17 @@ records:
       /1: '0.1136'
       /2: '-0.451'
     units: as code
-    transcribed_from: range_tables.py transcription of the sheet (not re-read in R1)
-  uncertainty: *id001
+    transcribed_from: gibbons1975_si_sheets PDF p.24, page image read 2026-12-11 (200 dpi crops)
+  verified_by:
+    ref: gibbons1975_si_sheets p24
+    method: page image read in the 2026-12-11 provenance round, Rp, dRp and gamma columns, every row the code uses
+  uncertainty:
+    status: not_stated
+    checked: 'gibbons1975_si_sheets PDF p.24 (phosphorus in Si sheet): printed without uncertainty'
 - site: range_tables.py#GIBBONS_LSS/phosphorus/380
   quantity: 'Gibbons LSS phosphorus in Si, 380 keV: Rp (um), dRp (um), gamma'
   code_units: *id003
-  status: second-hand
+  status: verified in print
   source:
     key: gibbons1975
     page_pdf: 24
@@ -1922,16 +2126,21 @@ records:
     isbn: 0470297395
   printed:
     cells:
-      /0: '0.479'
+      /0: '0.4790'
       /1: '0.1172'
       /2: '-0.475'
     units: as code
-    transcribed_from: range_tables.py transcription of the sheet (not re-read in R1)
-  uncertainty: *id001
+    transcribed_from: gibbons1975_si_sheets PDF p.24, page image read 2026-12-11 (200 dpi crops)
+  verified_by:
+    ref: gibbons1975_si_sheets p24
+    method: page image read in the 2026-12-11 provenance round, Rp, dRp and gamma columns, every row the code uses
+  uncertainty:
+    status: not_stated
+    checked: 'gibbons1975_si_sheets PDF p.24 (phosphorus in Si sheet): printed without uncertainty'
 - site: range_tables.py#GIBBONS_LSS/phosphorus/400
   quantity: 'Gibbons LSS phosphorus in Si, 400 keV: Rp (um), dRp (um), gamma'
   code_units: *id003
-  status: second-hand
+  status: verified in print
   source:
     key: gibbons1975
     page_pdf: 24
@@ -1945,12 +2154,17 @@ records:
       /1: '0.1206'
       /2: '-0.501'
     units: as code
-    transcribed_from: range_tables.py transcription of the sheet (not re-read in R1)
-  uncertainty: *id001
+    transcribed_from: gibbons1975_si_sheets PDF p.24, page image read 2026-12-11 (200 dpi crops)
+  verified_by:
+    ref: gibbons1975_si_sheets p24
+    method: page image read in the 2026-12-11 provenance round, Rp, dRp and gamma columns, every row the code uses
+  uncertainty:
+    status: not_stated
+    checked: 'gibbons1975_si_sheets PDF p.24 (phosphorus in Si sheet): printed without uncertainty'
 - site: range_tables.py#GIBBONS_LSS/phosphorus/420
   quantity: 'Gibbons LSS phosphorus in Si, 420 keV: Rp (um), dRp (um), gamma'
   code_units: *id003
-  status: second-hand
+  status: verified in print
   source:
     key: gibbons1975
     page_pdf: 24
@@ -1964,12 +2178,17 @@ records:
       /1: '0.1239'
       /2: '-0.523'
     units: as code
-    transcribed_from: range_tables.py transcription of the sheet (not re-read in R1)
-  uncertainty: *id001
+    transcribed_from: gibbons1975_si_sheets PDF p.24, page image read 2026-12-11 (200 dpi crops)
+  verified_by:
+    ref: gibbons1975_si_sheets p24
+    method: page image read in the 2026-12-11 provenance round, Rp, dRp and gamma columns, every row the code uses
+  uncertainty:
+    status: not_stated
+    checked: 'gibbons1975_si_sheets PDF p.24 (phosphorus in Si sheet): printed without uncertainty'
 - site: range_tables.py#GIBBONS_LSS/phosphorus/440
   quantity: 'Gibbons LSS phosphorus in Si, 440 keV: Rp (um), dRp (um), gamma'
   code_units: *id003
-  status: second-hand
+  status: verified in print
   source:
     key: gibbons1975
     page_pdf: 24
@@ -1983,12 +2202,17 @@ records:
       /1: '0.1271'
       /2: '-0.544'
     units: as code
-    transcribed_from: range_tables.py transcription of the sheet (not re-read in R1)
-  uncertainty: *id001
+    transcribed_from: gibbons1975_si_sheets PDF p.24, page image read 2026-12-11 (200 dpi crops)
+  verified_by:
+    ref: gibbons1975_si_sheets p24
+    method: page image read in the 2026-12-11 provenance round, Rp, dRp and gamma columns, every row the code uses
+  uncertainty:
+    status: not_stated
+    checked: 'gibbons1975_si_sheets PDF p.24 (phosphorus in Si sheet): printed without uncertainty'
 - site: range_tables.py#GIBBONS_LSS/phosphorus/460
   quantity: 'Gibbons LSS phosphorus in Si, 460 keV: Rp (um), dRp (um), gamma'
   code_units: *id003
-  status: second-hand
+  status: verified in print
   source:
     key: gibbons1975
     page_pdf: 24
@@ -1998,16 +2222,21 @@ records:
     isbn: 0470297395
   printed:
     cells:
-      /0: '0.573'
+      /0: '0.5730'
       /1: '0.1301'
       /2: '-0.566'
     units: as code
-    transcribed_from: range_tables.py transcription of the sheet (not re-read in R1)
-  uncertainty: *id001
+    transcribed_from: gibbons1975_si_sheets PDF p.24, page image read 2026-12-11 (200 dpi crops)
+  verified_by:
+    ref: gibbons1975_si_sheets p24
+    method: page image read in the 2026-12-11 provenance round, Rp, dRp and gamma columns, every row the code uses
+  uncertainty:
+    status: not_stated
+    checked: 'gibbons1975_si_sheets PDF p.24 (phosphorus in Si sheet): printed without uncertainty'
 - site: range_tables.py#GIBBONS_LSS/phosphorus/480
   quantity: 'Gibbons LSS phosphorus in Si, 480 keV: Rp (um), dRp (um), gamma'
   code_units: *id003
-  status: second-hand
+  status: verified in print
   source:
     key: gibbons1975
     page_pdf: 24
@@ -2018,17 +2247,22 @@ records:
   printed:
     cells:
       /0: '0.5959'
-      /1: '0.133'
+      /1: '0.1330'
       /2: '-0.588'
     units: as code
-    transcribed_from: range_tables.py transcription of the sheet (not re-read in R1); cells /0 from the A2 audit report cell
+    transcribed_from: gibbons1975_si_sheets PDF p.24, page image read 2026-12-11 (200 dpi crops)
+  verified_by:
+    ref: gibbons1975_si_sheets p24
+    method: page image read in the 2026-12-11 provenance round, Rp, dRp and gamma columns, every row the code uses
       table, page image read by the audit
-  uncertainty: *id001
+  uncertainty:
+    status: not_stated
+    checked: 'gibbons1975_si_sheets PDF p.24 (phosphorus in Si sheet): printed without uncertainty'
   notes: Rp corrected to the sheet value, page image viewed 2026-12-05 (D-37)
 - site: range_tables.py#GIBBONS_LSS/phosphorus/500
   quantity: 'Gibbons LSS phosphorus in Si, 500 keV: Rp (um), dRp (um), gamma'
   code_units: *id003
-  status: second-hand
+  status: verified in print
   source:
     key: gibbons1975
     page_pdf: 24
@@ -2042,12 +2276,17 @@ records:
       /1: '0.1358'
       /2: '-0.608'
     units: as code
-    transcribed_from: range_tables.py transcription of the sheet (not re-read in R1)
-  uncertainty: *id001
+    transcribed_from: gibbons1975_si_sheets PDF p.24, page image read 2026-12-11 (200 dpi crops)
+  verified_by:
+    ref: gibbons1975_si_sheets p24
+    method: page image read in the 2026-12-11 provenance round, Rp, dRp and gamma columns, every row the code uses
+  uncertainty:
+    status: not_stated
+    checked: 'gibbons1975_si_sheets PDF p.24 (phosphorus in Si sheet): printed without uncertainty'
 - site: range_tables.py#GIBBONS_LSS/phosphorus/550
   quantity: 'Gibbons LSS phosphorus in Si, 550 keV: Rp (um), dRp (um), gamma'
   code_units: *id003
-  status: second-hand
+  status: verified in print
   source:
     key: gibbons1975
     page_pdf: 24
@@ -2061,12 +2300,17 @@ records:
       /1: '0.1424'
       /2: '-0.662'
     units: as code
-    transcribed_from: range_tables.py transcription of the sheet (not re-read in R1)
-  uncertainty: *id001
+    transcribed_from: gibbons1975_si_sheets PDF p.24, page image read 2026-12-11 (200 dpi crops)
+  verified_by:
+    ref: gibbons1975_si_sheets p24
+    method: page image read in the 2026-12-11 provenance round, Rp, dRp and gamma columns, every row the code uses
+  uncertainty:
+    status: not_stated
+    checked: 'gibbons1975_si_sheets PDF p.24 (phosphorus in Si sheet): printed without uncertainty'
 - site: range_tables.py#GIBBONS_LSS/phosphorus/600
   quantity: 'Gibbons LSS phosphorus in Si, 600 keV: Rp (um), dRp (um), gamma'
   code_units: *id003
-  status: second-hand
+  status: verified in print
   source:
     key: gibbons1975
     page_pdf: 24
@@ -2080,12 +2324,17 @@ records:
       /1: '0.1484'
       /2: '-0.711'
     units: as code
-    transcribed_from: range_tables.py transcription of the sheet (not re-read in R1)
-  uncertainty: *id001
+    transcribed_from: gibbons1975_si_sheets PDF p.24, page image read 2026-12-11 (200 dpi crops)
+  verified_by:
+    ref: gibbons1975_si_sheets p24
+    method: page image read in the 2026-12-11 provenance round, Rp, dRp and gamma columns, every row the code uses
+  uncertainty:
+    status: not_stated
+    checked: 'gibbons1975_si_sheets PDF p.24 (phosphorus in Si sheet): printed without uncertainty'
 - site: range_tables.py#GIBBONS_LSS/phosphorus/650
   quantity: 'Gibbons LSS phosphorus in Si, 650 keV: Rp (um), dRp (um), gamma'
   code_units: *id003
-  status: second-hand
+  status: verified in print
   source:
     key: gibbons1975
     page_pdf: 24
@@ -2099,12 +2348,17 @@ records:
       /1: '0.1539'
       /2: '-0.757'
     units: as code
-    transcribed_from: range_tables.py transcription of the sheet (not re-read in R1)
-  uncertainty: *id001
+    transcribed_from: gibbons1975_si_sheets PDF p.24, page image read 2026-12-11 (200 dpi crops)
+  verified_by:
+    ref: gibbons1975_si_sheets p24
+    method: page image read in the 2026-12-11 provenance round, Rp, dRp and gamma columns, every row the code uses
+  uncertainty:
+    status: not_stated
+    checked: 'gibbons1975_si_sheets PDF p.24 (phosphorus in Si sheet): printed without uncertainty'
 - site: range_tables.py#GIBBONS_LSS/phosphorus/700
   quantity: 'Gibbons LSS phosphorus in Si, 700 keV: Rp (um), dRp (um), gamma'
   code_units: *id003
-  status: second-hand
+  status: verified in print
   source:
     key: gibbons1975
     page_pdf: 24
@@ -2115,15 +2369,20 @@ records:
   printed:
     cells:
       /0: '0.8338'
-      /1: '0.159'
+      /1: '0.1590'
       /2: '-0.799'
     units: as code
-    transcribed_from: range_tables.py transcription of the sheet (not re-read in R1)
-  uncertainty: *id001
+    transcribed_from: gibbons1975_si_sheets PDF p.24, page image read 2026-12-11 (200 dpi crops)
+  verified_by:
+    ref: gibbons1975_si_sheets p24
+    method: page image read in the 2026-12-11 provenance round, Rp, dRp and gamma columns, every row the code uses
+  uncertainty:
+    status: not_stated
+    checked: 'gibbons1975_si_sheets PDF p.24 (phosphorus in Si sheet): printed without uncertainty'
 - site: range_tables.py#GIBBONS_LSS/phosphorus/750
   quantity: 'Gibbons LSS phosphorus in Si, 750 keV: Rp (um), dRp (um), gamma'
   code_units: *id003
-  status: second-hand
+  status: verified in print
   source:
     key: gibbons1975
     page_pdf: 24
@@ -2137,12 +2396,17 @@ records:
       /1: '0.1636'
       /2: '-0.839'
     units: as code
-    transcribed_from: range_tables.py transcription of the sheet (not re-read in R1)
-  uncertainty: *id001
+    transcribed_from: gibbons1975_si_sheets PDF p.24, page image read 2026-12-11 (200 dpi crops)
+  verified_by:
+    ref: gibbons1975_si_sheets p24
+    method: page image read in the 2026-12-11 provenance round, Rp, dRp and gamma columns, every row the code uses
+  uncertainty:
+    status: not_stated
+    checked: 'gibbons1975_si_sheets PDF p.24 (phosphorus in Si sheet): printed without uncertainty'
 - site: range_tables.py#GIBBONS_LSS/phosphorus/800
   quantity: 'Gibbons LSS phosphorus in Si, 800 keV: Rp (um), dRp (um), gamma'
   code_units: *id003
-  status: second-hand
+  status: verified in print
   source:
     key: gibbons1975
     page_pdf: 24
@@ -2153,15 +2417,20 @@ records:
   printed:
     cells:
       /0: '0.9343'
-      /1: '0.168'
+      /1: '0.1680'
       /2: '-0.876'
     units: as code
-    transcribed_from: range_tables.py transcription of the sheet (not re-read in R1)
-  uncertainty: *id001
+    transcribed_from: gibbons1975_si_sheets PDF p.24, page image read 2026-12-11 (200 dpi crops)
+  verified_by:
+    ref: gibbons1975_si_sheets p24
+    method: page image read in the 2026-12-11 provenance round, Rp, dRp and gamma columns, every row the code uses
+  uncertainty:
+    status: not_stated
+    checked: 'gibbons1975_si_sheets PDF p.24 (phosphorus in Si sheet): printed without uncertainty'
 - site: range_tables.py#GIBBONS_LSS/phosphorus/850
   quantity: 'Gibbons LSS phosphorus in Si, 850 keV: Rp (um), dRp (um), gamma'
   code_units: *id003
-  status: second-hand
+  status: verified in print
   source:
     key: gibbons1975
     page_pdf: 24
@@ -2175,12 +2444,17 @@ records:
       /1: '0.1721'
       /2: '-0.911'
     units: as code
-    transcribed_from: range_tables.py transcription of the sheet (not re-read in R1)
-  uncertainty: *id001
+    transcribed_from: gibbons1975_si_sheets PDF p.24, page image read 2026-12-11 (200 dpi crops)
+  verified_by:
+    ref: gibbons1975_si_sheets p24
+    method: page image read in the 2026-12-11 provenance round, Rp, dRp and gamma columns, every row the code uses
+  uncertainty:
+    status: not_stated
+    checked: 'gibbons1975_si_sheets PDF p.24 (phosphorus in Si sheet): printed without uncertainty'
 - site: range_tables.py#GIBBONS_LSS/phosphorus/900
   quantity: 'Gibbons LSS phosphorus in Si, 900 keV: Rp (um), dRp (um), gamma'
   code_units: *id003
-  status: second-hand
+  status: verified in print
   source:
     key: gibbons1975
     page_pdf: 24
@@ -2194,12 +2468,17 @@ records:
       /1: '0.1758'
       /2: '-0.945'
     units: as code
-    transcribed_from: range_tables.py transcription of the sheet (not re-read in R1)
-  uncertainty: *id001
+    transcribed_from: gibbons1975_si_sheets PDF p.24, page image read 2026-12-11 (200 dpi crops)
+  verified_by:
+    ref: gibbons1975_si_sheets p24
+    method: page image read in the 2026-12-11 provenance round, Rp, dRp and gamma columns, every row the code uses
+  uncertainty:
+    status: not_stated
+    checked: 'gibbons1975_si_sheets PDF p.24 (phosphorus in Si sheet): printed without uncertainty'
 - site: range_tables.py#GIBBONS_LSS/phosphorus/950
   quantity: 'Gibbons LSS phosphorus in Si, 950 keV: Rp (um), dRp (um), gamma'
   code_units: *id003
-  status: second-hand
+  status: verified in print
   source:
     key: gibbons1975
     page_pdf: 24
@@ -2213,12 +2492,17 @@ records:
       /1: '0.1794'
       /2: '-0.976'
     units: as code
-    transcribed_from: range_tables.py transcription of the sheet (not re-read in R1)
-  uncertainty: *id001
+    transcribed_from: gibbons1975_si_sheets PDF p.24, page image read 2026-12-11 (200 dpi crops)
+  verified_by:
+    ref: gibbons1975_si_sheets p24
+    method: page image read in the 2026-12-11 provenance round, Rp, dRp and gamma columns, every row the code uses
+  uncertainty:
+    status: not_stated
+    checked: 'gibbons1975_si_sheets PDF p.24 (phosphorus in Si sheet): printed without uncertainty'
 - site: range_tables.py#GIBBONS_LSS/phosphorus/1000
   quantity: 'Gibbons LSS phosphorus in Si, 1000 keV: Rp (um), dRp (um), gamma'
   code_units: *id003
-  status: second-hand
+  status: verified in print
   source:
     key: gibbons1975
     page_pdf: 24
@@ -2232,12 +2516,17 @@ records:
       /1: '0.1827'
       /2: '-1.007'
     units: as code
-    transcribed_from: range_tables.py transcription of the sheet (not re-read in R1)
-  uncertainty: *id001
+    transcribed_from: gibbons1975_si_sheets PDF p.24, page image read 2026-12-11 (200 dpi crops)
+  verified_by:
+    ref: gibbons1975_si_sheets p24
+    method: page image read in the 2026-12-11 provenance round, Rp, dRp and gamma columns, every row the code uses
+  uncertainty:
+    status: not_stated
+    checked: 'gibbons1975_si_sheets PDF p.24 (phosphorus in Si sheet): printed without uncertainty'
 - site: range_tables.py#GIBBONS_LSS/antimony/10
   quantity: 'Gibbons LSS antimony in Si, 10 keV: Rp (um), dRp (um), gamma'
   code_units: *id003
-  status: second-hand
+  status: verified in print
   source:
     key: gibbons1975
     page_pdf: 2
@@ -2251,9 +2540,14 @@ records:
       /1: '0.0026'
       /2: '0.638'
     units: as code
-    transcribed_from: range_tables.py transcription of the sheet (not re-read in R1); cells /0 from the A2 audit report cell
+    transcribed_from: gibbons1975_si_sheets PDF p.2, page image read 2026-12-11 (200 dpi crops)
+  verified_by:
+    ref: gibbons1975_si_sheets p2
+    method: page image read in the 2026-12-11 provenance round, Rp, dRp and gamma columns, every row the code uses
       table, page image read by the audit
-  uncertainty: *id001
+  uncertainty:
+    status: not_stated
+    checked: 'gibbons1975_si_sheets PDF p.2 (antimony in Si sheet): printed without uncertainty'
   notes: Rp corrected to the sheet value, page image viewed 2026-12-05 (D-37)
 - site: range_tables.py#GIBBONS_LSS/antimony/20
   quantity: 'Gibbons LSS antimony in Si, 20 keV: Rp (um), dRp (um), gamma'
@@ -2262,7 +2556,9 @@ records:
     /0: imp.gibbons.Sb.20keV.Rp
     /1: imp.gibbons.Sb.20keV.dRp
     /2: imp.gibbons.Sb.20keV.gamma
-  uncertainty: *id001
+  uncertainty:
+    status: not_stated
+    checked: 'gibbons1975_si_sheets PDF p.2 (antimony in Si sheet): printed without uncertainty'
   source:
     key: gibbons1975
     citation: 'Gibbons, James F.; Johnson, William S.; Mylroie, Steven W., Projected Range Statistics: Semiconductors and
@@ -2285,7 +2581,7 @@ records:
 - site: range_tables.py#GIBBONS_LSS/antimony/30
   quantity: 'Gibbons LSS antimony in Si, 30 keV: Rp (um), dRp (um), gamma'
   code_units: *id003
-  status: second-hand
+  status: verified in print
   source:
     key: gibbons1975
     page_pdf: 2
@@ -2299,12 +2595,17 @@ records:
       /1: '0.0058'
       /2: '0.574'
     units: as code
-    transcribed_from: range_tables.py transcription of the sheet (not re-read in R1)
-  uncertainty: *id001
+    transcribed_from: gibbons1975_si_sheets PDF p.2, page image read 2026-12-11 (200 dpi crops)
+  verified_by:
+    ref: gibbons1975_si_sheets p2
+    method: page image read in the 2026-12-11 provenance round, Rp, dRp and gamma columns, every row the code uses
+  uncertainty:
+    status: not_stated
+    checked: 'gibbons1975_si_sheets PDF p.2 (antimony in Si sheet): printed without uncertainty'
 - site: range_tables.py#GIBBONS_LSS/antimony/40
   quantity: 'Gibbons LSS antimony in Si, 40 keV: Rp (um), dRp (um), gamma'
   code_units: *id003
-  status: second-hand
+  status: verified in print
   source:
     key: gibbons1975
     page_pdf: 2
@@ -2314,12 +2615,17 @@ records:
     isbn: 0470297395
   printed:
     cells:
-      /0: '0.023'
+      /0: '0.0230'
       /1: '0.0071'
-      /2: '0.57'
+      /2: '0.570'
     units: as code
-    transcribed_from: range_tables.py transcription of the sheet (not re-read in R1)
-  uncertainty: *id001
+    transcribed_from: gibbons1975_si_sheets PDF p.2, page image read 2026-12-11 (200 dpi crops)
+  verified_by:
+    ref: gibbons1975_si_sheets p2
+    method: page image read in the 2026-12-11 provenance round, Rp, dRp and gamma columns, every row the code uses
+  uncertainty:
+    status: not_stated
+    checked: 'gibbons1975_si_sheets PDF p.2 (antimony in Si sheet): printed without uncertainty'
 - site: range_tables.py#GIBBONS_LSS/antimony/50
   quantity: 'Gibbons LSS antimony in Si, 50 keV: Rp (um), dRp (um), gamma'
   code_units: *id003
@@ -2327,7 +2633,9 @@ records:
     /0: imp.gibbons.Sb.50keV.Rp
     /1: imp.gibbons.Sb.50keV.dRp
     /2: imp.gibbons.Sb.50keV.gamma
-  uncertainty: *id001
+  uncertainty:
+    status: not_stated
+    checked: 'gibbons1975_si_sheets PDF p.2 (antimony in Si sheet): printed without uncertainty'
   source:
     key: gibbons1975
     citation: 'Gibbons, James F.; Johnson, William S.; Mylroie, Steven W., Projected Range Statistics: Semiconductors and
@@ -2350,7 +2658,7 @@ records:
 - site: range_tables.py#GIBBONS_LSS/antimony/60
   quantity: 'Gibbons LSS antimony in Si, 60 keV: Rp (um), dRp (um), gamma'
   code_units: *id003
-  status: second-hand
+  status: verified in print
   source:
     key: gibbons1975
     page_pdf: 2
@@ -2360,16 +2668,21 @@ records:
     isbn: 0470297395
   printed:
     cells:
-      /0: '0.031'
+      /0: '0.0310'
       /1: '0.0096'
       /2: '0.565'
     units: as code
-    transcribed_from: range_tables.py transcription of the sheet (not re-read in R1)
-  uncertainty: *id001
+    transcribed_from: gibbons1975_si_sheets PDF p.2, page image read 2026-12-11 (200 dpi crops)
+  verified_by:
+    ref: gibbons1975_si_sheets p2
+    method: page image read in the 2026-12-11 provenance round, Rp, dRp and gamma columns, every row the code uses
+  uncertainty:
+    status: not_stated
+    checked: 'gibbons1975_si_sheets PDF p.2 (antimony in Si sheet): printed without uncertainty'
 - site: range_tables.py#GIBBONS_LSS/antimony/70
   quantity: 'Gibbons LSS antimony in Si, 70 keV: Rp (um), dRp (um), gamma'
   code_units: *id003
-  status: second-hand
+  status: verified in print
   source:
     key: gibbons1975
     page_pdf: 2
@@ -2383,14 +2696,19 @@ records:
       /1: '0.0107'
       /2: '0.562'
     units: as code
-    transcribed_from: range_tables.py transcription of the sheet (not re-read in R1); cells /0 from the A2 audit report cell
+    transcribed_from: gibbons1975_si_sheets PDF p.2, page image read 2026-12-11 (200 dpi crops)
+  verified_by:
+    ref: gibbons1975_si_sheets p2
+    method: page image read in the 2026-12-11 provenance round, Rp, dRp and gamma columns, every row the code uses
       table, page image read by the audit
-  uncertainty: *id001
+  uncertainty:
+    status: not_stated
+    checked: 'gibbons1975_si_sheets PDF p.2 (antimony in Si sheet): printed without uncertainty'
   notes: Rp corrected to the sheet value, page image viewed 2026-12-05 (D-37)
 - site: range_tables.py#GIBBONS_LSS/antimony/80
   quantity: 'Gibbons LSS antimony in Si, 80 keV: Rp (um), dRp (um), gamma'
   code_units: *id003
-  status: second-hand
+  status: verified in print
   source:
     key: gibbons1975
     page_pdf: 2
@@ -2402,14 +2720,19 @@ records:
     cells:
       /0: '0.0385'
       /1: '0.0118'
-      /2: '0.56'
+      /2: '0.560'
     units: as code
-    transcribed_from: range_tables.py transcription of the sheet (not re-read in R1)
-  uncertainty: *id001
+    transcribed_from: gibbons1975_si_sheets PDF p.2, page image read 2026-12-11 (200 dpi crops)
+  verified_by:
+    ref: gibbons1975_si_sheets p2
+    method: page image read in the 2026-12-11 provenance round, Rp, dRp and gamma columns, every row the code uses
+  uncertainty:
+    status: not_stated
+    checked: 'gibbons1975_si_sheets PDF p.2 (antimony in Si sheet): printed without uncertainty'
 - site: range_tables.py#GIBBONS_LSS/antimony/90
   quantity: 'Gibbons LSS antimony in Si, 90 keV: Rp (um), dRp (um), gamma'
   code_units: *id003
-  status: second-hand
+  status: verified in print
   source:
     key: gibbons1975
     page_pdf: 2
@@ -2420,11 +2743,16 @@ records:
   printed:
     cells:
       /0: '0.0421'
-      /1: '0.013'
+      /1: '0.0130'
       /2: '0.558'
     units: as code
-    transcribed_from: range_tables.py transcription of the sheet (not re-read in R1)
-  uncertainty: *id001
+    transcribed_from: gibbons1975_si_sheets PDF p.2, page image read 2026-12-11 (200 dpi crops)
+  verified_by:
+    ref: gibbons1975_si_sheets p2
+    method: page image read in the 2026-12-11 provenance round, Rp, dRp and gamma columns, every row the code uses
+  uncertainty:
+    status: not_stated
+    checked: 'gibbons1975_si_sheets PDF p.2 (antimony in Si sheet): printed without uncertainty'
 - site: range_tables.py#GIBBONS_LSS/antimony/100
   quantity: 'Gibbons LSS antimony in Si, 100 keV: Rp (um), dRp (um), gamma'
   code_units: *id003
@@ -2432,7 +2760,9 @@ records:
     /0: imp.gibbons.Sb.100keV.Rp
     /1: imp.gibbons.Sb.100keV.dRp
     /2: imp.gibbons.Sb.100keV.gamma
-  uncertainty: *id001
+  uncertainty:
+    status: not_stated
+    checked: 'gibbons1975_si_sheets PDF p.2 (antimony in Si sheet): printed without uncertainty'
   source:
     key: gibbons1975
     citation: 'Gibbons, James F.; Johnson, William S.; Mylroie, Steven W., Projected Range Statistics: Semiconductors and
@@ -2455,7 +2785,7 @@ records:
 - site: range_tables.py#GIBBONS_LSS/antimony/110
   quantity: 'Gibbons LSS antimony in Si, 110 keV: Rp (um), dRp (um), gamma'
   code_units: *id003
-  status: second-hand
+  status: verified in print
   source:
     key: gibbons1975
     page_pdf: 2
@@ -2469,12 +2799,17 @@ records:
       /1: '0.0151'
       /2: '0.554'
     units: as code
-    transcribed_from: range_tables.py transcription of the sheet (not re-read in R1)
-  uncertainty: *id001
+    transcribed_from: gibbons1975_si_sheets PDF p.2, page image read 2026-12-11 (200 dpi crops)
+  verified_by:
+    ref: gibbons1975_si_sheets p2
+    method: page image read in the 2026-12-11 provenance round, Rp, dRp and gamma columns, every row the code uses
+  uncertainty:
+    status: not_stated
+    checked: 'gibbons1975_si_sheets PDF p.2 (antimony in Si sheet): printed without uncertainty'
 - site: range_tables.py#GIBBONS_LSS/antimony/120
   quantity: 'Gibbons LSS antimony in Si, 120 keV: Rp (um), dRp (um), gamma'
   code_units: *id003
-  status: second-hand
+  status: verified in print
   source:
     key: gibbons1975
     page_pdf: 2
@@ -2488,14 +2823,19 @@ records:
       /1: '0.0162'
       /2: '0.552'
     units: as code
-    transcribed_from: range_tables.py transcription of the sheet (not re-read in R1); cells /0 from the A2 audit report cell
+    transcribed_from: gibbons1975_si_sheets PDF p.2, page image read 2026-12-11 (200 dpi crops)
+  verified_by:
+    ref: gibbons1975_si_sheets p2
+    method: page image read in the 2026-12-11 provenance round, Rp, dRp and gamma columns, every row the code uses
       table, page image read by the audit
-  uncertainty: *id001
+  uncertainty:
+    status: not_stated
+    checked: 'gibbons1975_si_sheets PDF p.2 (antimony in Si sheet): printed without uncertainty'
   notes: Rp corrected to the sheet value, page image viewed 2026-12-05 (D-37)
 - site: range_tables.py#GIBBONS_LSS/antimony/130
   quantity: 'Gibbons LSS antimony in Si, 130 keV: Rp (um), dRp (um), gamma'
   code_units: *id003
-  status: second-hand
+  status: verified in print
   source:
     key: gibbons1975
     page_pdf: 2
@@ -2507,14 +2847,19 @@ records:
     cells:
       /0: '0.0564'
       /1: '0.0172'
-      /2: '0.55'
+      /2: '0.550'
     units: as code
-    transcribed_from: range_tables.py transcription of the sheet (not re-read in R1)
-  uncertainty: *id001
+    transcribed_from: gibbons1975_si_sheets PDF p.2, page image read 2026-12-11 (200 dpi crops)
+  verified_by:
+    ref: gibbons1975_si_sheets p2
+    method: page image read in the 2026-12-11 provenance round, Rp, dRp and gamma columns, every row the code uses
+  uncertainty:
+    status: not_stated
+    checked: 'gibbons1975_si_sheets PDF p.2 (antimony in Si sheet): printed without uncertainty'
 - site: range_tables.py#GIBBONS_LSS/antimony/140
   quantity: 'Gibbons LSS antimony in Si, 140 keV: Rp (um), dRp (um), gamma'
   code_units: *id003
-  status: second-hand
+  status: verified in print
   source:
     key: gibbons1975
     page_pdf: 2
@@ -2528,8 +2873,13 @@ records:
       /1: '0.0183'
       /2: '0.547'
     units: as code
-    transcribed_from: range_tables.py transcription of the sheet (not re-read in R1)
-  uncertainty: *id001
+    transcribed_from: gibbons1975_si_sheets PDF p.2, page image read 2026-12-11 (200 dpi crops)
+  verified_by:
+    ref: gibbons1975_si_sheets p2
+    method: page image read in the 2026-12-11 provenance round, Rp, dRp and gamma columns, every row the code uses
+  uncertainty:
+    status: not_stated
+    checked: 'gibbons1975_si_sheets PDF p.2 (antimony in Si sheet): printed without uncertainty'
 - site: range_tables.py#GIBBONS_LSS/antimony/150
   quantity: 'Gibbons LSS antimony in Si, 150 keV: Rp (um), dRp (um), gamma'
   code_units: *id003
@@ -2537,7 +2887,9 @@ records:
     /0: imp.gibbons.Sb.150keV.Rp
     /1: imp.gibbons.Sb.150keV.dRp
     /2: imp.gibbons.Sb.150keV.gamma
-  uncertainty: *id001
+  uncertainty:
+    status: not_stated
+    checked: 'gibbons1975_si_sheets PDF p.2 (antimony in Si sheet): printed without uncertainty'
   source:
     key: gibbons1975
     citation: 'Gibbons, James F.; Johnson, William S.; Mylroie, Steven W., Projected Range Statistics: Semiconductors and
@@ -2560,7 +2912,7 @@ records:
 - site: range_tables.py#GIBBONS_LSS/antimony/160
   quantity: 'Gibbons LSS antimony in Si, 160 keV: Rp (um), dRp (um), gamma'
   code_units: *id003
-  status: second-hand
+  status: verified in print
   source:
     key: gibbons1975
     page_pdf: 2
@@ -2574,14 +2926,19 @@ records:
       /1: '0.0203'
       /2: '0.543'
     units: as code
-    transcribed_from: range_tables.py transcription of the sheet (not re-read in R1); cells /0 from the A2 audit report cell
+    transcribed_from: gibbons1975_si_sheets PDF p.2, page image read 2026-12-11 (200 dpi crops)
+  verified_by:
+    ref: gibbons1975_si_sheets p2
+    method: page image read in the 2026-12-11 provenance round, Rp, dRp and gamma columns, every row the code uses
       table, page image read by the audit
-  uncertainty: *id001
+  uncertainty:
+    status: not_stated
+    checked: 'gibbons1975_si_sheets PDF p.2 (antimony in Si sheet): printed without uncertainty'
   notes: Rp corrected to the sheet value, page image viewed 2026-12-05 (D-37)
 - site: range_tables.py#GIBBONS_LSS/antimony/170
   quantity: 'Gibbons LSS antimony in Si, 170 keV: Rp (um), dRp (um), gamma'
   code_units: *id003
-  status: second-hand
+  status: verified in print
   source:
     key: gibbons1975
     page_pdf: 2
@@ -2595,12 +2952,17 @@ records:
       /1: '0.0213'
       /2: '0.541'
     units: as code
-    transcribed_from: range_tables.py transcription of the sheet (not re-read in R1)
-  uncertainty: *id001
+    transcribed_from: gibbons1975_si_sheets PDF p.2, page image read 2026-12-11 (200 dpi crops)
+  verified_by:
+    ref: gibbons1975_si_sheets p2
+    method: page image read in the 2026-12-11 provenance round, Rp, dRp and gamma columns, every row the code uses
+  uncertainty:
+    status: not_stated
+    checked: 'gibbons1975_si_sheets PDF p.2 (antimony in Si sheet): printed without uncertainty'
 - site: range_tables.py#GIBBONS_LSS/antimony/180
   quantity: 'Gibbons LSS antimony in Si, 180 keV: Rp (um), dRp (um), gamma'
   code_units: *id003
-  status: second-hand
+  status: verified in print
   source:
     key: gibbons1975
     page_pdf: 2
@@ -2614,12 +2976,17 @@ records:
       /1: '0.0224'
       /2: '0.538'
     units: as code
-    transcribed_from: range_tables.py transcription of the sheet (not re-read in R1)
-  uncertainty: *id001
+    transcribed_from: gibbons1975_si_sheets PDF p.2, page image read 2026-12-11 (200 dpi crops)
+  verified_by:
+    ref: gibbons1975_si_sheets p2
+    method: page image read in the 2026-12-11 provenance round, Rp, dRp and gamma columns, every row the code uses
+  uncertainty:
+    status: not_stated
+    checked: 'gibbons1975_si_sheets PDF p.2 (antimony in Si sheet): printed without uncertainty'
 - site: range_tables.py#GIBBONS_LSS/antimony/190
   quantity: 'Gibbons LSS antimony in Si, 190 keV: Rp (um), dRp (um), gamma'
   code_units: *id003
-  status: second-hand
+  status: verified in print
   source:
     key: gibbons1975
     page_pdf: 2
@@ -2633,12 +3000,17 @@ records:
       /1: '0.0234'
       /2: '0.536'
     units: as code
-    transcribed_from: range_tables.py transcription of the sheet (not re-read in R1)
-  uncertainty: *id001
+    transcribed_from: gibbons1975_si_sheets PDF p.2, page image read 2026-12-11 (200 dpi crops)
+  verified_by:
+    ref: gibbons1975_si_sheets p2
+    method: page image read in the 2026-12-11 provenance round, Rp, dRp and gamma columns, every row the code uses
+  uncertainty:
+    status: not_stated
+    checked: 'gibbons1975_si_sheets PDF p.2 (antimony in Si sheet): printed without uncertainty'
 - site: range_tables.py#GIBBONS_LSS/antimony/200
   quantity: 'Gibbons LSS antimony in Si, 200 keV: Rp (um), dRp (um), gamma'
   code_units: *id003
-  status: second-hand
+  status: verified in print
   source:
     key: gibbons1975
     page_pdf: 2
@@ -2652,12 +3024,17 @@ records:
       /1: '0.0244'
       /2: '0.534'
     units: as code
-    transcribed_from: range_tables.py transcription of the sheet (not re-read in R1)
-  uncertainty: *id001
+    transcribed_from: gibbons1975_si_sheets PDF p.2, page image read 2026-12-11 (200 dpi crops)
+  verified_by:
+    ref: gibbons1975_si_sheets p2
+    method: page image read in the 2026-12-11 provenance round, Rp, dRp and gamma columns, every row the code uses
+  uncertainty:
+    status: not_stated
+    checked: 'gibbons1975_si_sheets PDF p.2 (antimony in Si sheet): printed without uncertainty'
 - site: range_tables.py#GIBBONS_LSS/antimony/220
   quantity: 'Gibbons LSS antimony in Si, 220 keV: Rp (um), dRp (um), gamma'
   code_units: *id003
-  status: second-hand
+  status: verified in print
   source:
     key: gibbons1975
     page_pdf: 2
@@ -2671,12 +3048,17 @@ records:
       /1: '0.0264'
       /2: '0.525'
     units: as code
-    transcribed_from: range_tables.py transcription of the sheet (not re-read in R1)
-  uncertainty: *id001
+    transcribed_from: gibbons1975_si_sheets PDF p.2, page image read 2026-12-11 (200 dpi crops)
+  verified_by:
+    ref: gibbons1975_si_sheets p2
+    method: page image read in the 2026-12-11 provenance round, Rp, dRp and gamma columns, every row the code uses
+  uncertainty:
+    status: not_stated
+    checked: 'gibbons1975_si_sheets PDF p.2 (antimony in Si sheet): printed without uncertainty'
 - site: range_tables.py#GIBBONS_LSS/antimony/240
   quantity: 'Gibbons LSS antimony in Si, 240 keV: Rp (um), dRp (um), gamma'
   code_units: *id003
-  status: second-hand
+  status: verified in print
   source:
     key: gibbons1975
     page_pdf: 2
@@ -2690,12 +3072,17 @@ records:
       /1: '0.0283'
       /2: '0.517'
     units: as code
-    transcribed_from: range_tables.py transcription of the sheet (not re-read in R1)
-  uncertainty: *id001
+    transcribed_from: gibbons1975_si_sheets PDF p.2, page image read 2026-12-11 (200 dpi crops)
+  verified_by:
+    ref: gibbons1975_si_sheets p2
+    method: page image read in the 2026-12-11 provenance round, Rp, dRp and gamma columns, every row the code uses
+  uncertainty:
+    status: not_stated
+    checked: 'gibbons1975_si_sheets PDF p.2 (antimony in Si sheet): printed without uncertainty'
 - site: range_tables.py#GIBBONS_LSS/antimony/260
   quantity: 'Gibbons LSS antimony in Si, 260 keV: Rp (um), dRp (um), gamma'
   code_units: *id003
-  status: second-hand
+  status: verified in print
   source:
     key: gibbons1975
     page_pdf: 2
@@ -2707,14 +3094,19 @@ records:
     cells:
       /0: '0.1017'
       /1: '0.0303'
-      /2: '0.51'
+      /2: '0.510'
     units: as code
-    transcribed_from: range_tables.py transcription of the sheet (not re-read in R1)
-  uncertainty: *id001
+    transcribed_from: gibbons1975_si_sheets PDF p.2, page image read 2026-12-11 (200 dpi crops)
+  verified_by:
+    ref: gibbons1975_si_sheets p2
+    method: page image read in the 2026-12-11 provenance round, Rp, dRp and gamma columns, every row the code uses
+  uncertainty:
+    status: not_stated
+    checked: 'gibbons1975_si_sheets PDF p.2 (antimony in Si sheet): printed without uncertainty'
 - site: range_tables.py#GIBBONS_LSS/antimony/280
   quantity: 'Gibbons LSS antimony in Si, 280 keV: Rp (um), dRp (um), gamma'
   code_units: *id003
-  status: second-hand
+  status: verified in print
   source:
     key: gibbons1975
     page_pdf: 2
@@ -2728,12 +3120,17 @@ records:
       /1: '0.0322'
       /2: '0.503'
     units: as code
-    transcribed_from: range_tables.py transcription of the sheet (not re-read in R1)
-  uncertainty: *id001
+    transcribed_from: gibbons1975_si_sheets PDF p.2, page image read 2026-12-11 (200 dpi crops)
+  verified_by:
+    ref: gibbons1975_si_sheets p2
+    method: page image read in the 2026-12-11 provenance round, Rp, dRp and gamma columns, every row the code uses
+  uncertainty:
+    status: not_stated
+    checked: 'gibbons1975_si_sheets PDF p.2 (antimony in Si sheet): printed without uncertainty'
 - site: range_tables.py#GIBBONS_LSS/antimony/300
   quantity: 'Gibbons LSS antimony in Si, 300 keV: Rp (um), dRp (um), gamma'
   code_units: *id003
-  status: second-hand
+  status: verified in print
   source:
     key: gibbons1975
     page_pdf: 2
@@ -2747,12 +3144,17 @@ records:
       /1: '0.0342'
       /2: '0.496'
     units: as code
-    transcribed_from: range_tables.py transcription of the sheet (not re-read in R1)
-  uncertainty: *id001
+    transcribed_from: gibbons1975_si_sheets PDF p.2, page image read 2026-12-11 (200 dpi crops)
+  verified_by:
+    ref: gibbons1975_si_sheets p2
+    method: page image read in the 2026-12-11 provenance round, Rp, dRp and gamma columns, every row the code uses
+  uncertainty:
+    status: not_stated
+    checked: 'gibbons1975_si_sheets PDF p.2 (antimony in Si sheet): printed without uncertainty'
 - site: range_tables.py#GIBBONS_LSS/antimony/320
   quantity: 'Gibbons LSS antimony in Si, 320 keV: Rp (um), dRp (um), gamma'
   code_units: *id003
-  status: second-hand
+  status: verified in print
   source:
     key: gibbons1975
     page_pdf: 2
@@ -2764,14 +3166,19 @@ records:
     cells:
       /0: '0.1227'
       /1: '0.0361'
-      /2: '0.49'
+      /2: '0.490'
     units: as code
-    transcribed_from: range_tables.py transcription of the sheet (not re-read in R1)
-  uncertainty: *id001
+    transcribed_from: gibbons1975_si_sheets PDF p.2, page image read 2026-12-11 (200 dpi crops)
+  verified_by:
+    ref: gibbons1975_si_sheets p2
+    method: page image read in the 2026-12-11 provenance round, Rp, dRp and gamma columns, every row the code uses
+  uncertainty:
+    status: not_stated
+    checked: 'gibbons1975_si_sheets PDF p.2 (antimony in Si sheet): printed without uncertainty'
 - site: range_tables.py#GIBBONS_LSS/antimony/340
   quantity: 'Gibbons LSS antimony in Si, 340 keV: Rp (um), dRp (um), gamma'
   code_units: *id003
-  status: second-hand
+  status: verified in print
   source:
     key: gibbons1975
     page_pdf: 2
@@ -2782,15 +3189,20 @@ records:
   printed:
     cells:
       /0: '0.1297'
-      /1: '0.038'
+      /1: '0.0380'
       /2: '0.483'
     units: as code
-    transcribed_from: range_tables.py transcription of the sheet (not re-read in R1)
-  uncertainty: *id001
+    transcribed_from: gibbons1975_si_sheets PDF p.2, page image read 2026-12-11 (200 dpi crops)
+  verified_by:
+    ref: gibbons1975_si_sheets p2
+    method: page image read in the 2026-12-11 provenance round, Rp, dRp and gamma columns, every row the code uses
+  uncertainty:
+    status: not_stated
+    checked: 'gibbons1975_si_sheets PDF p.2 (antimony in Si sheet): printed without uncertainty'
 - site: range_tables.py#GIBBONS_LSS/antimony/360
   quantity: 'Gibbons LSS antimony in Si, 360 keV: Rp (um), dRp (um), gamma'
   code_units: *id003
-  status: second-hand
+  status: verified in print
   source:
     key: gibbons1975
     page_pdf: 2
@@ -2801,15 +3213,20 @@ records:
   printed:
     cells:
       /0: '0.1368'
-      /1: '0.04'
+      /1: '0.0400'
       /2: '0.476'
     units: as code
-    transcribed_from: range_tables.py transcription of the sheet (not re-read in R1)
-  uncertainty: *id001
+    transcribed_from: gibbons1975_si_sheets PDF p.2, page image read 2026-12-11 (200 dpi crops)
+  verified_by:
+    ref: gibbons1975_si_sheets p2
+    method: page image read in the 2026-12-11 provenance round, Rp, dRp and gamma columns, every row the code uses
+  uncertainty:
+    status: not_stated
+    checked: 'gibbons1975_si_sheets PDF p.2 (antimony in Si sheet): printed without uncertainty'
 - site: range_tables.py#GIBBONS_LSS/antimony/380
   quantity: 'Gibbons LSS antimony in Si, 380 keV: Rp (um), dRp (um), gamma'
   code_units: *id003
-  status: second-hand
+  status: verified in print
   source:
     key: gibbons1975
     page_pdf: 2
@@ -2823,14 +3240,19 @@ records:
       /1: '0.0419'
       /2: '0.469'
     units: as code
-    transcribed_from: range_tables.py transcription of the sheet (not re-read in R1); cells /0 from the A2 audit report cell
+    transcribed_from: gibbons1975_si_sheets PDF p.2, page image read 2026-12-11 (200 dpi crops)
+  verified_by:
+    ref: gibbons1975_si_sheets p2
+    method: page image read in the 2026-12-11 provenance round, Rp, dRp and gamma columns, every row the code uses
       table, page image read by the audit
-  uncertainty: *id001
+  uncertainty:
+    status: not_stated
+    checked: 'gibbons1975_si_sheets PDF p.2 (antimony in Si sheet): printed without uncertainty'
   notes: Rp corrected to the sheet value, page image viewed 2026-12-05 (D-37)
 - site: range_tables.py#GIBBONS_LSS/antimony/400
   quantity: 'Gibbons LSS antimony in Si, 400 keV: Rp (um), dRp (um), gamma'
   code_units: *id003
-  status: second-hand
+  status: verified in print
   source:
     key: gibbons1975
     page_pdf: 2
@@ -2844,14 +3266,19 @@ records:
       /1: '0.0438'
       /2: '0.464'
     units: as code
-    transcribed_from: range_tables.py transcription of the sheet (not re-read in R1); cells /0 from the A2 audit report cell
+    transcribed_from: gibbons1975_si_sheets PDF p.2, page image read 2026-12-11 (200 dpi crops)
+  verified_by:
+    ref: gibbons1975_si_sheets p2
+    method: page image read in the 2026-12-11 provenance round, Rp, dRp and gamma columns, every row the code uses
       table, page image read by the audit
-  uncertainty: *id001
+  uncertainty:
+    status: not_stated
+    checked: 'gibbons1975_si_sheets PDF p.2 (antimony in Si sheet): printed without uncertainty'
   notes: Rp corrected to the sheet value, page image viewed 2026-12-05 (D-37)
 - site: range_tables.py#GIBBONS_LSS/antimony/420
   quantity: 'Gibbons LSS antimony in Si, 420 keV: Rp (um), dRp (um), gamma'
   code_units: *id003
-  status: second-hand
+  status: verified in print
   source:
     key: gibbons1975
     page_pdf: 2
@@ -2865,12 +3292,17 @@ records:
       /1: '0.0457'
       /2: '0.459'
     units: as code
-    transcribed_from: range_tables.py transcription of the sheet (not re-read in R1)
-  uncertainty: *id001
+    transcribed_from: gibbons1975_si_sheets PDF p.2, page image read 2026-12-11 (200 dpi crops)
+  verified_by:
+    ref: gibbons1975_si_sheets p2
+    method: page image read in the 2026-12-11 provenance round, Rp, dRp and gamma columns, every row the code uses
+  uncertainty:
+    status: not_stated
+    checked: 'gibbons1975_si_sheets PDF p.2 (antimony in Si sheet): printed without uncertainty'
 - site: range_tables.py#GIBBONS_LSS/antimony/440
   quantity: 'Gibbons LSS antimony in Si, 440 keV: Rp (um), dRp (um), gamma'
   code_units: *id003
-  status: second-hand
+  status: verified in print
   source:
     key: gibbons1975
     page_pdf: 2
@@ -2884,12 +3316,17 @@ records:
       /1: '0.0475'
       /2: '0.453'
     units: as code
-    transcribed_from: range_tables.py transcription of the sheet (not re-read in R1)
-  uncertainty: *id001
+    transcribed_from: gibbons1975_si_sheets PDF p.2, page image read 2026-12-11 (200 dpi crops)
+  verified_by:
+    ref: gibbons1975_si_sheets p2
+    method: page image read in the 2026-12-11 provenance round, Rp, dRp and gamma columns, every row the code uses
+  uncertainty:
+    status: not_stated
+    checked: 'gibbons1975_si_sheets PDF p.2 (antimony in Si sheet): printed without uncertainty'
 - site: range_tables.py#GIBBONS_LSS/antimony/460
   quantity: 'Gibbons LSS antimony in Si, 460 keV: Rp (um), dRp (um), gamma'
   code_units: *id003
-  status: second-hand
+  status: verified in print
   source:
     key: gibbons1975
     page_pdf: 2
@@ -2903,12 +3340,17 @@ records:
       /1: '0.0494'
       /2: '0.445'
     units: as code
-    transcribed_from: range_tables.py transcription of the sheet (not re-read in R1)
-  uncertainty: *id001
+    transcribed_from: gibbons1975_si_sheets PDF p.2, page image read 2026-12-11 (200 dpi crops)
+  verified_by:
+    ref: gibbons1975_si_sheets p2
+    method: page image read in the 2026-12-11 provenance round, Rp, dRp and gamma columns, every row the code uses
+  uncertainty:
+    status: not_stated
+    checked: 'gibbons1975_si_sheets PDF p.2 (antimony in Si sheet): printed without uncertainty'
 - site: range_tables.py#GIBBONS_LSS/antimony/480
   quantity: 'Gibbons LSS antimony in Si, 480 keV: Rp (um), dRp (um), gamma'
   code_units: *id003
-  status: second-hand
+  status: verified in print
   source:
     key: gibbons1975
     page_pdf: 2
@@ -2922,12 +3364,17 @@ records:
       /1: '0.0513'
       /2: '0.442'
     units: as code
-    transcribed_from: range_tables.py transcription of the sheet (not re-read in R1)
-  uncertainty: *id001
+    transcribed_from: gibbons1975_si_sheets PDF p.2, page image read 2026-12-11 (200 dpi crops)
+  verified_by:
+    ref: gibbons1975_si_sheets p2
+    method: page image read in the 2026-12-11 provenance round, Rp, dRp and gamma columns, every row the code uses
+  uncertainty:
+    status: not_stated
+    checked: 'gibbons1975_si_sheets PDF p.2 (antimony in Si sheet): printed without uncertainty'
 - site: range_tables.py#GIBBONS_LSS/antimony/500
   quantity: 'Gibbons LSS antimony in Si, 500 keV: Rp (um), dRp (um), gamma'
   code_units: *id003
-  status: second-hand
+  status: verified in print
   source:
     key: gibbons1975
     page_pdf: 2
@@ -2937,16 +3384,21 @@ records:
     isbn: 0470297395
   printed:
     cells:
-      /0: '0.187'
+      /0: '0.1870'
       /1: '0.0531'
       /2: '0.438'
     units: as code
-    transcribed_from: range_tables.py transcription of the sheet (not re-read in R1)
-  uncertainty: *id001
+    transcribed_from: gibbons1975_si_sheets PDF p.2, page image read 2026-12-11 (200 dpi crops)
+  verified_by:
+    ref: gibbons1975_si_sheets p2
+    method: page image read in the 2026-12-11 provenance round, Rp, dRp and gamma columns, every row the code uses
+  uncertainty:
+    status: not_stated
+    checked: 'gibbons1975_si_sheets PDF p.2 (antimony in Si sheet): printed without uncertainty'
 - site: range_tables.py#GIBBONS_LSS/antimony/550
   quantity: 'Gibbons LSS antimony in Si, 550 keV: Rp (um), dRp (um), gamma'
   code_units: *id003
-  status: second-hand
+  status: verified in print
   source:
     key: gibbons1975
     page_pdf: 2
@@ -2960,12 +3412,17 @@ records:
       /1: '0.0578'
       /2: '0.421'
     units: as code
-    transcribed_from: range_tables.py transcription of the sheet (not re-read in R1)
-  uncertainty: *id001
+    transcribed_from: gibbons1975_si_sheets PDF p.2, page image read 2026-12-11 (200 dpi crops)
+  verified_by:
+    ref: gibbons1975_si_sheets p2
+    method: page image read in the 2026-12-11 provenance round, Rp, dRp and gamma columns, every row the code uses
+  uncertainty:
+    status: not_stated
+    checked: 'gibbons1975_si_sheets PDF p.2 (antimony in Si sheet): printed without uncertainty'
 - site: range_tables.py#GIBBONS_LSS/antimony/600
   quantity: 'Gibbons LSS antimony in Si, 600 keV: Rp (um), dRp (um), gamma'
   code_units: *id003
-  status: second-hand
+  status: verified in print
   source:
     key: gibbons1975
     page_pdf: 2
@@ -2979,12 +3436,17 @@ records:
       /1: '0.0623'
       /2: '0.405'
     units: as code
-    transcribed_from: range_tables.py transcription of the sheet (not re-read in R1)
-  uncertainty: *id001
+    transcribed_from: gibbons1975_si_sheets PDF p.2, page image read 2026-12-11 (200 dpi crops)
+  verified_by:
+    ref: gibbons1975_si_sheets p2
+    method: page image read in the 2026-12-11 provenance round, Rp, dRp and gamma columns, every row the code uses
+  uncertainty:
+    status: not_stated
+    checked: 'gibbons1975_si_sheets PDF p.2 (antimony in Si sheet): printed without uncertainty'
 - site: range_tables.py#GIBBONS_LSS/antimony/650
   quantity: 'Gibbons LSS antimony in Si, 650 keV: Rp (um), dRp (um), gamma'
   code_units: *id003
-  status: second-hand
+  status: verified in print
   source:
     key: gibbons1975
     page_pdf: 2
@@ -2996,16 +3458,21 @@ records:
     cells:
       /0: '0.2421'
       /1: '0.0669'
-      /2: '0.39'
+      /2: '0.390'
     units: as code
-    transcribed_from: range_tables.py transcription of the sheet (not re-read in R1); cells /0 from the A2 audit report cell
+    transcribed_from: gibbons1975_si_sheets PDF p.2, page image read 2026-12-11 (200 dpi crops)
+  verified_by:
+    ref: gibbons1975_si_sheets p2
+    method: page image read in the 2026-12-11 provenance round, Rp, dRp and gamma columns, every row the code uses
       table, page image read by the audit
-  uncertainty: *id001
+  uncertainty:
+    status: not_stated
+    checked: 'gibbons1975_si_sheets PDF p.2 (antimony in Si sheet): printed without uncertainty'
   notes: Rp corrected to the sheet value, page image viewed 2026-12-05 (D-37)
 - site: range_tables.py#GIBBONS_LSS/antimony/700
   quantity: 'Gibbons LSS antimony in Si, 700 keV: Rp (um), dRp (um), gamma'
   code_units: *id003
-  status: second-hand
+  status: verified in print
   source:
     key: gibbons1975
     page_pdf: 2
@@ -3019,12 +3486,17 @@ records:
       /1: '0.0713'
       /2: '0.376'
     units: as code
-    transcribed_from: range_tables.py transcription of the sheet (not re-read in R1)
-  uncertainty: *id001
+    transcribed_from: gibbons1975_si_sheets PDF p.2, page image read 2026-12-11 (200 dpi crops)
+  verified_by:
+    ref: gibbons1975_si_sheets p2
+    method: page image read in the 2026-12-11 provenance round, Rp, dRp and gamma columns, every row the code uses
+  uncertainty:
+    status: not_stated
+    checked: 'gibbons1975_si_sheets PDF p.2 (antimony in Si sheet): printed without uncertainty'
 - site: range_tables.py#GIBBONS_LSS/antimony/750
   quantity: 'Gibbons LSS antimony in Si, 750 keV: Rp (um), dRp (um), gamma'
   code_units: *id003
-  status: second-hand
+  status: verified in print
   source:
     key: gibbons1975
     page_pdf: 2
@@ -3038,14 +3510,19 @@ records:
       /1: '0.0758'
       /2: '0.362'
     units: as code
-    transcribed_from: range_tables.py transcription of the sheet (not re-read in R1); cells /0 from the A2 audit report cell
+    transcribed_from: gibbons1975_si_sheets PDF p.2, page image read 2026-12-11 (200 dpi crops)
+  verified_by:
+    ref: gibbons1975_si_sheets p2
+    method: page image read in the 2026-12-11 provenance round, Rp, dRp and gamma columns, every row the code uses
       table, page image read by the audit
-  uncertainty: *id001
+  uncertainty:
+    status: not_stated
+    checked: 'gibbons1975_si_sheets PDF p.2 (antimony in Si sheet): printed without uncertainty'
   notes: Rp corrected to the sheet value, page image viewed 2026-12-05 (D-37)
 - site: range_tables.py#GIBBONS_LSS/antimony/800
   quantity: 'Gibbons LSS antimony in Si, 800 keV: Rp (um), dRp (um), gamma'
   code_units: *id003
-  status: second-hand
+  status: verified in print
   source:
     key: gibbons1975
     page_pdf: 2
@@ -3057,14 +3534,19 @@ records:
     cells:
       /0: '0.2985'
       /1: '0.0802'
-      /2: '0.35'
+      /2: '0.350'
     units: as code
-    transcribed_from: range_tables.py transcription of the sheet (not re-read in R1)
-  uncertainty: *id001
+    transcribed_from: gibbons1975_si_sheets PDF p.2, page image read 2026-12-11 (200 dpi crops)
+  verified_by:
+    ref: gibbons1975_si_sheets p2
+    method: page image read in the 2026-12-11 provenance round, Rp, dRp and gamma columns, every row the code uses
+  uncertainty:
+    status: not_stated
+    checked: 'gibbons1975_si_sheets PDF p.2 (antimony in Si sheet): printed without uncertainty'
 - site: range_tables.py#GIBBONS_LSS/antimony/850
   quantity: 'Gibbons LSS antimony in Si, 850 keV: Rp (um), dRp (um), gamma'
   code_units: *id003
-  status: second-hand
+  status: verified in print
   source:
     key: gibbons1975
     page_pdf: 2
@@ -3076,14 +3558,19 @@ records:
     cells:
       /0: '0.3175'
       /1: '0.0845'
-      /2: '0.34'
+      /2: '0.340'
     units: as code
-    transcribed_from: range_tables.py transcription of the sheet (not re-read in R1)
-  uncertainty: *id001
+    transcribed_from: gibbons1975_si_sheets PDF p.2, page image read 2026-12-11 (200 dpi crops)
+  verified_by:
+    ref: gibbons1975_si_sheets p2
+    method: page image read in the 2026-12-11 provenance round, Rp, dRp and gamma columns, every row the code uses
+  uncertainty:
+    status: not_stated
+    checked: 'gibbons1975_si_sheets PDF p.2 (antimony in Si sheet): printed without uncertainty'
 - site: range_tables.py#GIBBONS_LSS/antimony/900
   quantity: 'Gibbons LSS antimony in Si, 900 keV: Rp (um), dRp (um), gamma'
   code_units: *id003
-  status: second-hand
+  status: verified in print
   source:
     key: gibbons1975
     page_pdf: 2
@@ -3097,12 +3584,17 @@ records:
       /1: '0.0888'
       /2: '0.328'
     units: as code
-    transcribed_from: range_tables.py transcription of the sheet (not re-read in R1)
-  uncertainty: *id001
+    transcribed_from: gibbons1975_si_sheets PDF p.2, page image read 2026-12-11 (200 dpi crops)
+  verified_by:
+    ref: gibbons1975_si_sheets p2
+    method: page image read in the 2026-12-11 provenance round, Rp, dRp and gamma columns, every row the code uses
+  uncertainty:
+    status: not_stated
+    checked: 'gibbons1975_si_sheets PDF p.2 (antimony in Si sheet): printed without uncertainty'
 - site: range_tables.py#GIBBONS_LSS/antimony/950
   quantity: 'Gibbons LSS antimony in Si, 950 keV: Rp (um), dRp (um), gamma'
   code_units: *id003
-  status: second-hand
+  status: verified in print
   source:
     key: gibbons1975
     page_pdf: 2
@@ -3113,17 +3605,22 @@ records:
   printed:
     cells:
       /0: '0.3559'
-      /1: '0.093'
+      /1: '0.0930'
       /2: '0.317'
     units: as code
-    transcribed_from: range_tables.py transcription of the sheet (not re-read in R1); cells /0 from the A2 audit report cell
+    transcribed_from: gibbons1975_si_sheets PDF p.2, page image read 2026-12-11 (200 dpi crops)
+  verified_by:
+    ref: gibbons1975_si_sheets p2
+    method: page image read in the 2026-12-11 provenance round, Rp, dRp and gamma columns, every row the code uses
       table, page image read by the audit
-  uncertainty: *id001
+  uncertainty:
+    status: not_stated
+    checked: 'gibbons1975_si_sheets PDF p.2 (antimony in Si sheet): printed without uncertainty'
   notes: Rp corrected to the sheet value, page image viewed 2026-12-05 (D-37)
 - site: range_tables.py#GIBBONS_LSS/antimony/1000
   quantity: 'Gibbons LSS antimony in Si, 1000 keV: Rp (um), dRp (um), gamma'
   code_units: *id003
-  status: second-hand
+  status: verified in print
   source:
     key: gibbons1975
     page_pdf: 2
@@ -3137,12 +3634,17 @@ records:
       /1: '0.0972'
       /2: '0.307'
     units: as code
-    transcribed_from: range_tables.py transcription of the sheet (not re-read in R1)
-  uncertainty: *id001
+    transcribed_from: gibbons1975_si_sheets PDF p.2, page image read 2026-12-11 (200 dpi crops)
+  verified_by:
+    ref: gibbons1975_si_sheets p2
+    method: page image read in the 2026-12-11 provenance round, Rp, dRp and gamma columns, every row the code uses
+  uncertainty:
+    status: not_stated
+    checked: 'gibbons1975_si_sheets PDF p.2 (antimony in Si sheet): printed without uncertainty'
 - site: range_tables.py#GIBBONS_LSS/boron/10
   quantity: 'Gibbons LSS boron in Si, 10 keV: Rp (um), dRp (um), gamma'
   code_units: *id003
-  status: second-hand
+  status: verified in print
   source:
     key: gibbons1975
     page_pdf: 6
@@ -3156,8 +3658,13 @@ records:
       /1: '0.0171'
       /2: '-0.031'
     units: as code
-    transcribed_from: range_tables.py transcription of the sheet (not re-read in R1)
-  uncertainty: *id001
+    transcribed_from: gibbons1975_si_sheets PDF p.6, page image read 2026-12-11 (200 dpi crops)
+  verified_by:
+    ref: gibbons1975_si_sheets p6
+    method: page image read in the 2026-12-11 provenance round, Rp, dRp and gamma columns, every row the code uses
+  uncertainty:
+    status: not_stated
+    checked: 'gibbons1975_si_sheets PDF p.6 (boron in Si sheet): printed without uncertainty'
 - site: range_tables.py#GIBBONS_LSS/boron/20
   quantity: 'Gibbons LSS boron in Si, 20 keV: Rp (um), dRp (um), gamma'
   code_units: *id003
@@ -3165,7 +3672,9 @@ records:
     /0: imp.gibbons.B.20keV.Rp
     /1: imp.gibbons.B.20keV.dRp
     /2: imp.gibbons.B.20keV.gamma
-  uncertainty: *id001
+  uncertainty:
+    status: not_stated
+    checked: 'gibbons1975_si_sheets PDF p.6 (boron in Si sheet): printed without uncertainty'
   source:
     key: gibbons1975
     citation: 'Gibbons, James F.; Johnson, William S.; Mylroie, Steven W., Projected Range Statistics: Semiconductors and
@@ -3188,7 +3697,7 @@ records:
 - site: range_tables.py#GIBBONS_LSS/boron/30
   quantity: 'Gibbons LSS boron in Si, 30 keV: Rp (um), dRp (um), gamma'
   code_units: *id003
-  status: second-hand
+  status: verified in print
   source:
     key: gibbons1975
     page_pdf: 6
@@ -3202,12 +3711,17 @@ records:
       /1: '0.0371'
       /2: '-0.483'
     units: as code
-    transcribed_from: range_tables.py transcription of the sheet (not re-read in R1)
-  uncertainty: *id001
+    transcribed_from: gibbons1975_si_sheets PDF p.6, page image read 2026-12-11 (200 dpi crops)
+  verified_by:
+    ref: gibbons1975_si_sheets p6
+    method: page image read in the 2026-12-11 provenance round, Rp, dRp and gamma columns, every row the code uses
+  uncertainty:
+    status: not_stated
+    checked: 'gibbons1975_si_sheets PDF p.6 (boron in Si sheet): printed without uncertainty'
 - site: range_tables.py#GIBBONS_LSS/boron/40
   quantity: 'Gibbons LSS boron in Si, 40 keV: Rp (um), dRp (um), gamma'
   code_units: *id003
-  status: second-hand
+  status: verified in print
   source:
     key: gibbons1975
     page_pdf: 6
@@ -3221,8 +3735,13 @@ records:
       /1: '0.0443'
       /2: '-0.617'
     units: as code
-    transcribed_from: range_tables.py transcription of the sheet (not re-read in R1)
-  uncertainty: *id001
+    transcribed_from: gibbons1975_si_sheets PDF p.6, page image read 2026-12-11 (200 dpi crops)
+  verified_by:
+    ref: gibbons1975_si_sheets p6
+    method: page image read in the 2026-12-11 provenance round, Rp, dRp and gamma columns, every row the code uses
+  uncertainty:
+    status: not_stated
+    checked: 'gibbons1975_si_sheets PDF p.6 (boron in Si sheet): printed without uncertainty'
 - site: range_tables.py#GIBBONS_LSS/boron/50
   quantity: 'Gibbons LSS boron in Si, 50 keV: Rp (um), dRp (um), gamma'
   code_units: *id003
@@ -3230,7 +3749,9 @@ records:
     /0: imp.gibbons.B.50keV.Rp
     /1: imp.gibbons.B.50keV.dRp
     /2: imp.gibbons.B.50keV.gamma
-  uncertainty: *id001
+  uncertainty:
+    status: not_stated
+    checked: 'gibbons1975_si_sheets PDF p.6 (boron in Si sheet): printed without uncertainty'
   source:
     key: gibbons1975
     citation: 'Gibbons, James F.; Johnson, William S.; Mylroie, Steven W., Projected Range Statistics: Semiconductors and
@@ -3253,7 +3774,7 @@ records:
 - site: range_tables.py#GIBBONS_LSS/boron/60
   quantity: 'Gibbons LSS boron in Si, 60 keV: Rp (um), dRp (um), gamma'
   code_units: *id003
-  status: second-hand
+  status: verified in print
   source:
     key: gibbons1975
     page_pdf: 6
@@ -3267,12 +3788,17 @@ records:
       /1: '0.0556'
       /2: '-0.821'
     units: as code
-    transcribed_from: range_tables.py transcription of the sheet (not re-read in R1)
-  uncertainty: *id001
+    transcribed_from: gibbons1975_si_sheets PDF p.6, page image read 2026-12-11 (200 dpi crops)
+  verified_by:
+    ref: gibbons1975_si_sheets p6
+    method: page image read in the 2026-12-11 provenance round, Rp, dRp and gamma columns, every row the code uses
+  uncertainty:
+    status: not_stated
+    checked: 'gibbons1975_si_sheets PDF p.6 (boron in Si sheet): printed without uncertainty'
 - site: range_tables.py#GIBBONS_LSS/boron/70
   quantity: 'Gibbons LSS boron in Si, 70 keV: Rp (um), dRp (um), gamma'
   code_units: *id003
-  status: second-hand
+  status: verified in print
   source:
     key: gibbons1975
     page_pdf: 6
@@ -3286,12 +3812,17 @@ records:
       /1: '0.0601'
       /2: '-0.904'
     units: as code
-    transcribed_from: range_tables.py transcription of the sheet (not re-read in R1)
-  uncertainty: *id001
+    transcribed_from: gibbons1975_si_sheets PDF p.6, page image read 2026-12-11 (200 dpi crops)
+  verified_by:
+    ref: gibbons1975_si_sheets p6
+    method: page image read in the 2026-12-11 provenance round, Rp, dRp and gamma columns, every row the code uses
+  uncertainty:
+    status: not_stated
+    checked: 'gibbons1975_si_sheets PDF p.6 (boron in Si sheet): printed without uncertainty'
 - site: range_tables.py#GIBBONS_LSS/boron/80
   quantity: 'Gibbons LSS boron in Si, 80 keV: Rp (um), dRp (um), gamma'
   code_units: *id003
-  status: second-hand
+  status: verified in print
   source:
     key: gibbons1975
     page_pdf: 6
@@ -3305,12 +3836,17 @@ records:
       /1: '0.0641'
       /2: '-0.978'
     units: as code
-    transcribed_from: range_tables.py transcription of the sheet (not re-read in R1)
-  uncertainty: *id001
+    transcribed_from: gibbons1975_si_sheets PDF p.6, page image read 2026-12-11 (200 dpi crops)
+  verified_by:
+    ref: gibbons1975_si_sheets p6
+    method: page image read in the 2026-12-11 provenance round, Rp, dRp and gamma columns, every row the code uses
+  uncertainty:
+    status: not_stated
+    checked: 'gibbons1975_si_sheets PDF p.6 (boron in Si sheet): printed without uncertainty'
 - site: range_tables.py#GIBBONS_LSS/boron/90
   quantity: 'Gibbons LSS boron in Si, 90 keV: Rp (um), dRp (um), gamma'
   code_units: *id003
-  status: second-hand
+  status: verified in print
   source:
     key: gibbons1975
     page_pdf: 6
@@ -3324,8 +3860,13 @@ records:
       /1: '0.0677'
       /2: '-1.046'
     units: as code
-    transcribed_from: range_tables.py transcription of the sheet (not re-read in R1)
-  uncertainty: *id001
+    transcribed_from: gibbons1975_si_sheets PDF p.6, page image read 2026-12-11 (200 dpi crops)
+  verified_by:
+    ref: gibbons1975_si_sheets p6
+    method: page image read in the 2026-12-11 provenance round, Rp, dRp and gamma columns, every row the code uses
+  uncertainty:
+    status: not_stated
+    checked: 'gibbons1975_si_sheets PDF p.6 (boron in Si sheet): printed without uncertainty'
 - site: range_tables.py#GIBBONS_LSS/boron/100
   quantity: 'Gibbons LSS boron in Si, 100 keV: Rp (um), dRp (um), gamma'
   code_units: *id003
@@ -3333,7 +3874,9 @@ records:
     /0: imp.gibbons.B.100keV.Rp
     /1: imp.gibbons.B.100keV.dRp
     /2: imp.gibbons.B.100keV.gamma
-  uncertainty: *id001
+  uncertainty:
+    status: not_stated
+    checked: 'gibbons1975_si_sheets PDF p.6 (boron in Si sheet): printed without uncertainty'
   source:
     key: gibbons1975
     citation: 'Gibbons, James F.; Johnson, William S.; Mylroie, Steven W., Projected Range Statistics: Semiconductors and
@@ -3357,7 +3900,7 @@ records:
 - site: range_tables.py#GIBBONS_LSS/boron/120
   quantity: 'Gibbons LSS boron in Si, 120 keV: Rp (um), dRp (um), gamma'
   code_units: *id003
-  status: second-hand
+  status: verified in print
   source:
     key: gibbons1975
     page_pdf: 6
@@ -3371,14 +3914,19 @@ records:
       /1: '0.0766'
       /2: '-1.220'
     units: as code
-    transcribed_from: range_tables.py transcription of the sheet (not re-read in R1); cells /2 from the A2 audit report cell
+    transcribed_from: gibbons1975_si_sheets PDF p.6, page image read 2026-12-11 (200 dpi crops)
+  verified_by:
+    ref: gibbons1975_si_sheets p6
+    method: page image read in the 2026-12-11 provenance round, Rp, dRp and gamma columns, every row the code uses
       table, page image read by the audit
-  uncertainty: *id001
+  uncertainty:
+    status: not_stated
+    checked: 'gibbons1975_si_sheets PDF p.6 (boron in Si sheet): printed without uncertainty'
   notes: gamma corrected to the sheet value, page image viewed 2026-12-05 (D-37)
 - site: range_tables.py#GIBBONS_LSS/boron/140
   quantity: 'Gibbons LSS boron in Si, 140 keV: Rp (um), dRp (um), gamma'
   code_units: *id003
-  status: second-hand
+  status: verified in print
   source:
     key: gibbons1975
     page_pdf: 6
@@ -3392,12 +3940,17 @@ records:
       /1: '0.0813'
       /2: '-1.319'
     units: as code
-    transcribed_from: range_tables.py transcription of the sheet (not re-read in R1)
-  uncertainty: *id001
+    transcribed_from: gibbons1975_si_sheets PDF p.6, page image read 2026-12-11 (200 dpi crops)
+  verified_by:
+    ref: gibbons1975_si_sheets p6
+    method: page image read in the 2026-12-11 provenance round, Rp, dRp and gamma columns, every row the code uses
+  uncertainty:
+    status: not_stated
+    checked: 'gibbons1975_si_sheets PDF p.6 (boron in Si sheet): printed without uncertainty'
 - site: range_tables.py#GIBBONS_LSS/boron/160
   quantity: 'Gibbons LSS boron in Si, 160 keV: Rp (um), dRp (um), gamma'
   code_units: *id003
-  status: second-hand
+  status: verified in print
   source:
     key: gibbons1975
     page_pdf: 6
@@ -3411,12 +3964,17 @@ records:
       /1: '0.0854'
       /2: '-1.408'
     units: as code
-    transcribed_from: range_tables.py transcription of the sheet (not re-read in R1)
-  uncertainty: *id001
+    transcribed_from: gibbons1975_si_sheets PDF p.6, page image read 2026-12-11 (200 dpi crops)
+  verified_by:
+    ref: gibbons1975_si_sheets p6
+    method: page image read in the 2026-12-11 provenance round, Rp, dRp and gamma columns, every row the code uses
+  uncertainty:
+    status: not_stated
+    checked: 'gibbons1975_si_sheets PDF p.6 (boron in Si sheet): printed without uncertainty'
 - site: range_tables.py#GIBBONS_LSS/boron/180
   quantity: 'Gibbons LSS boron in Si, 180 keV: Rp (um), dRp (um), gamma'
   code_units: *id003
-  status: second-hand
+  status: verified in print
   source:
     key: gibbons1975
     page_pdf: 6
@@ -3427,15 +3985,20 @@ records:
   printed:
     cells:
       /0: '0.4872'
-      /1: '0.089'
+      /1: '0.0890'
       /2: '-1.489'
     units: as code
-    transcribed_from: range_tables.py transcription of the sheet (not re-read in R1)
-  uncertainty: *id001
+    transcribed_from: gibbons1975_si_sheets PDF p.6, page image read 2026-12-11 (200 dpi crops)
+  verified_by:
+    ref: gibbons1975_si_sheets p6
+    method: page image read in the 2026-12-11 provenance round, Rp, dRp and gamma columns, every row the code uses
+  uncertainty:
+    status: not_stated
+    checked: 'gibbons1975_si_sheets PDF p.6 (boron in Si sheet): printed without uncertainty'
 - site: range_tables.py#GIBBONS_LSS/boron/200
   quantity: 'Gibbons LSS boron in Si, 200 keV: Rp (um), dRp (um), gamma'
   code_units: *id003
-  status: second-hand
+  status: verified in print
   source:
     key: gibbons1975
     page_pdf: 6
@@ -3449,12 +4012,17 @@ records:
       /1: '0.0921'
       /2: '-1.564'
     units: as code
-    transcribed_from: range_tables.py transcription of the sheet (not re-read in R1)
-  uncertainty: *id001
+    transcribed_from: gibbons1975_si_sheets PDF p.6, page image read 2026-12-11 (200 dpi crops)
+  verified_by:
+    ref: gibbons1975_si_sheets p6
+    method: page image read in the 2026-12-11 provenance round, Rp, dRp and gamma columns, every row the code uses
+  uncertainty:
+    status: not_stated
+    checked: 'gibbons1975_si_sheets PDF p.6 (boron in Si sheet): printed without uncertainty'
 - site: range_tables.py#GIBBONS_LSS/boron/500
   quantity: 'Gibbons LSS boron in Si, 500 keV: Rp (um), dRp (um), gamma'
   code_units: *id003
-  status: second-hand
+  status: verified in print
   source:
     key: gibbons1975
     page_pdf: 6
@@ -3468,12 +4036,17 @@ records:
       /1: '0.1182'
       /2: '-2.339'
     units: as code
-    transcribed_from: range_tables.py transcription of the sheet (not re-read in R1)
-  uncertainty: *id001
+    transcribed_from: gibbons1975_si_sheets PDF p.6, page image read 2026-12-11 (200 dpi crops)
+  verified_by:
+    ref: gibbons1975_si_sheets p6
+    method: page image read in the 2026-12-11 provenance round, Rp, dRp and gamma columns, every row the code uses
+  uncertainty:
+    status: not_stated
+    checked: 'gibbons1975_si_sheets PDF p.6 (boron in Si sheet): printed without uncertainty'
 - site: range_tables.py#GIBBONS_LSS/boron/1000
   quantity: 'Gibbons LSS boron in Si, 1000 keV: Rp (um), dRp (um), gamma'
   code_units: *id003
-  status: second-hand
+  status: verified in print
   source:
     key: gibbons1975
     page_pdf: 6
@@ -3487,8 +4060,13 @@ records:
       /1: '0.1364'
       /2: '-3.149'
     units: as code
-    transcribed_from: range_tables.py transcription of the sheet (not re-read in R1)
-  uncertainty: *id001
+    transcribed_from: gibbons1975_si_sheets PDF p.6, page image read 2026-12-11 (200 dpi crops)
+  verified_by:
+    ref: gibbons1975_si_sheets p6
+    method: page image read in the 2026-12-11 provenance round, Rp, dRp and gamma columns, every row the code uses
+  uncertainty:
+    status: not_stated
+    checked: 'gibbons1975_si_sheets PDF p.6 (boron in Si sheet): printed without uncertainty'
 - site: range_tables.py#TABLE_8_1_NM/phosphorus/10
   quantity: 'ICF Table 8.1 phosphorus, 10 keV: Rp, dRp'
   code_units: nm
