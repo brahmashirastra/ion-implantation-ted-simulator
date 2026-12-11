@@ -10,6 +10,9 @@ All notable changes to this project, in the [Keep a Changelog](https://keepachan
 - Every Pearson type below the bell-shape floor is refused (only type II was); `furukawa1972` boron lateral straggle uses the B* (Eisen) row, 857 A at 100 keV, not the LSS row 1267 A; README TRIM energy row and the docs' solubility sentence corrected. D-48.
 - Boron's room-temperature amorphization warning uses Hofker 1975's > 1e17 cm^-2; eq 8.34's 1.6e15 is the 77 K value (Figure 8 caption corrected). D-46.
 
+### Changed
+- `anneal_with_ted` accepts the oxidation repo's OED supersaturation record and refuses one made under another f_I set, temperature or Si-consumption basis. The wet growth rate of the pile-up example is a named, sourced constant. D-40.
+
 ### Added
 - Provenance records for every constant and a checker that rebuilds each chain from the printed text (`scripts/check_provenance.py`); unit-typed functions in `typed.py` (pint); SymPy re-derivations in `tests/derivations/`; source uncertainties carried into results (`uncertainty.py`). New dependencies pyyaml and pint; sympy in `dev`. D-35.
 
