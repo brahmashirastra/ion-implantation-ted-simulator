@@ -20,8 +20,12 @@ records:
   runtime:
   - path: constants:resolve(exact)/k_b_ev
     units: eV/K
-  uncertainty: &id001
-    status: not_read
+  uncertainty:
+    status: stated
+    value: 0.0
+    kind: absolute_1sigma
+    printed: 'k = 1.380 649 x 10^-23 J K^-1 (exact); (1 K)k = 8.617 333 262... x 10^-5 eV with no parenthesised uncertainty
+      (card header: parentheses give the 1-sigma uncertainty); codata2022 PDF p.1 page image read 2026-12-11'
   source:
     key: codata2022
     citation: 'National Institute of Standards; Technology, CODATA Recommended Values of the Fundamental Physical Constants:
@@ -48,7 +52,7 @@ records:
     from: degC
     to: K
     offset: true
-  uncertainty: &id002
+  uncertainty: &id001
     status: exact
 - site: constants.py#BOOK_EXAMPLES/@lit0
   quantity: Boltzmann constant as the ICF examples print it
@@ -57,7 +61,10 @@ records:
   runtime:
   - path: constants:resolve(book_examples)/k_b_ev
     units: eV/K
-  uncertainty: *id001
+  uncertainty:
+    status: not_stated
+    checked: 'plummer2023icf PDF p.612 (Appendix A.4 Physical Constants, printed p.600) page image read 2026-12-11: k = 8.617
+      x 10^-5 eV K^-1, no uncertainty printed'
   source:
     key: plummer2023icf
     citation: 'Plummer, James D.; Griffin, Peter B., Integrated Circuit Fabrication: Science and Technology, Cambridge University
@@ -98,7 +105,10 @@ records:
   verified_by:
     ref: R1-2026-12-04
     method: plummer2023icf PDF p.333, page image read in the R1 provenance pass, 2026-12-04
-  uncertainty: *id002
+  uncertainty:
+    status: not_stated
+    checked: 'plummer2023icf PDF p.333 (printed p.321) page image read 2026-12-11: the Table 7.3 example writes k(1000 + 273)
+      with no uncertainty; 273 is the book rounding 273.15 (C-10), not a stated error'
   conflicts:
   - C-10
 - site: diffusivity.py#ICF_TABLE_7_3
@@ -257,7 +267,10 @@ records:
     /D0/1: diff.fair1981.B.D0_Ea
     /Dp/0: diff.fair1981.B.Dplus_pre
     /Dp/1: diff.fair1981.B.Dplus_Ea
-  uncertainty: *id001
+  uncertainty:
+    status: not_stated
+    checked: 'fair1981_ch7 PDF p.28 (Table 7.2, book p.342) page image read 2026-12-11: energetics table prints values only,
+      no error column or note'
   source:
     key: fair1981_ch7
     citation: Fair, Richard B., Concentration Profiles of Diffused Dopants in Silicon, North-Holland (1981)
@@ -290,7 +303,10 @@ records:
     /D0/1: diff.fahey1989.B.D0_Ea
     /Dp/0: diff.fahey1989.B.Dplus_pre
     /Dp/1: diff.fahey1989.B.Dplus_Ea
-  uncertainty: *id001
+  uncertainty:
+    status: not_stated
+    checked: 'fahey1989 PDF p.88 (Table IV, p.376) page image read 2026-12-11: no uncertainty; Appendix B text says only that
+      the B and As expressions agree reasonably well with experiment and the Sb and P values are less reliable'
   source:
     key: fahey1989
     citation: Fahey, P. M.; Griffin, P. B.; Plummer, J. D., "Point Defects and Dopant Diffusion in Silicon", Reviews of Modern
@@ -324,7 +340,10 @@ records:
     /D0/1: diff.fair1981.As.D0_Ea
     /Dm/0: diff.fair1981.As.Dminus_pre
     /Dm/1: diff.fair1981.As.Dminus_Ea
-  uncertainty: *id001
+  uncertainty:
+    status: not_stated
+    checked: 'fair1981_ch7 PDF p.30 (Table 7.3, book p.344) page image read 2026-12-11: energetics table prints values only,
+      no error column or note'
   source:
     key: fair1981_ch7
     citation: Fair, Richard B., Concentration Profiles of Diffused Dopants in Silicon, North-Holland (1981)
@@ -357,7 +376,10 @@ records:
     /D0/1: diff.fahey1989.As.D0_Ea
     /Dm/0: diff.fahey1989.As.Dminus_pre
     /Dm/1: diff.fahey1989.As.Dminus_Ea
-  uncertainty: *id001
+  uncertainty:
+    status: not_stated
+    checked: 'fahey1989 PDF p.88 (Table IV, p.376) page image read 2026-12-11: no uncertainty; Appendix B text says only that
+      the B and As expressions agree reasonably well with experiment and the Sb and P values are less reliable'
   source:
     key: fahey1989
     citation: Fahey, P. M.; Griffin, P. B.; Plummer, J. D., "Point Defects and Dopant Diffusion in Silicon", Reviews of Modern
@@ -503,7 +525,9 @@ records:
   registry_cells:
     /0: diff.haddara.B.D0_pre
     /1: diff.haddara.B.D0_Ea
-  uncertainty: *id001
+  uncertainty:
+    status: not_stated
+    checked: 'haddara2000 PDF p.4 (p.1978, eq 4) page image read 2026-12-11: D_B = 7.87 exp(-3.75 eV/kT) printed with no uncertainty'
   source:
     key: haddara2000
     citation: Haddara, Y. M.; Folmer, B. T.; Law, M. E.; Buyuklimanli, T., "Accurate Measurements of the Intrinsic Diffusivities
@@ -805,7 +829,10 @@ records:
   quantity: printed TED duration prefactor
   code_units: s
   registry: ted.icf.tau_pre
-  uncertainty: *id001
+  uncertainty:
+    status: not_stated
+    checked: 'plummer2023icf PDF p.408 (printed p.396) page image read 2026-12-11: tau_enh = 3.08x10^-15 exp(3.57/kT) sec,
+      no uncertainty'
   source:
     key: plummer2023icf
     citation: 'Plummer, James D.; Griffin, Peter B., Integrated Circuit Fabrication: Science and Technology, Cambridge University
@@ -828,7 +855,9 @@ records:
   quantity: printed TED duration energy
   code_units: eV
   registry: ted.icf.tau_Ea
-  uncertainty: *id001
+  uncertainty:
+    status: not_stated
+    checked: 'plummer2023icf PDF p.408 (printed p.396) page image read 2026-12-11: 3.57 eV written as 1.77 + 1.8, no uncertainty'
   source:
     key: plummer2023icf
     citation: 'Plummer, James D.; Griffin, Peter B., Integrated Circuit Fabrication: Science and Technology, Cambridge University
@@ -872,7 +901,10 @@ records:
   quantity: silicon atom density used in diffusion
   code_units: cm**-3
   registry: mat.Nsi.diffusion
-  uncertainty: *id001
+  uncertainty:
+    status: not_stated
+    checked: 'plummer2023icf PDF p.405 (printed p.393) page image read 2026-12-11: C_Si = 5x10^22 cm^-3 in the worked example,
+      no uncertainty'
   source:
     key: plummer2023icf
     citation: 'Plummer, James D.; Griffin, Peter B., Integrated Circuit Fabrication: Science and Technology, Cambridge University
@@ -958,7 +990,10 @@ records:
   quantity: Stolk E_311 = E_f - E_b
   code_units: eV
   registry: ted.stolk1997.E311
-  uncertainty: *id001
+  uncertainty:
+    status: not_stated
+    checked: 'stolk1997 PDF p.18 (p.6047) page image read 2026-12-11: E_311 = 1.38 eV with no error; the MD (~1.3 eV) and
+      tight-binding (0.7-0.9 eV) numbers beside it are other estimates, not an uncertainty'
   source:
     key: stolk1997
     citation: Stolk, P. A.; Gossmann, H.-J.; Eaglesham, D. J.; Jacobson, D. C.; Rafferty, C. S.; Gilmer, G. H.; Jara\'\iz,
@@ -1003,7 +1038,12 @@ records:
   quantity: Stolk {311} dissolution activation (not a duration energy)
   code_units: eV
   registry: ted.stolk1997.dissolution
-  uncertainty: *id001
+  uncertainty:
+    status: stated
+    value: 0.2
+    kind: absolute_range_half_width
+    printed: 3.8+/-0.2 eV (text and Fig. 6, p.6035); the paper does not say what the +/- is, so it is read as a half-width
+      (this module convention); stolk1997 PDF p.6 page image read 2026-12-11
   source:
     key: stolk1997
     citation: Stolk, P. A.; Gossmann, H.-J.; Eaglesham, D. J.; Jacobson, D. C.; Rafferty, C. S.; Gilmer, G. H.; Jara\'\iz,
@@ -1031,7 +1071,7 @@ records:
     text: '1.0'
     units: '1'
     transcribed_from: eq 8.43 structure
-  uncertainty: *id002
+  uncertainty: *id001
 - site: ted.py#TED_SETS/@lit1
   quantity: numbers of the eq 8.43 prefactor 1/(4 pi a^3 C_I0)
   code_units: '1'
@@ -1041,7 +1081,7 @@ records:
     text: '4.0'
     units: '1'
     transcribed_from: eq 8.43 structure
-  uncertainty: *id002
+  uncertainty: *id001
 - site: ted.py#TED_SETS/@lit2
   quantity: numbers of the eq 8.43 prefactor 1/(4 pi a^3 C_I0)
   code_units: '1'
@@ -1051,10 +1091,10 @@ records:
     text: '3.0'
     units: '1'
     transcribed_from: eq 8.43 structure
-  uncertainty: *id002
+  uncertainty: *id001
 - site: range_tables.py#GIBBONS_LSS/arsenic/10
   quantity: 'Gibbons LSS arsenic in Si, 10 keV: Rp (um), dRp (um), gamma'
-  code_units: &id003
+  code_units: &id002
     /0: um
     /1: um
     /2: '1'
@@ -1081,7 +1121,7 @@ records:
     checked: 'gibbons1975_si_sheets PDF p.4 (arsenic in Si sheet): printed without uncertainty'
 - site: range_tables.py#GIBBONS_LSS/arsenic/20
   quantity: 'Gibbons LSS arsenic in Si, 20 keV: Rp (um), dRp (um), gamma'
-  code_units: *id003
+  code_units: *id002
   registry_cells:
     /0: imp.gibbons.As.20keV.Rp
     /1: imp.gibbons.As.20keV.dRp
@@ -1111,7 +1151,7 @@ records:
   notes: Rp corrected to the sheet value, page image viewed 2026-12-05 (D-37)
 - site: range_tables.py#GIBBONS_LSS/arsenic/30
   quantity: 'Gibbons LSS arsenic in Si, 30 keV: Rp (um), dRp (um), gamma'
-  code_units: *id003
+  code_units: *id002
   status: verified in print
   source:
     key: gibbons1975
@@ -1135,7 +1175,7 @@ records:
     checked: 'gibbons1975_si_sheets PDF p.4 (arsenic in Si sheet): printed without uncertainty'
 - site: range_tables.py#GIBBONS_LSS/arsenic/40
   quantity: 'Gibbons LSS arsenic in Si, 40 keV: Rp (um), dRp (um), gamma'
-  code_units: *id003
+  code_units: *id002
   status: verified in print
   source:
     key: gibbons1975
@@ -1160,7 +1200,7 @@ records:
   notes: Rp corrected to the sheet value, page image viewed 2026-12-05 (D-37)
 - site: range_tables.py#GIBBONS_LSS/arsenic/50
   quantity: 'Gibbons LSS arsenic in Si, 50 keV: Rp (um), dRp (um), gamma'
-  code_units: *id003
+  code_units: *id002
   registry_cells:
     /0: imp.gibbons.As.50keV.Rp
     /1: imp.gibbons.As.50keV.dRp
@@ -1189,7 +1229,7 @@ records:
       .. imp.gibbons.As.50keV.gamma)
 - site: range_tables.py#GIBBONS_LSS/arsenic/60
   quantity: 'Gibbons LSS arsenic in Si, 60 keV: Rp (um), dRp (um), gamma'
-  code_units: *id003
+  code_units: *id002
   status: verified in print
   source:
     key: gibbons1975
@@ -1213,7 +1253,7 @@ records:
     checked: 'gibbons1975_si_sheets PDF p.4 (arsenic in Si sheet): printed without uncertainty'
 - site: range_tables.py#GIBBONS_LSS/arsenic/70
   quantity: 'Gibbons LSS arsenic in Si, 70 keV: Rp (um), dRp (um), gamma'
-  code_units: *id003
+  code_units: *id002
   status: verified in print
   source:
     key: gibbons1975
@@ -1237,7 +1277,7 @@ records:
     checked: 'gibbons1975_si_sheets PDF p.4 (arsenic in Si sheet): printed without uncertainty'
 - site: range_tables.py#GIBBONS_LSS/arsenic/80
   quantity: 'Gibbons LSS arsenic in Si, 80 keV: Rp (um), dRp (um), gamma'
-  code_units: *id003
+  code_units: *id002
   status: verified in print
   source:
     key: gibbons1975
@@ -1261,7 +1301,7 @@ records:
     checked: 'gibbons1975_si_sheets PDF p.4 (arsenic in Si sheet): printed without uncertainty'
 - site: range_tables.py#GIBBONS_LSS/arsenic/90
   quantity: 'Gibbons LSS arsenic in Si, 90 keV: Rp (um), dRp (um), gamma'
-  code_units: *id003
+  code_units: *id002
   status: verified in print
   source:
     key: gibbons1975
@@ -1285,7 +1325,7 @@ records:
     checked: 'gibbons1975_si_sheets PDF p.4 (arsenic in Si sheet): printed without uncertainty'
 - site: range_tables.py#GIBBONS_LSS/arsenic/100
   quantity: 'Gibbons LSS arsenic in Si, 100 keV: Rp (um), dRp (um), gamma'
-  code_units: *id003
+  code_units: *id002
   registry_cells:
     /0: imp.gibbons.As.100keV.Rp
     /1: imp.gibbons.As.100keV.dRp
@@ -1314,7 +1354,7 @@ records:
       .. imp.gibbons.As.100keV.gamma)
 - site: range_tables.py#GIBBONS_LSS/arsenic/120
   quantity: 'Gibbons LSS arsenic in Si, 120 keV: Rp (um), dRp (um), gamma'
-  code_units: *id003
+  code_units: *id002
   status: verified in print
   source:
     key: gibbons1975
@@ -1338,7 +1378,7 @@ records:
     checked: 'gibbons1975_si_sheets PDF p.4 (arsenic in Si sheet): printed without uncertainty'
 - site: range_tables.py#GIBBONS_LSS/arsenic/140
   quantity: 'Gibbons LSS arsenic in Si, 140 keV: Rp (um), dRp (um), gamma'
-  code_units: *id003
+  code_units: *id002
   status: verified in print
   source:
     key: gibbons1975
@@ -1362,7 +1402,7 @@ records:
     checked: 'gibbons1975_si_sheets PDF p.4 (arsenic in Si sheet): printed without uncertainty'
 - site: range_tables.py#GIBBONS_LSS/arsenic/160
   quantity: 'Gibbons LSS arsenic in Si, 160 keV: Rp (um), dRp (um), gamma'
-  code_units: *id003
+  code_units: *id002
   status: verified in print
   source:
     key: gibbons1975
@@ -1386,7 +1426,7 @@ records:
     checked: 'gibbons1975_si_sheets PDF p.4 (arsenic in Si sheet): printed without uncertainty'
 - site: range_tables.py#GIBBONS_LSS/arsenic/180
   quantity: 'Gibbons LSS arsenic in Si, 180 keV: Rp (um), dRp (um), gamma'
-  code_units: *id003
+  code_units: *id002
   status: verified in print
   source:
     key: gibbons1975
@@ -1410,7 +1450,7 @@ records:
     checked: 'gibbons1975_si_sheets PDF p.4 (arsenic in Si sheet): printed without uncertainty'
 - site: range_tables.py#GIBBONS_LSS/arsenic/200
   quantity: 'Gibbons LSS arsenic in Si, 200 keV: Rp (um), dRp (um), gamma'
-  code_units: *id003
+  code_units: *id002
   status: verified in print
   source:
     key: gibbons1975
@@ -1435,7 +1475,7 @@ records:
   notes: Rp corrected to the sheet value, page image viewed 2026-12-05 (D-37)
 - site: range_tables.py#GIBBONS_LSS/arsenic/500
   quantity: 'Gibbons LSS arsenic in Si, 500 keV: Rp (um), dRp (um), gamma'
-  code_units: *id003
+  code_units: *id002
   status: verified in print
   source:
     key: gibbons1975
@@ -1459,7 +1499,7 @@ records:
     checked: 'gibbons1975_si_sheets PDF p.4 (arsenic in Si sheet): printed without uncertainty'
 - site: range_tables.py#GIBBONS_LSS/arsenic/1000
   quantity: 'Gibbons LSS arsenic in Si, 1000 keV: Rp (um), dRp (um), gamma'
-  code_units: *id003
+  code_units: *id002
   status: verified in print
   source:
     key: gibbons1975
@@ -1484,7 +1524,7 @@ records:
   notes: dRp corrected to the sheet value, page image viewed 2026-12-05 (D-37)
 - site: range_tables.py#GIBBONS_LSS/phosphorus/10
   quantity: 'Gibbons LSS phosphorus in Si, 10 keV: Rp (um), dRp (um), gamma'
-  code_units: *id003
+  code_units: *id002
   status: verified in print
   source:
     key: gibbons1975
@@ -1508,7 +1548,7 @@ records:
     checked: 'gibbons1975_si_sheets PDF p.24 (phosphorus in Si sheet): printed without uncertainty'
 - site: range_tables.py#GIBBONS_LSS/phosphorus/20
   quantity: 'Gibbons LSS phosphorus in Si, 20 keV: Rp (um), dRp (um), gamma'
-  code_units: *id003
+  code_units: *id002
   registry_cells:
     /0: imp.gibbons.P.20keV.Rp
     /1: imp.gibbons.P.20keV.dRp
@@ -1537,7 +1577,7 @@ records:
       .. imp.gibbons.P.20keV.gamma)
 - site: range_tables.py#GIBBONS_LSS/phosphorus/30
   quantity: 'Gibbons LSS phosphorus in Si, 30 keV: Rp (um), dRp (um), gamma'
-  code_units: *id003
+  code_units: *id002
   status: verified in print
   source:
     key: gibbons1975
@@ -1561,7 +1601,7 @@ records:
     checked: 'gibbons1975_si_sheets PDF p.24 (phosphorus in Si sheet): printed without uncertainty'
 - site: range_tables.py#GIBBONS_LSS/phosphorus/40
   quantity: 'Gibbons LSS phosphorus in Si, 40 keV: Rp (um), dRp (um), gamma'
-  code_units: *id003
+  code_units: *id002
   status: verified in print
   source:
     key: gibbons1975
@@ -1585,7 +1625,7 @@ records:
     checked: 'gibbons1975_si_sheets PDF p.24 (phosphorus in Si sheet): printed without uncertainty'
 - site: range_tables.py#GIBBONS_LSS/phosphorus/50
   quantity: 'Gibbons LSS phosphorus in Si, 50 keV: Rp (um), dRp (um), gamma'
-  code_units: *id003
+  code_units: *id002
   registry_cells:
     /0: imp.gibbons.P.50keV.Rp
     /1: imp.gibbons.P.50keV.dRp
@@ -1614,7 +1654,7 @@ records:
       .. imp.gibbons.P.50keV.gamma)
 - site: range_tables.py#GIBBONS_LSS/phosphorus/60
   quantity: 'Gibbons LSS phosphorus in Si, 60 keV: Rp (um), dRp (um), gamma'
-  code_units: *id003
+  code_units: *id002
   status: verified in print
   source:
     key: gibbons1975
@@ -1638,7 +1678,7 @@ records:
     checked: 'gibbons1975_si_sheets PDF p.24 (phosphorus in Si sheet): printed without uncertainty'
 - site: range_tables.py#GIBBONS_LSS/phosphorus/70
   quantity: 'Gibbons LSS phosphorus in Si, 70 keV: Rp (um), dRp (um), gamma'
-  code_units: *id003
+  code_units: *id002
   status: verified in print
   source:
     key: gibbons1975
@@ -1662,7 +1702,7 @@ records:
     checked: 'gibbons1975_si_sheets PDF p.24 (phosphorus in Si sheet): printed without uncertainty'
 - site: range_tables.py#GIBBONS_LSS/phosphorus/80
   quantity: 'Gibbons LSS phosphorus in Si, 80 keV: Rp (um), dRp (um), gamma'
-  code_units: *id003
+  code_units: *id002
   status: verified in print
   source:
     key: gibbons1975
@@ -1686,7 +1726,7 @@ records:
     checked: 'gibbons1975_si_sheets PDF p.24 (phosphorus in Si sheet): printed without uncertainty'
 - site: range_tables.py#GIBBONS_LSS/phosphorus/90
   quantity: 'Gibbons LSS phosphorus in Si, 90 keV: Rp (um), dRp (um), gamma'
-  code_units: *id003
+  code_units: *id002
   status: verified in print
   source:
     key: gibbons1975
@@ -1710,7 +1750,7 @@ records:
     checked: 'gibbons1975_si_sheets PDF p.24 (phosphorus in Si sheet): printed without uncertainty'
 - site: range_tables.py#GIBBONS_LSS/phosphorus/100
   quantity: 'Gibbons LSS phosphorus in Si, 100 keV: Rp (um), dRp (um), gamma'
-  code_units: *id003
+  code_units: *id002
   registry_cells:
     /0: imp.gibbons.P.100keV.Rp
     /1: imp.gibbons.P.100keV.dRp
@@ -1739,7 +1779,7 @@ records:
       .. imp.gibbons.P.100keV.gamma)
 - site: range_tables.py#GIBBONS_LSS/phosphorus/110
   quantity: 'Gibbons LSS phosphorus in Si, 110 keV: Rp (um), dRp (um), gamma'
-  code_units: *id003
+  code_units: *id002
   status: verified in print
   source:
     key: gibbons1975
@@ -1763,7 +1803,7 @@ records:
     checked: 'gibbons1975_si_sheets PDF p.24 (phosphorus in Si sheet): printed without uncertainty'
 - site: range_tables.py#GIBBONS_LSS/phosphorus/120
   quantity: 'Gibbons LSS phosphorus in Si, 120 keV: Rp (um), dRp (um), gamma'
-  code_units: *id003
+  code_units: *id002
   status: verified in print
   source:
     key: gibbons1975
@@ -1787,7 +1827,7 @@ records:
     checked: 'gibbons1975_si_sheets PDF p.24 (phosphorus in Si sheet): printed without uncertainty'
 - site: range_tables.py#GIBBONS_LSS/phosphorus/130
   quantity: 'Gibbons LSS phosphorus in Si, 130 keV: Rp (um), dRp (um), gamma'
-  code_units: *id003
+  code_units: *id002
   status: verified in print
   source:
     key: gibbons1975
@@ -1811,7 +1851,7 @@ records:
     checked: 'gibbons1975_si_sheets PDF p.24 (phosphorus in Si sheet): printed without uncertainty'
 - site: range_tables.py#GIBBONS_LSS/phosphorus/140
   quantity: 'Gibbons LSS phosphorus in Si, 140 keV: Rp (um), dRp (um), gamma'
-  code_units: *id003
+  code_units: *id002
   status: verified in print
   source:
     key: gibbons1975
@@ -1835,7 +1875,7 @@ records:
     checked: 'gibbons1975_si_sheets PDF p.24 (phosphorus in Si sheet): printed without uncertainty'
 - site: range_tables.py#GIBBONS_LSS/phosphorus/150
   quantity: 'Gibbons LSS phosphorus in Si, 150 keV: Rp (um), dRp (um), gamma'
-  code_units: *id003
+  code_units: *id002
   registry_cells:
     /0: imp.gibbons.P.150keV.Rp
     /1: imp.gibbons.P.150keV.dRp
@@ -1864,7 +1904,7 @@ records:
       .. imp.gibbons.P.150keV.gamma)
 - site: range_tables.py#GIBBONS_LSS/phosphorus/160
   quantity: 'Gibbons LSS phosphorus in Si, 160 keV: Rp (um), dRp (um), gamma'
-  code_units: *id003
+  code_units: *id002
   status: verified in print
   source:
     key: gibbons1975
@@ -1888,7 +1928,7 @@ records:
     checked: 'gibbons1975_si_sheets PDF p.24 (phosphorus in Si sheet): printed without uncertainty'
 - site: range_tables.py#GIBBONS_LSS/phosphorus/170
   quantity: 'Gibbons LSS phosphorus in Si, 170 keV: Rp (um), dRp (um), gamma'
-  code_units: *id003
+  code_units: *id002
   status: verified in print
   source:
     key: gibbons1975
@@ -1912,7 +1952,7 @@ records:
     checked: 'gibbons1975_si_sheets PDF p.24 (phosphorus in Si sheet): printed without uncertainty'
 - site: range_tables.py#GIBBONS_LSS/phosphorus/180
   quantity: 'Gibbons LSS phosphorus in Si, 180 keV: Rp (um), dRp (um), gamma'
-  code_units: *id003
+  code_units: *id002
   status: verified in print
   source:
     key: gibbons1975
@@ -1936,7 +1976,7 @@ records:
     checked: 'gibbons1975_si_sheets PDF p.24 (phosphorus in Si sheet): printed without uncertainty'
 - site: range_tables.py#GIBBONS_LSS/phosphorus/190
   quantity: 'Gibbons LSS phosphorus in Si, 190 keV: Rp (um), dRp (um), gamma'
-  code_units: *id003
+  code_units: *id002
   status: verified in print
   source:
     key: gibbons1975
@@ -1960,7 +2000,7 @@ records:
     checked: 'gibbons1975_si_sheets PDF p.24 (phosphorus in Si sheet): printed without uncertainty'
 - site: range_tables.py#GIBBONS_LSS/phosphorus/200
   quantity: 'Gibbons LSS phosphorus in Si, 200 keV: Rp (um), dRp (um), gamma'
-  code_units: *id003
+  code_units: *id002
   status: verified in print
   source:
     key: gibbons1975
@@ -1985,7 +2025,7 @@ records:
   notes: Rp corrected to the sheet value, page image viewed 2026-12-05 (D-37)
 - site: range_tables.py#GIBBONS_LSS/phosphorus/220
   quantity: 'Gibbons LSS phosphorus in Si, 220 keV: Rp (um), dRp (um), gamma'
-  code_units: *id003
+  code_units: *id002
   status: verified in print
   source:
     key: gibbons1975
@@ -2010,7 +2050,7 @@ records:
   notes: Rp corrected to the sheet value, page image viewed 2026-12-05 (D-37)
 - site: range_tables.py#GIBBONS_LSS/phosphorus/240
   quantity: 'Gibbons LSS phosphorus in Si, 240 keV: Rp (um), dRp (um), gamma'
-  code_units: *id003
+  code_units: *id002
   status: verified in print
   source:
     key: gibbons1975
@@ -2034,7 +2074,7 @@ records:
     checked: 'gibbons1975_si_sheets PDF p.24 (phosphorus in Si sheet): printed without uncertainty'
 - site: range_tables.py#GIBBONS_LSS/phosphorus/260
   quantity: 'Gibbons LSS phosphorus in Si, 260 keV: Rp (um), dRp (um), gamma'
-  code_units: *id003
+  code_units: *id002
   status: verified in print
   source:
     key: gibbons1975
@@ -2058,7 +2098,7 @@ records:
     checked: 'gibbons1975_si_sheets PDF p.24 (phosphorus in Si sheet): printed without uncertainty'
 - site: range_tables.py#GIBBONS_LSS/phosphorus/280
   quantity: 'Gibbons LSS phosphorus in Si, 280 keV: Rp (um), dRp (um), gamma'
-  code_units: *id003
+  code_units: *id002
   status: verified in print
   source:
     key: gibbons1975
@@ -2082,7 +2122,7 @@ records:
     checked: 'gibbons1975_si_sheets PDF p.24 (phosphorus in Si sheet): printed without uncertainty'
 - site: range_tables.py#GIBBONS_LSS/phosphorus/300
   quantity: 'Gibbons LSS phosphorus in Si, 300 keV: Rp (um), dRp (um), gamma'
-  code_units: *id003
+  code_units: *id002
   status: verified in print
   source:
     key: gibbons1975
@@ -2106,7 +2146,7 @@ records:
     checked: 'gibbons1975_si_sheets PDF p.24 (phosphorus in Si sheet): printed without uncertainty'
 - site: range_tables.py#GIBBONS_LSS/phosphorus/320
   quantity: 'Gibbons LSS phosphorus in Si, 320 keV: Rp (um), dRp (um), gamma'
-  code_units: *id003
+  code_units: *id002
   status: verified in print
   source:
     key: gibbons1975
@@ -2130,7 +2170,7 @@ records:
     checked: 'gibbons1975_si_sheets PDF p.24 (phosphorus in Si sheet): printed without uncertainty'
 - site: range_tables.py#GIBBONS_LSS/phosphorus/340
   quantity: 'Gibbons LSS phosphorus in Si, 340 keV: Rp (um), dRp (um), gamma'
-  code_units: *id003
+  code_units: *id002
   status: verified in print
   source:
     key: gibbons1975
@@ -2154,7 +2194,7 @@ records:
     checked: 'gibbons1975_si_sheets PDF p.24 (phosphorus in Si sheet): printed without uncertainty'
 - site: range_tables.py#GIBBONS_LSS/phosphorus/360
   quantity: 'Gibbons LSS phosphorus in Si, 360 keV: Rp (um), dRp (um), gamma'
-  code_units: *id003
+  code_units: *id002
   status: verified in print
   source:
     key: gibbons1975
@@ -2178,7 +2218,7 @@ records:
     checked: 'gibbons1975_si_sheets PDF p.24 (phosphorus in Si sheet): printed without uncertainty'
 - site: range_tables.py#GIBBONS_LSS/phosphorus/380
   quantity: 'Gibbons LSS phosphorus in Si, 380 keV: Rp (um), dRp (um), gamma'
-  code_units: *id003
+  code_units: *id002
   status: verified in print
   source:
     key: gibbons1975
@@ -2202,7 +2242,7 @@ records:
     checked: 'gibbons1975_si_sheets PDF p.24 (phosphorus in Si sheet): printed without uncertainty'
 - site: range_tables.py#GIBBONS_LSS/phosphorus/400
   quantity: 'Gibbons LSS phosphorus in Si, 400 keV: Rp (um), dRp (um), gamma'
-  code_units: *id003
+  code_units: *id002
   status: verified in print
   source:
     key: gibbons1975
@@ -2226,7 +2266,7 @@ records:
     checked: 'gibbons1975_si_sheets PDF p.24 (phosphorus in Si sheet): printed without uncertainty'
 - site: range_tables.py#GIBBONS_LSS/phosphorus/420
   quantity: 'Gibbons LSS phosphorus in Si, 420 keV: Rp (um), dRp (um), gamma'
-  code_units: *id003
+  code_units: *id002
   status: verified in print
   source:
     key: gibbons1975
@@ -2250,7 +2290,7 @@ records:
     checked: 'gibbons1975_si_sheets PDF p.24 (phosphorus in Si sheet): printed without uncertainty'
 - site: range_tables.py#GIBBONS_LSS/phosphorus/440
   quantity: 'Gibbons LSS phosphorus in Si, 440 keV: Rp (um), dRp (um), gamma'
-  code_units: *id003
+  code_units: *id002
   status: verified in print
   source:
     key: gibbons1975
@@ -2274,7 +2314,7 @@ records:
     checked: 'gibbons1975_si_sheets PDF p.24 (phosphorus in Si sheet): printed without uncertainty'
 - site: range_tables.py#GIBBONS_LSS/phosphorus/460
   quantity: 'Gibbons LSS phosphorus in Si, 460 keV: Rp (um), dRp (um), gamma'
-  code_units: *id003
+  code_units: *id002
   status: verified in print
   source:
     key: gibbons1975
@@ -2298,7 +2338,7 @@ records:
     checked: 'gibbons1975_si_sheets PDF p.24 (phosphorus in Si sheet): printed without uncertainty'
 - site: range_tables.py#GIBBONS_LSS/phosphorus/480
   quantity: 'Gibbons LSS phosphorus in Si, 480 keV: Rp (um), dRp (um), gamma'
-  code_units: *id003
+  code_units: *id002
   status: verified in print
   source:
     key: gibbons1975
@@ -2323,7 +2363,7 @@ records:
   notes: Rp corrected to the sheet value, page image viewed 2026-12-05 (D-37)
 - site: range_tables.py#GIBBONS_LSS/phosphorus/500
   quantity: 'Gibbons LSS phosphorus in Si, 500 keV: Rp (um), dRp (um), gamma'
-  code_units: *id003
+  code_units: *id002
   status: verified in print
   source:
     key: gibbons1975
@@ -2347,7 +2387,7 @@ records:
     checked: 'gibbons1975_si_sheets PDF p.24 (phosphorus in Si sheet): printed without uncertainty'
 - site: range_tables.py#GIBBONS_LSS/phosphorus/550
   quantity: 'Gibbons LSS phosphorus in Si, 550 keV: Rp (um), dRp (um), gamma'
-  code_units: *id003
+  code_units: *id002
   status: verified in print
   source:
     key: gibbons1975
@@ -2371,7 +2411,7 @@ records:
     checked: 'gibbons1975_si_sheets PDF p.24 (phosphorus in Si sheet): printed without uncertainty'
 - site: range_tables.py#GIBBONS_LSS/phosphorus/600
   quantity: 'Gibbons LSS phosphorus in Si, 600 keV: Rp (um), dRp (um), gamma'
-  code_units: *id003
+  code_units: *id002
   status: verified in print
   source:
     key: gibbons1975
@@ -2395,7 +2435,7 @@ records:
     checked: 'gibbons1975_si_sheets PDF p.24 (phosphorus in Si sheet): printed without uncertainty'
 - site: range_tables.py#GIBBONS_LSS/phosphorus/650
   quantity: 'Gibbons LSS phosphorus in Si, 650 keV: Rp (um), dRp (um), gamma'
-  code_units: *id003
+  code_units: *id002
   status: verified in print
   source:
     key: gibbons1975
@@ -2419,7 +2459,7 @@ records:
     checked: 'gibbons1975_si_sheets PDF p.24 (phosphorus in Si sheet): printed without uncertainty'
 - site: range_tables.py#GIBBONS_LSS/phosphorus/700
   quantity: 'Gibbons LSS phosphorus in Si, 700 keV: Rp (um), dRp (um), gamma'
-  code_units: *id003
+  code_units: *id002
   status: verified in print
   source:
     key: gibbons1975
@@ -2443,7 +2483,7 @@ records:
     checked: 'gibbons1975_si_sheets PDF p.24 (phosphorus in Si sheet): printed without uncertainty'
 - site: range_tables.py#GIBBONS_LSS/phosphorus/750
   quantity: 'Gibbons LSS phosphorus in Si, 750 keV: Rp (um), dRp (um), gamma'
-  code_units: *id003
+  code_units: *id002
   status: verified in print
   source:
     key: gibbons1975
@@ -2467,7 +2507,7 @@ records:
     checked: 'gibbons1975_si_sheets PDF p.24 (phosphorus in Si sheet): printed without uncertainty'
 - site: range_tables.py#GIBBONS_LSS/phosphorus/800
   quantity: 'Gibbons LSS phosphorus in Si, 800 keV: Rp (um), dRp (um), gamma'
-  code_units: *id003
+  code_units: *id002
   status: verified in print
   source:
     key: gibbons1975
@@ -2491,7 +2531,7 @@ records:
     checked: 'gibbons1975_si_sheets PDF p.24 (phosphorus in Si sheet): printed without uncertainty'
 - site: range_tables.py#GIBBONS_LSS/phosphorus/850
   quantity: 'Gibbons LSS phosphorus in Si, 850 keV: Rp (um), dRp (um), gamma'
-  code_units: *id003
+  code_units: *id002
   status: verified in print
   source:
     key: gibbons1975
@@ -2515,7 +2555,7 @@ records:
     checked: 'gibbons1975_si_sheets PDF p.24 (phosphorus in Si sheet): printed without uncertainty'
 - site: range_tables.py#GIBBONS_LSS/phosphorus/900
   quantity: 'Gibbons LSS phosphorus in Si, 900 keV: Rp (um), dRp (um), gamma'
-  code_units: *id003
+  code_units: *id002
   status: verified in print
   source:
     key: gibbons1975
@@ -2539,7 +2579,7 @@ records:
     checked: 'gibbons1975_si_sheets PDF p.24 (phosphorus in Si sheet): printed without uncertainty'
 - site: range_tables.py#GIBBONS_LSS/phosphorus/950
   quantity: 'Gibbons LSS phosphorus in Si, 950 keV: Rp (um), dRp (um), gamma'
-  code_units: *id003
+  code_units: *id002
   status: verified in print
   source:
     key: gibbons1975
@@ -2563,7 +2603,7 @@ records:
     checked: 'gibbons1975_si_sheets PDF p.24 (phosphorus in Si sheet): printed without uncertainty'
 - site: range_tables.py#GIBBONS_LSS/phosphorus/1000
   quantity: 'Gibbons LSS phosphorus in Si, 1000 keV: Rp (um), dRp (um), gamma'
-  code_units: *id003
+  code_units: *id002
   status: verified in print
   source:
     key: gibbons1975
@@ -2587,7 +2627,7 @@ records:
     checked: 'gibbons1975_si_sheets PDF p.24 (phosphorus in Si sheet): printed without uncertainty'
 - site: range_tables.py#GIBBONS_LSS/antimony/10
   quantity: 'Gibbons LSS antimony in Si, 10 keV: Rp (um), dRp (um), gamma'
-  code_units: *id003
+  code_units: *id002
   status: verified in print
   source:
     key: gibbons1975
@@ -2612,7 +2652,7 @@ records:
   notes: Rp corrected to the sheet value, page image viewed 2026-12-05 (D-37)
 - site: range_tables.py#GIBBONS_LSS/antimony/20
   quantity: 'Gibbons LSS antimony in Si, 20 keV: Rp (um), dRp (um), gamma'
-  code_units: *id003
+  code_units: *id002
   registry_cells:
     /0: imp.gibbons.Sb.20keV.Rp
     /1: imp.gibbons.Sb.20keV.dRp
@@ -2641,7 +2681,7 @@ records:
       .. imp.gibbons.Sb.20keV.gamma)
 - site: range_tables.py#GIBBONS_LSS/antimony/30
   quantity: 'Gibbons LSS antimony in Si, 30 keV: Rp (um), dRp (um), gamma'
-  code_units: *id003
+  code_units: *id002
   status: verified in print
   source:
     key: gibbons1975
@@ -2665,7 +2705,7 @@ records:
     checked: 'gibbons1975_si_sheets PDF p.2 (antimony in Si sheet): printed without uncertainty'
 - site: range_tables.py#GIBBONS_LSS/antimony/40
   quantity: 'Gibbons LSS antimony in Si, 40 keV: Rp (um), dRp (um), gamma'
-  code_units: *id003
+  code_units: *id002
   status: verified in print
   source:
     key: gibbons1975
@@ -2689,7 +2729,7 @@ records:
     checked: 'gibbons1975_si_sheets PDF p.2 (antimony in Si sheet): printed without uncertainty'
 - site: range_tables.py#GIBBONS_LSS/antimony/50
   quantity: 'Gibbons LSS antimony in Si, 50 keV: Rp (um), dRp (um), gamma'
-  code_units: *id003
+  code_units: *id002
   registry_cells:
     /0: imp.gibbons.Sb.50keV.Rp
     /1: imp.gibbons.Sb.50keV.dRp
@@ -2718,7 +2758,7 @@ records:
       .. imp.gibbons.Sb.50keV.gamma)
 - site: range_tables.py#GIBBONS_LSS/antimony/60
   quantity: 'Gibbons LSS antimony in Si, 60 keV: Rp (um), dRp (um), gamma'
-  code_units: *id003
+  code_units: *id002
   status: verified in print
   source:
     key: gibbons1975
@@ -2742,7 +2782,7 @@ records:
     checked: 'gibbons1975_si_sheets PDF p.2 (antimony in Si sheet): printed without uncertainty'
 - site: range_tables.py#GIBBONS_LSS/antimony/70
   quantity: 'Gibbons LSS antimony in Si, 70 keV: Rp (um), dRp (um), gamma'
-  code_units: *id003
+  code_units: *id002
   status: verified in print
   source:
     key: gibbons1975
@@ -2767,7 +2807,7 @@ records:
   notes: Rp corrected to the sheet value, page image viewed 2026-12-05 (D-37)
 - site: range_tables.py#GIBBONS_LSS/antimony/80
   quantity: 'Gibbons LSS antimony in Si, 80 keV: Rp (um), dRp (um), gamma'
-  code_units: *id003
+  code_units: *id002
   status: verified in print
   source:
     key: gibbons1975
@@ -2791,7 +2831,7 @@ records:
     checked: 'gibbons1975_si_sheets PDF p.2 (antimony in Si sheet): printed without uncertainty'
 - site: range_tables.py#GIBBONS_LSS/antimony/90
   quantity: 'Gibbons LSS antimony in Si, 90 keV: Rp (um), dRp (um), gamma'
-  code_units: *id003
+  code_units: *id002
   status: verified in print
   source:
     key: gibbons1975
@@ -2815,7 +2855,7 @@ records:
     checked: 'gibbons1975_si_sheets PDF p.2 (antimony in Si sheet): printed without uncertainty'
 - site: range_tables.py#GIBBONS_LSS/antimony/100
   quantity: 'Gibbons LSS antimony in Si, 100 keV: Rp (um), dRp (um), gamma'
-  code_units: *id003
+  code_units: *id002
   registry_cells:
     /0: imp.gibbons.Sb.100keV.Rp
     /1: imp.gibbons.Sb.100keV.dRp
@@ -2844,7 +2884,7 @@ records:
       .. imp.gibbons.Sb.100keV.gamma)
 - site: range_tables.py#GIBBONS_LSS/antimony/110
   quantity: 'Gibbons LSS antimony in Si, 110 keV: Rp (um), dRp (um), gamma'
-  code_units: *id003
+  code_units: *id002
   status: verified in print
   source:
     key: gibbons1975
@@ -2868,7 +2908,7 @@ records:
     checked: 'gibbons1975_si_sheets PDF p.2 (antimony in Si sheet): printed without uncertainty'
 - site: range_tables.py#GIBBONS_LSS/antimony/120
   quantity: 'Gibbons LSS antimony in Si, 120 keV: Rp (um), dRp (um), gamma'
-  code_units: *id003
+  code_units: *id002
   status: verified in print
   source:
     key: gibbons1975
@@ -2893,7 +2933,7 @@ records:
   notes: Rp corrected to the sheet value, page image viewed 2026-12-05 (D-37)
 - site: range_tables.py#GIBBONS_LSS/antimony/130
   quantity: 'Gibbons LSS antimony in Si, 130 keV: Rp (um), dRp (um), gamma'
-  code_units: *id003
+  code_units: *id002
   status: verified in print
   source:
     key: gibbons1975
@@ -2917,7 +2957,7 @@ records:
     checked: 'gibbons1975_si_sheets PDF p.2 (antimony in Si sheet): printed without uncertainty'
 - site: range_tables.py#GIBBONS_LSS/antimony/140
   quantity: 'Gibbons LSS antimony in Si, 140 keV: Rp (um), dRp (um), gamma'
-  code_units: *id003
+  code_units: *id002
   status: verified in print
   source:
     key: gibbons1975
@@ -2941,7 +2981,7 @@ records:
     checked: 'gibbons1975_si_sheets PDF p.2 (antimony in Si sheet): printed without uncertainty'
 - site: range_tables.py#GIBBONS_LSS/antimony/150
   quantity: 'Gibbons LSS antimony in Si, 150 keV: Rp (um), dRp (um), gamma'
-  code_units: *id003
+  code_units: *id002
   registry_cells:
     /0: imp.gibbons.Sb.150keV.Rp
     /1: imp.gibbons.Sb.150keV.dRp
@@ -2970,7 +3010,7 @@ records:
       .. imp.gibbons.Sb.150keV.gamma)
 - site: range_tables.py#GIBBONS_LSS/antimony/160
   quantity: 'Gibbons LSS antimony in Si, 160 keV: Rp (um), dRp (um), gamma'
-  code_units: *id003
+  code_units: *id002
   status: verified in print
   source:
     key: gibbons1975
@@ -2995,7 +3035,7 @@ records:
   notes: Rp corrected to the sheet value, page image viewed 2026-12-05 (D-37)
 - site: range_tables.py#GIBBONS_LSS/antimony/170
   quantity: 'Gibbons LSS antimony in Si, 170 keV: Rp (um), dRp (um), gamma'
-  code_units: *id003
+  code_units: *id002
   status: verified in print
   source:
     key: gibbons1975
@@ -3019,7 +3059,7 @@ records:
     checked: 'gibbons1975_si_sheets PDF p.2 (antimony in Si sheet): printed without uncertainty'
 - site: range_tables.py#GIBBONS_LSS/antimony/180
   quantity: 'Gibbons LSS antimony in Si, 180 keV: Rp (um), dRp (um), gamma'
-  code_units: *id003
+  code_units: *id002
   status: verified in print
   source:
     key: gibbons1975
@@ -3043,7 +3083,7 @@ records:
     checked: 'gibbons1975_si_sheets PDF p.2 (antimony in Si sheet): printed without uncertainty'
 - site: range_tables.py#GIBBONS_LSS/antimony/190
   quantity: 'Gibbons LSS antimony in Si, 190 keV: Rp (um), dRp (um), gamma'
-  code_units: *id003
+  code_units: *id002
   status: verified in print
   source:
     key: gibbons1975
@@ -3067,7 +3107,7 @@ records:
     checked: 'gibbons1975_si_sheets PDF p.2 (antimony in Si sheet): printed without uncertainty'
 - site: range_tables.py#GIBBONS_LSS/antimony/200
   quantity: 'Gibbons LSS antimony in Si, 200 keV: Rp (um), dRp (um), gamma'
-  code_units: *id003
+  code_units: *id002
   status: verified in print
   source:
     key: gibbons1975
@@ -3091,7 +3131,7 @@ records:
     checked: 'gibbons1975_si_sheets PDF p.2 (antimony in Si sheet): printed without uncertainty'
 - site: range_tables.py#GIBBONS_LSS/antimony/220
   quantity: 'Gibbons LSS antimony in Si, 220 keV: Rp (um), dRp (um), gamma'
-  code_units: *id003
+  code_units: *id002
   status: verified in print
   source:
     key: gibbons1975
@@ -3115,7 +3155,7 @@ records:
     checked: 'gibbons1975_si_sheets PDF p.2 (antimony in Si sheet): printed without uncertainty'
 - site: range_tables.py#GIBBONS_LSS/antimony/240
   quantity: 'Gibbons LSS antimony in Si, 240 keV: Rp (um), dRp (um), gamma'
-  code_units: *id003
+  code_units: *id002
   status: verified in print
   source:
     key: gibbons1975
@@ -3139,7 +3179,7 @@ records:
     checked: 'gibbons1975_si_sheets PDF p.2 (antimony in Si sheet): printed without uncertainty'
 - site: range_tables.py#GIBBONS_LSS/antimony/260
   quantity: 'Gibbons LSS antimony in Si, 260 keV: Rp (um), dRp (um), gamma'
-  code_units: *id003
+  code_units: *id002
   status: verified in print
   source:
     key: gibbons1975
@@ -3163,7 +3203,7 @@ records:
     checked: 'gibbons1975_si_sheets PDF p.2 (antimony in Si sheet): printed without uncertainty'
 - site: range_tables.py#GIBBONS_LSS/antimony/280
   quantity: 'Gibbons LSS antimony in Si, 280 keV: Rp (um), dRp (um), gamma'
-  code_units: *id003
+  code_units: *id002
   status: verified in print
   source:
     key: gibbons1975
@@ -3187,7 +3227,7 @@ records:
     checked: 'gibbons1975_si_sheets PDF p.2 (antimony in Si sheet): printed without uncertainty'
 - site: range_tables.py#GIBBONS_LSS/antimony/300
   quantity: 'Gibbons LSS antimony in Si, 300 keV: Rp (um), dRp (um), gamma'
-  code_units: *id003
+  code_units: *id002
   status: verified in print
   source:
     key: gibbons1975
@@ -3211,7 +3251,7 @@ records:
     checked: 'gibbons1975_si_sheets PDF p.2 (antimony in Si sheet): printed without uncertainty'
 - site: range_tables.py#GIBBONS_LSS/antimony/320
   quantity: 'Gibbons LSS antimony in Si, 320 keV: Rp (um), dRp (um), gamma'
-  code_units: *id003
+  code_units: *id002
   status: verified in print
   source:
     key: gibbons1975
@@ -3235,7 +3275,7 @@ records:
     checked: 'gibbons1975_si_sheets PDF p.2 (antimony in Si sheet): printed without uncertainty'
 - site: range_tables.py#GIBBONS_LSS/antimony/340
   quantity: 'Gibbons LSS antimony in Si, 340 keV: Rp (um), dRp (um), gamma'
-  code_units: *id003
+  code_units: *id002
   status: verified in print
   source:
     key: gibbons1975
@@ -3259,7 +3299,7 @@ records:
     checked: 'gibbons1975_si_sheets PDF p.2 (antimony in Si sheet): printed without uncertainty'
 - site: range_tables.py#GIBBONS_LSS/antimony/360
   quantity: 'Gibbons LSS antimony in Si, 360 keV: Rp (um), dRp (um), gamma'
-  code_units: *id003
+  code_units: *id002
   status: verified in print
   source:
     key: gibbons1975
@@ -3283,7 +3323,7 @@ records:
     checked: 'gibbons1975_si_sheets PDF p.2 (antimony in Si sheet): printed without uncertainty'
 - site: range_tables.py#GIBBONS_LSS/antimony/380
   quantity: 'Gibbons LSS antimony in Si, 380 keV: Rp (um), dRp (um), gamma'
-  code_units: *id003
+  code_units: *id002
   status: verified in print
   source:
     key: gibbons1975
@@ -3308,7 +3348,7 @@ records:
   notes: Rp corrected to the sheet value, page image viewed 2026-12-05 (D-37)
 - site: range_tables.py#GIBBONS_LSS/antimony/400
   quantity: 'Gibbons LSS antimony in Si, 400 keV: Rp (um), dRp (um), gamma'
-  code_units: *id003
+  code_units: *id002
   status: verified in print
   source:
     key: gibbons1975
@@ -3333,7 +3373,7 @@ records:
   notes: Rp corrected to the sheet value, page image viewed 2026-12-05 (D-37)
 - site: range_tables.py#GIBBONS_LSS/antimony/420
   quantity: 'Gibbons LSS antimony in Si, 420 keV: Rp (um), dRp (um), gamma'
-  code_units: *id003
+  code_units: *id002
   status: verified in print
   source:
     key: gibbons1975
@@ -3357,7 +3397,7 @@ records:
     checked: 'gibbons1975_si_sheets PDF p.2 (antimony in Si sheet): printed without uncertainty'
 - site: range_tables.py#GIBBONS_LSS/antimony/440
   quantity: 'Gibbons LSS antimony in Si, 440 keV: Rp (um), dRp (um), gamma'
-  code_units: *id003
+  code_units: *id002
   status: verified in print
   source:
     key: gibbons1975
@@ -3381,7 +3421,7 @@ records:
     checked: 'gibbons1975_si_sheets PDF p.2 (antimony in Si sheet): printed without uncertainty'
 - site: range_tables.py#GIBBONS_LSS/antimony/460
   quantity: 'Gibbons LSS antimony in Si, 460 keV: Rp (um), dRp (um), gamma'
-  code_units: *id003
+  code_units: *id002
   status: verified in print
   source:
     key: gibbons1975
@@ -3405,7 +3445,7 @@ records:
     checked: 'gibbons1975_si_sheets PDF p.2 (antimony in Si sheet): printed without uncertainty'
 - site: range_tables.py#GIBBONS_LSS/antimony/480
   quantity: 'Gibbons LSS antimony in Si, 480 keV: Rp (um), dRp (um), gamma'
-  code_units: *id003
+  code_units: *id002
   status: verified in print
   source:
     key: gibbons1975
@@ -3429,7 +3469,7 @@ records:
     checked: 'gibbons1975_si_sheets PDF p.2 (antimony in Si sheet): printed without uncertainty'
 - site: range_tables.py#GIBBONS_LSS/antimony/500
   quantity: 'Gibbons LSS antimony in Si, 500 keV: Rp (um), dRp (um), gamma'
-  code_units: *id003
+  code_units: *id002
   status: verified in print
   source:
     key: gibbons1975
@@ -3453,7 +3493,7 @@ records:
     checked: 'gibbons1975_si_sheets PDF p.2 (antimony in Si sheet): printed without uncertainty'
 - site: range_tables.py#GIBBONS_LSS/antimony/550
   quantity: 'Gibbons LSS antimony in Si, 550 keV: Rp (um), dRp (um), gamma'
-  code_units: *id003
+  code_units: *id002
   status: verified in print
   source:
     key: gibbons1975
@@ -3477,7 +3517,7 @@ records:
     checked: 'gibbons1975_si_sheets PDF p.2 (antimony in Si sheet): printed without uncertainty'
 - site: range_tables.py#GIBBONS_LSS/antimony/600
   quantity: 'Gibbons LSS antimony in Si, 600 keV: Rp (um), dRp (um), gamma'
-  code_units: *id003
+  code_units: *id002
   status: verified in print
   source:
     key: gibbons1975
@@ -3501,7 +3541,7 @@ records:
     checked: 'gibbons1975_si_sheets PDF p.2 (antimony in Si sheet): printed without uncertainty'
 - site: range_tables.py#GIBBONS_LSS/antimony/650
   quantity: 'Gibbons LSS antimony in Si, 650 keV: Rp (um), dRp (um), gamma'
-  code_units: *id003
+  code_units: *id002
   status: verified in print
   source:
     key: gibbons1975
@@ -3526,7 +3566,7 @@ records:
   notes: Rp corrected to the sheet value, page image viewed 2026-12-05 (D-37)
 - site: range_tables.py#GIBBONS_LSS/antimony/700
   quantity: 'Gibbons LSS antimony in Si, 700 keV: Rp (um), dRp (um), gamma'
-  code_units: *id003
+  code_units: *id002
   status: verified in print
   source:
     key: gibbons1975
@@ -3550,7 +3590,7 @@ records:
     checked: 'gibbons1975_si_sheets PDF p.2 (antimony in Si sheet): printed without uncertainty'
 - site: range_tables.py#GIBBONS_LSS/antimony/750
   quantity: 'Gibbons LSS antimony in Si, 750 keV: Rp (um), dRp (um), gamma'
-  code_units: *id003
+  code_units: *id002
   status: verified in print
   source:
     key: gibbons1975
@@ -3575,7 +3615,7 @@ records:
   notes: Rp corrected to the sheet value, page image viewed 2026-12-05 (D-37)
 - site: range_tables.py#GIBBONS_LSS/antimony/800
   quantity: 'Gibbons LSS antimony in Si, 800 keV: Rp (um), dRp (um), gamma'
-  code_units: *id003
+  code_units: *id002
   status: verified in print
   source:
     key: gibbons1975
@@ -3599,7 +3639,7 @@ records:
     checked: 'gibbons1975_si_sheets PDF p.2 (antimony in Si sheet): printed without uncertainty'
 - site: range_tables.py#GIBBONS_LSS/antimony/850
   quantity: 'Gibbons LSS antimony in Si, 850 keV: Rp (um), dRp (um), gamma'
-  code_units: *id003
+  code_units: *id002
   status: verified in print
   source:
     key: gibbons1975
@@ -3623,7 +3663,7 @@ records:
     checked: 'gibbons1975_si_sheets PDF p.2 (antimony in Si sheet): printed without uncertainty'
 - site: range_tables.py#GIBBONS_LSS/antimony/900
   quantity: 'Gibbons LSS antimony in Si, 900 keV: Rp (um), dRp (um), gamma'
-  code_units: *id003
+  code_units: *id002
   status: verified in print
   source:
     key: gibbons1975
@@ -3647,7 +3687,7 @@ records:
     checked: 'gibbons1975_si_sheets PDF p.2 (antimony in Si sheet): printed without uncertainty'
 - site: range_tables.py#GIBBONS_LSS/antimony/950
   quantity: 'Gibbons LSS antimony in Si, 950 keV: Rp (um), dRp (um), gamma'
-  code_units: *id003
+  code_units: *id002
   status: verified in print
   source:
     key: gibbons1975
@@ -3672,7 +3712,7 @@ records:
   notes: Rp corrected to the sheet value, page image viewed 2026-12-05 (D-37)
 - site: range_tables.py#GIBBONS_LSS/antimony/1000
   quantity: 'Gibbons LSS antimony in Si, 1000 keV: Rp (um), dRp (um), gamma'
-  code_units: *id003
+  code_units: *id002
   status: verified in print
   source:
     key: gibbons1975
@@ -3696,7 +3736,7 @@ records:
     checked: 'gibbons1975_si_sheets PDF p.2 (antimony in Si sheet): printed without uncertainty'
 - site: range_tables.py#GIBBONS_LSS/boron/10
   quantity: 'Gibbons LSS boron in Si, 10 keV: Rp (um), dRp (um), gamma'
-  code_units: *id003
+  code_units: *id002
   status: verified in print
   source:
     key: gibbons1975
@@ -3720,7 +3760,7 @@ records:
     checked: 'gibbons1975_si_sheets PDF p.6 (boron in Si sheet): printed without uncertainty'
 - site: range_tables.py#GIBBONS_LSS/boron/20
   quantity: 'Gibbons LSS boron in Si, 20 keV: Rp (um), dRp (um), gamma'
-  code_units: *id003
+  code_units: *id002
   registry_cells:
     /0: imp.gibbons.B.20keV.Rp
     /1: imp.gibbons.B.20keV.dRp
@@ -3749,7 +3789,7 @@ records:
       .. imp.gibbons.B.20keV.gamma)
 - site: range_tables.py#GIBBONS_LSS/boron/30
   quantity: 'Gibbons LSS boron in Si, 30 keV: Rp (um), dRp (um), gamma'
-  code_units: *id003
+  code_units: *id002
   status: verified in print
   source:
     key: gibbons1975
@@ -3773,7 +3813,7 @@ records:
     checked: 'gibbons1975_si_sheets PDF p.6 (boron in Si sheet): printed without uncertainty'
 - site: range_tables.py#GIBBONS_LSS/boron/40
   quantity: 'Gibbons LSS boron in Si, 40 keV: Rp (um), dRp (um), gamma'
-  code_units: *id003
+  code_units: *id002
   status: verified in print
   source:
     key: gibbons1975
@@ -3797,7 +3837,7 @@ records:
     checked: 'gibbons1975_si_sheets PDF p.6 (boron in Si sheet): printed without uncertainty'
 - site: range_tables.py#GIBBONS_LSS/boron/50
   quantity: 'Gibbons LSS boron in Si, 50 keV: Rp (um), dRp (um), gamma'
-  code_units: *id003
+  code_units: *id002
   registry_cells:
     /0: imp.gibbons.B.50keV.Rp
     /1: imp.gibbons.B.50keV.dRp
@@ -3826,7 +3866,7 @@ records:
       .. imp.gibbons.B.50keV.gamma)
 - site: range_tables.py#GIBBONS_LSS/boron/60
   quantity: 'Gibbons LSS boron in Si, 60 keV: Rp (um), dRp (um), gamma'
-  code_units: *id003
+  code_units: *id002
   status: verified in print
   source:
     key: gibbons1975
@@ -3850,7 +3890,7 @@ records:
     checked: 'gibbons1975_si_sheets PDF p.6 (boron in Si sheet): printed without uncertainty'
 - site: range_tables.py#GIBBONS_LSS/boron/70
   quantity: 'Gibbons LSS boron in Si, 70 keV: Rp (um), dRp (um), gamma'
-  code_units: *id003
+  code_units: *id002
   status: verified in print
   source:
     key: gibbons1975
@@ -3874,7 +3914,7 @@ records:
     checked: 'gibbons1975_si_sheets PDF p.6 (boron in Si sheet): printed without uncertainty'
 - site: range_tables.py#GIBBONS_LSS/boron/80
   quantity: 'Gibbons LSS boron in Si, 80 keV: Rp (um), dRp (um), gamma'
-  code_units: *id003
+  code_units: *id002
   status: verified in print
   source:
     key: gibbons1975
@@ -3898,7 +3938,7 @@ records:
     checked: 'gibbons1975_si_sheets PDF p.6 (boron in Si sheet): printed without uncertainty'
 - site: range_tables.py#GIBBONS_LSS/boron/90
   quantity: 'Gibbons LSS boron in Si, 90 keV: Rp (um), dRp (um), gamma'
-  code_units: *id003
+  code_units: *id002
   status: verified in print
   source:
     key: gibbons1975
@@ -3922,7 +3962,7 @@ records:
     checked: 'gibbons1975_si_sheets PDF p.6 (boron in Si sheet): printed without uncertainty'
 - site: range_tables.py#GIBBONS_LSS/boron/100
   quantity: 'Gibbons LSS boron in Si, 100 keV: Rp (um), dRp (um), gamma'
-  code_units: *id003
+  code_units: *id002
   registry_cells:
     /0: imp.gibbons.B.100keV.Rp
     /1: imp.gibbons.B.100keV.dRp
@@ -3952,7 +3992,7 @@ records:
   notes: dRp corrected to the sheet value, page image viewed 2026-12-05 (D-37)
 - site: range_tables.py#GIBBONS_LSS/boron/120
   quantity: 'Gibbons LSS boron in Si, 120 keV: Rp (um), dRp (um), gamma'
-  code_units: *id003
+  code_units: *id002
   status: verified in print
   source:
     key: gibbons1975
@@ -3977,7 +4017,7 @@ records:
   notes: gamma corrected to the sheet value, page image viewed 2026-12-05 (D-37)
 - site: range_tables.py#GIBBONS_LSS/boron/140
   quantity: 'Gibbons LSS boron in Si, 140 keV: Rp (um), dRp (um), gamma'
-  code_units: *id003
+  code_units: *id002
   status: verified in print
   source:
     key: gibbons1975
@@ -4001,7 +4041,7 @@ records:
     checked: 'gibbons1975_si_sheets PDF p.6 (boron in Si sheet): printed without uncertainty'
 - site: range_tables.py#GIBBONS_LSS/boron/160
   quantity: 'Gibbons LSS boron in Si, 160 keV: Rp (um), dRp (um), gamma'
-  code_units: *id003
+  code_units: *id002
   status: verified in print
   source:
     key: gibbons1975
@@ -4025,7 +4065,7 @@ records:
     checked: 'gibbons1975_si_sheets PDF p.6 (boron in Si sheet): printed without uncertainty'
 - site: range_tables.py#GIBBONS_LSS/boron/180
   quantity: 'Gibbons LSS boron in Si, 180 keV: Rp (um), dRp (um), gamma'
-  code_units: *id003
+  code_units: *id002
   status: verified in print
   source:
     key: gibbons1975
@@ -4049,7 +4089,7 @@ records:
     checked: 'gibbons1975_si_sheets PDF p.6 (boron in Si sheet): printed without uncertainty'
 - site: range_tables.py#GIBBONS_LSS/boron/200
   quantity: 'Gibbons LSS boron in Si, 200 keV: Rp (um), dRp (um), gamma'
-  code_units: *id003
+  code_units: *id002
   status: verified in print
   source:
     key: gibbons1975
@@ -4073,7 +4113,7 @@ records:
     checked: 'gibbons1975_si_sheets PDF p.6 (boron in Si sheet): printed without uncertainty'
 - site: range_tables.py#GIBBONS_LSS/boron/500
   quantity: 'Gibbons LSS boron in Si, 500 keV: Rp (um), dRp (um), gamma'
-  code_units: *id003
+  code_units: *id002
   status: verified in print
   source:
     key: gibbons1975
@@ -4097,7 +4137,7 @@ records:
     checked: 'gibbons1975_si_sheets PDF p.6 (boron in Si sheet): printed without uncertainty'
 - site: range_tables.py#GIBBONS_LSS/boron/1000
   quantity: 'Gibbons LSS boron in Si, 1000 keV: Rp (um), dRp (um), gamma'
-  code_units: *id003
+  code_units: *id002
   status: verified in print
   source:
     key: gibbons1975
@@ -5662,7 +5702,8 @@ records:
       /beta: '3.231'
     units: as code
     transcribed_from: range_tables.py transcription; PROVENANCE.md ledger (not re-read in R1)
-  uncertainty: *id001
+  uncertainty: &id003
+    status: not_read
   notes: '2026-12-11: Rp 6.964e-2 um, sigma_p 2.562e-2 um and gamma 4.325e-1 read on the page image and match; beta (3.231)
     is on the last caption line, which the library scan clips, so it cannot be read in this copy. Needs a clean copy of the
     page.'
@@ -5718,7 +5759,7 @@ records:
       /beta: '3.887'
     units: as code
     transcribed_from: range_tables.py transcription; PROVENANCE.md ledger (not re-read in R1)
-  uncertainty: *id001
+  uncertainty: *id003
   notes: '2026-12-11: the library scan clips the last caption line on PDF p.6, so the fitted Type VI moments cannot be read
     in this copy (the initial-guess moments above them read 1.290e-1, 4.373e-2, -3.723e-1, 2.830). Needs a clean copy of the
     page.'
@@ -5999,7 +6040,10 @@ records:
   quantity: Gibbons silicon atomic density
   code_units: cm**-3
   registry: mat.Nsi.gibbons
-  uncertainty: *id001
+  uncertainty:
+    status: not_stated
+    checked: 'gibbons1975_si_sheets PDF p.16 (hydrogen in silicon sheet) page image read 2026-12-11: substrate header N 0.4995E
+      23 printed with no uncertainty; the standard-deviation columns are range straggles, not errors'
   source:
     key: gibbons1975
     citation: 'Gibbons, James F.; Johnson, William S.; Mylroie, Steven W., Projected Range Statistics: Semiconductors and
@@ -6025,7 +6069,10 @@ records:
     n_o: 5.326e+22
   notes: 'inputs: the substrate-parameter block (N row) of the Gibbons SiO2 sheets, read on gibbons1975_sio2_excerpt PDF p.57
     (2026-12-11): 0.2663E 23 silicon, 0.5326E 23 oxygen'
-  uncertainty: *id001
+  uncertainty:
+    status: not_stated
+    checked: 'gibbons1975_sio2_excerpt PDF p.57 (header; read in round 4 of this pass) page image read 2026-12-11: inputs
+      0.2663E 23 and 0.5326E 23 printed with no uncertainty; the 0.44-style ratio is an own calculation from them'
 - site: range_tables.py#LOW_ENERGY_KEV
   quantity: lowest Table 8.1 energy (the low-energy band below it is measured)
   code_units: keV
@@ -6096,7 +6143,11 @@ records:
   quantity: elementary charge (eq 8.33)
   code_units: C
   registry: fund.q.C
-  uncertainty: *id001
+  uncertainty:
+    status: stated
+    value: 0.0
+    kind: absolute_1sigma
+    printed: e 1.602 176 634 x 10^-19 C (exact); codata2022 PDF p.1 page image read 2026-12-11
   source:
     key: codata2022
     citation: 'National Institute of Standards; Technology, CODATA Recommended Values of the Fundamental Physical Constants:
@@ -6216,7 +6267,7 @@ records:
     text: '1200.0'
     units: as code
     transcribed_from: damage.py (second-hand)
-  uncertainty: *id001
+  uncertainty: *id003
 - site: damage.py#NSN_AS_100KEV_GIBBONS
   quantity: arsenic 100 keV nuclear stopping, Gibbons column 9
   code_units: keV/um
@@ -6276,7 +6327,7 @@ records:
     units: as code
     transcribed_from: electrical.py (second-hand)
   notes: duplicates the elementary charge with a different value than damage.py#Q_C (A2 audit m1)
-  uncertainty: *id001
+  uncertainty: *id003
 - site: electrical.py#MU_N_LIGHT
   quantity: lightly doped Si electron drift mobility, 300 K
   code_units: cm**2/(V*s)
@@ -6329,7 +6380,10 @@ records:
     /1: dev.ct.elec.mu_min
     /2: dev.ct.elec.alpha
     /3: dev.ct.elec.Nref
-  uncertainty: *id001
+  uncertainty:
+    status: not_stated
+    checked: 'caughey1967 PDF p.1 (Table I, printed p.2192) page image read 2026-12-11: fit parameters with no uncertainty;
+      the "less than 10 percent up to 10^20" line is the fit discrepancy of the whole formula, kept under CT_VALID_MAX_CM3'
   source:
     key: caughey1967
     citation: Caughey, D. M.; Thomas, R. E., "Carrier Mobilities in Silicon Empirically Related to Doping and Field", Proceedings
@@ -6363,7 +6417,10 @@ records:
     /1: dev.ct.holes.mu_min
     /2: dev.ct.holes.alpha
     /3: dev.ct.holes.Nref
-  uncertainty: *id001
+  uncertainty:
+    status: not_stated
+    checked: 'caughey1967 PDF p.1 (Table I, printed p.2192) page image read 2026-12-11: fit parameters with no uncertainty;
+      the "less than 10 percent up to 10^20" line is the fit discrepancy of the whole formula, kept under CT_VALID_MAX_CM3'
   source:
     key: caughey1967
     citation: Caughey, D. M.; Thomas, R. E., "Carrier Mobilities in Silicon Empirically Related to Doping and Field", Proceedings
@@ -6441,7 +6498,10 @@ records:
   quantity: Masetti 1983 Table I elec_As mu0
   code_units: cm**2/(V*s)
   registry: dev.masetti.elec_As.mu0
-  uncertainty: *id001
+  uncertainty:
+    status: not_stated
+    checked: 'masetti1983 PDF p.3 (Table I, printed p.766) page image read 2026-12-11: fit parameters printed with no uncertainty.
+      The 6 to 32 percent in the text is the As-vs-P mobility difference, not a parameter uncertainty'
   source:
     key: masetti1983
     citation: Masetti, G.; Severi, M.; Solmi, S., "Modeling of Carrier Mobility Against Carrier Concentration in Arsenic-,
@@ -6463,7 +6523,10 @@ records:
   quantity: Masetti 1983 Table I elec_As mu_max
   code_units: cm**2/(V*s)
   registry: dev.masetti.elec_As.mu_max
-  uncertainty: *id001
+  uncertainty:
+    status: not_stated
+    checked: 'masetti1983 PDF p.3 (Table I, printed p.766) page image read 2026-12-11: fit parameters printed with no uncertainty.
+      The 6 to 32 percent in the text is the As-vs-P mobility difference, not a parameter uncertainty'
   source:
     key: masetti1983
     citation: Masetti, G.; Severi, M.; Solmi, S., "Modeling of Carrier Mobility Against Carrier Concentration in Arsenic-,
@@ -6485,7 +6548,10 @@ records:
   quantity: Masetti 1983 Table I elec_As mu1
   code_units: cm**2/(V*s)
   registry: dev.masetti.elec_As.mu1
-  uncertainty: *id001
+  uncertainty:
+    status: not_stated
+    checked: 'masetti1983 PDF p.3 (Table I, printed p.766) page image read 2026-12-11: fit parameters printed with no uncertainty.
+      The 6 to 32 percent in the text is the As-vs-P mobility difference, not a parameter uncertainty'
   source:
     key: masetti1983
     citation: Masetti, G.; Severi, M.; Solmi, S., "Modeling of Carrier Mobility Against Carrier Concentration in Arsenic-,
@@ -6507,7 +6573,10 @@ records:
   quantity: Masetti 1983 Table I elec_As Cr
   code_units: cm**-3
   registry: dev.masetti.elec_As.Cr
-  uncertainty: *id001
+  uncertainty:
+    status: not_stated
+    checked: 'masetti1983 PDF p.3 (Table I, printed p.766) page image read 2026-12-11: fit parameters printed with no uncertainty.
+      The 6 to 32 percent in the text is the As-vs-P mobility difference, not a parameter uncertainty'
   source:
     key: masetti1983
     citation: Masetti, G.; Severi, M.; Solmi, S., "Modeling of Carrier Mobility Against Carrier Concentration in Arsenic-,
@@ -6528,7 +6597,10 @@ records:
   quantity: Masetti 1983 Table I elec_As Cs
   code_units: cm**-3
   registry: dev.masetti.elec_As.Cs
-  uncertainty: *id001
+  uncertainty:
+    status: not_stated
+    checked: 'masetti1983 PDF p.3 (Table I, printed p.766) page image read 2026-12-11: fit parameters printed with no uncertainty.
+      The 6 to 32 percent in the text is the As-vs-P mobility difference, not a parameter uncertainty'
   source:
     key: masetti1983
     citation: Masetti, G.; Severi, M.; Solmi, S., "Modeling of Carrier Mobility Against Carrier Concentration in Arsenic-,
@@ -6549,7 +6621,10 @@ records:
   quantity: Masetti 1983 Table I elec_As alpha
   code_units: '1'
   registry: dev.masetti.elec_As.alpha
-  uncertainty: *id001
+  uncertainty:
+    status: not_stated
+    checked: 'masetti1983 PDF p.3 (Table I, printed p.766) page image read 2026-12-11: fit parameters printed with no uncertainty.
+      The 6 to 32 percent in the text is the As-vs-P mobility difference, not a parameter uncertainty'
   source:
     key: masetti1983
     citation: Masetti, G.; Severi, M.; Solmi, S., "Modeling of Carrier Mobility Against Carrier Concentration in Arsenic-,
@@ -6570,7 +6645,10 @@ records:
   quantity: Masetti 1983 Table I elec_As beta
   code_units: '1'
   registry: dev.masetti.elec_As.beta
-  uncertainty: *id001
+  uncertainty:
+    status: not_stated
+    checked: 'masetti1983 PDF p.3 (Table I, printed p.766) page image read 2026-12-11: fit parameters printed with no uncertainty.
+      The 6 to 32 percent in the text is the As-vs-P mobility difference, not a parameter uncertainty'
   source:
     key: masetti1983
     citation: Masetti, G.; Severi, M.; Solmi, S., "Modeling of Carrier Mobility Against Carrier Concentration in Arsenic-,
@@ -6591,7 +6669,10 @@ records:
   quantity: Masetti 1983 Table I elec_P mu0
   code_units: cm**2/(V*s)
   registry: dev.masetti.elec_P.mu0
-  uncertainty: *id001
+  uncertainty:
+    status: not_stated
+    checked: 'masetti1983 PDF p.3 (Table I, printed p.766) page image read 2026-12-11: fit parameters printed with no uncertainty.
+      The 6 to 32 percent in the text is the As-vs-P mobility difference, not a parameter uncertainty'
   source:
     key: masetti1983
     citation: Masetti, G.; Severi, M.; Solmi, S., "Modeling of Carrier Mobility Against Carrier Concentration in Arsenic-,
@@ -6613,7 +6694,10 @@ records:
   quantity: Masetti 1983 Table I elec_P mu_max
   code_units: cm**2/(V*s)
   registry: dev.masetti.elec_P.mu_max
-  uncertainty: *id001
+  uncertainty:
+    status: not_stated
+    checked: 'masetti1983 PDF p.3 (Table I, printed p.766) page image read 2026-12-11: fit parameters printed with no uncertainty.
+      The 6 to 32 percent in the text is the As-vs-P mobility difference, not a parameter uncertainty'
   source:
     key: masetti1983
     citation: Masetti, G.; Severi, M.; Solmi, S., "Modeling of Carrier Mobility Against Carrier Concentration in Arsenic-,
@@ -6635,7 +6719,10 @@ records:
   quantity: Masetti 1983 Table I elec_P mu1
   code_units: cm**2/(V*s)
   registry: dev.masetti.elec_P.mu1
-  uncertainty: *id001
+  uncertainty:
+    status: not_stated
+    checked: 'masetti1983 PDF p.3 (Table I, printed p.766) page image read 2026-12-11: fit parameters printed with no uncertainty.
+      The 6 to 32 percent in the text is the As-vs-P mobility difference, not a parameter uncertainty'
   source:
     key: masetti1983
     citation: Masetti, G.; Severi, M.; Solmi, S., "Modeling of Carrier Mobility Against Carrier Concentration in Arsenic-,
@@ -6657,7 +6744,10 @@ records:
   quantity: Masetti 1983 Table I elec_P Cr
   code_units: cm**-3
   registry: dev.masetti.elec_P.Cr
-  uncertainty: *id001
+  uncertainty:
+    status: not_stated
+    checked: 'masetti1983 PDF p.3 (Table I, printed p.766) page image read 2026-12-11: fit parameters printed with no uncertainty.
+      The 6 to 32 percent in the text is the As-vs-P mobility difference, not a parameter uncertainty'
   source:
     key: masetti1983
     citation: Masetti, G.; Severi, M.; Solmi, S., "Modeling of Carrier Mobility Against Carrier Concentration in Arsenic-,
@@ -6678,7 +6768,10 @@ records:
   quantity: Masetti 1983 Table I elec_P Cs
   code_units: cm**-3
   registry: dev.masetti.elec_P.Cs
-  uncertainty: *id001
+  uncertainty:
+    status: not_stated
+    checked: 'masetti1983 PDF p.3 (Table I, printed p.766) page image read 2026-12-11: fit parameters printed with no uncertainty.
+      The 6 to 32 percent in the text is the As-vs-P mobility difference, not a parameter uncertainty'
   source:
     key: masetti1983
     citation: Masetti, G.; Severi, M.; Solmi, S., "Modeling of Carrier Mobility Against Carrier Concentration in Arsenic-,
@@ -6699,7 +6792,10 @@ records:
   quantity: Masetti 1983 Table I elec_P alpha
   code_units: '1'
   registry: dev.masetti.elec_P.alpha
-  uncertainty: *id001
+  uncertainty:
+    status: not_stated
+    checked: 'masetti1983 PDF p.3 (Table I, printed p.766) page image read 2026-12-11: fit parameters printed with no uncertainty.
+      The 6 to 32 percent in the text is the As-vs-P mobility difference, not a parameter uncertainty'
   source:
     key: masetti1983
     citation: Masetti, G.; Severi, M.; Solmi, S., "Modeling of Carrier Mobility Against Carrier Concentration in Arsenic-,
@@ -6720,7 +6816,10 @@ records:
   quantity: Masetti 1983 Table I elec_P beta
   code_units: '1'
   registry: dev.masetti.elec_P.beta
-  uncertainty: *id001
+  uncertainty:
+    status: not_stated
+    checked: 'masetti1983 PDF p.3 (Table I, printed p.766) page image read 2026-12-11: fit parameters printed with no uncertainty.
+      The 6 to 32 percent in the text is the As-vs-P mobility difference, not a parameter uncertainty'
   source:
     key: masetti1983
     citation: Masetti, G.; Severi, M.; Solmi, S., "Modeling of Carrier Mobility Against Carrier Concentration in Arsenic-,
@@ -6741,7 +6840,10 @@ records:
   quantity: Masetti 1983 Table I holes mu0
   code_units: cm**2/(V*s)
   registry: dev.masetti.holes.mu0
-  uncertainty: *id001
+  uncertainty:
+    status: not_stated
+    checked: 'masetti1983 PDF p.3 (Table I, printed p.766) page image read 2026-12-11: fit parameters printed with no uncertainty.
+      The 6 to 32 percent in the text is the As-vs-P mobility difference, not a parameter uncertainty'
   source:
     key: masetti1983
     citation: Masetti, G.; Severi, M.; Solmi, S., "Modeling of Carrier Mobility Against Carrier Concentration in Arsenic-,
@@ -6763,7 +6865,10 @@ records:
   quantity: Masetti 1983 Table I holes mu_max
   code_units: cm**2/(V*s)
   registry: dev.masetti.holes.mu_max
-  uncertainty: *id001
+  uncertainty:
+    status: not_stated
+    checked: 'masetti1983 PDF p.3 (Table I, printed p.766) page image read 2026-12-11: fit parameters printed with no uncertainty.
+      The 6 to 32 percent in the text is the As-vs-P mobility difference, not a parameter uncertainty'
   source:
     key: masetti1983
     citation: Masetti, G.; Severi, M.; Solmi, S., "Modeling of Carrier Mobility Against Carrier Concentration in Arsenic-,
@@ -6785,7 +6890,10 @@ records:
   quantity: Masetti 1983 Table I holes mu1
   code_units: cm**2/(V*s)
   registry: dev.masetti.holes.mu1
-  uncertainty: *id001
+  uncertainty:
+    status: not_stated
+    checked: 'masetti1983 PDF p.3 (Table I, printed p.766) page image read 2026-12-11: fit parameters printed with no uncertainty.
+      The 6 to 32 percent in the text is the As-vs-P mobility difference, not a parameter uncertainty'
   source:
     key: masetti1983
     citation: Masetti, G.; Severi, M.; Solmi, S., "Modeling of Carrier Mobility Against Carrier Concentration in Arsenic-,
@@ -6807,7 +6915,10 @@ records:
   quantity: Masetti 1983 Table I holes Cr
   code_units: cm**-3
   registry: dev.masetti.holes.Cr
-  uncertainty: *id001
+  uncertainty:
+    status: not_stated
+    checked: 'masetti1983 PDF p.3 (Table I, printed p.766) page image read 2026-12-11: fit parameters printed with no uncertainty.
+      The 6 to 32 percent in the text is the As-vs-P mobility difference, not a parameter uncertainty'
   source:
     key: masetti1983
     citation: Masetti, G.; Severi, M.; Solmi, S., "Modeling of Carrier Mobility Against Carrier Concentration in Arsenic-,
@@ -6828,7 +6939,10 @@ records:
   quantity: Masetti 1983 Table I holes Cs
   code_units: cm**-3
   registry: dev.masetti.holes.Cs
-  uncertainty: *id001
+  uncertainty:
+    status: not_stated
+    checked: 'masetti1983 PDF p.3 (Table I, printed p.766) page image read 2026-12-11: fit parameters printed with no uncertainty.
+      The 6 to 32 percent in the text is the As-vs-P mobility difference, not a parameter uncertainty'
   source:
     key: masetti1983
     citation: Masetti, G.; Severi, M.; Solmi, S., "Modeling of Carrier Mobility Against Carrier Concentration in Arsenic-,
@@ -6849,7 +6963,10 @@ records:
   quantity: Masetti 1983 Table I holes alpha
   code_units: '1'
   registry: dev.masetti.holes.alpha
-  uncertainty: *id001
+  uncertainty:
+    status: not_stated
+    checked: 'masetti1983 PDF p.3 (Table I, printed p.766) page image read 2026-12-11: fit parameters printed with no uncertainty.
+      The 6 to 32 percent in the text is the As-vs-P mobility difference, not a parameter uncertainty'
   source:
     key: masetti1983
     citation: Masetti, G.; Severi, M.; Solmi, S., "Modeling of Carrier Mobility Against Carrier Concentration in Arsenic-,
@@ -6871,7 +6988,10 @@ records:
   quantity: Masetti 1983 Table I holes beta
   code_units: '1'
   registry: dev.masetti.holes.beta
-  uncertainty: *id001
+  uncertainty:
+    status: not_stated
+    checked: 'masetti1983 PDF p.3 (Table I, printed p.766) page image read 2026-12-11: fit parameters printed with no uncertainty.
+      The 6 to 32 percent in the text is the As-vs-P mobility difference, not a parameter uncertainty'
   source:
     key: masetti1983
     citation: Masetti, G.; Severi, M.; Solmi, S., "Modeling of Carrier Mobility Against Carrier Concentration in Arsenic-,
@@ -6892,7 +7012,10 @@ records:
   quantity: Masetti 1983 Table I holes pc
   code_units: cm**-3
   registry: dev.masetti.holes.pc
-  uncertainty: *id001
+  uncertainty:
+    status: not_stated
+    checked: 'masetti1983 PDF p.3 (Table I, printed p.766) page image read 2026-12-11: fit parameters printed with no uncertainty.
+      The 6 to 32 percent in the text is the As-vs-P mobility difference, not a parameter uncertainty'
   source:
     key: masetti1983
     citation: Masetti, G.; Severi, M.; Solmi, S., "Modeling of Carrier Mobility Against Carrier Concentration in Arsenic-,
@@ -6919,7 +7042,7 @@ records:
     text: '2'
     units: '1'
     transcribed_from: definition
-  uncertainty: *id002
+  uncertainty: *id001
 - site: lateral.py#ANGSTROM_PER_UM
   quantity: angstrom per micrometre
   code_units: angstrom/um
@@ -6928,7 +7051,7 @@ records:
   units_identity:
     from: um
     to: angstrom
-  uncertainty: *id002
+  uncertainty: *id001
 - site: lateral.py#FURUKAWA_DX_ANGSTROM/phosphorus
   quantity: Furukawa Table I(a) <dX>, phosphorus
   code_units: angstrom
@@ -6936,7 +7059,10 @@ records:
     /40.0: imp.furukawa.dX.P.40keV
     /60.0: imp.furukawa.dX.P.60keV
     /100.0: imp.furukawa.dX.P.100keV
-  uncertainty: *id001
+  uncertainty:
+    status: not_stated
+    checked: 'furukawa1972 PDF p.6 (Table I(a), printed p.138) page image read 2026-12-11: calculated values, no uncertainty
+      printed'
   source:
     key: furukawa1972
     citation: Furukawa, Seijiro; Matsumura, Hideki; Ishiwara, Hiroshi, "Theoretical Considerations on Lateral Spread of Implanted
@@ -6963,7 +7089,10 @@ records:
   code_units: angstrom
   registry_cells:
     /100.0: imp.furukawa.dX.As.100keV
-  uncertainty: *id001
+  uncertainty:
+    status: not_stated
+    checked: 'furukawa1972 PDF p.6 (Table I(a), printed p.138) page image read 2026-12-11: calculated values, no uncertainty
+      printed'
   source:
     key: furukawa1972
     citation: Furukawa, Seijiro; Matsumura, Hideki; Ishiwara, Hiroshi, "Theoretical Considerations on Lateral Spread of Implanted
@@ -6987,7 +7116,10 @@ records:
   code_units: angstrom
   registry_cells:
     /100.0: imp.furukawa.dX.B.100keV
-  uncertainty: *id001
+  uncertainty:
+    status: not_stated
+    checked: 'furukawa1972 PDF p.6 (Table I(a), printed p.138) page image read 2026-12-11: calculated values, no uncertainty
+      printed'
   source:
     key: furukawa1972
     citation: Furukawa, Seijiro; Matsumura, Hideki; Ishiwara, Hiroshi, "Theoretical Considerations on Lateral Spread of Implanted
@@ -7014,7 +7146,10 @@ records:
     /50.0: imp.gibbons.B.50keV.dRperp
     /100.0: imp.gibbons.B.100keV.dRperp
     /150.0: imp.gibbons.B.150keV.dRperp
-  uncertainty: *id001
+  uncertainty:
+    status: not_stated
+    checked: 'gibbons1975_si_sheets PDF p.6 page image read 2026-12-11: LSS sheet prints no error column or note; the deviation
+      columns are straggles'
   source:
     key: gibbons1975
     citation: 'Gibbons, James F.; Johnson, William S.; Mylroie, Steven W., Projected Range Statistics: Semiconductors and
@@ -7044,7 +7179,10 @@ records:
     /50.0: imp.gibbons.P.50keV.dRperp
     /100.0: imp.gibbons.P.100keV.dRperp
     /150.0: imp.gibbons.P.150keV.dRperp
-  uncertainty: *id001
+  uncertainty:
+    status: not_stated
+    checked: 'gibbons1975_si_sheets PDF p.24 page image read 2026-12-11: LSS sheet prints no error column or note; the deviation
+      columns are straggles'
   source:
     key: gibbons1975
     citation: 'Gibbons, James F.; Johnson, William S.; Mylroie, Steven W., Projected Range Statistics: Semiconductors and
@@ -7074,7 +7212,10 @@ records:
     /50.0: imp.gibbons.As.50keV.dRperp
     /100.0: imp.gibbons.As.100keV.dRperp
     /150.0: imp.gibbons.As.150keV.dRperp
-  uncertainty: *id001
+  uncertainty:
+    status: not_stated
+    checked: 'gibbons1975_si_sheets PDF p.4 page image read 2026-12-11: LSS sheet prints no error column or note; the deviation
+      columns are straggles'
   source:
     key: gibbons1975
     citation: 'Gibbons, James F.; Johnson, William S.; Mylroie, Steven W., Projected Range Statistics: Semiconductors and
@@ -7104,7 +7245,10 @@ records:
     /50.0: imp.gibbons.Sb.50keV.dRperp
     /100.0: imp.gibbons.Sb.100keV.dRperp
     /150.0: imp.gibbons.Sb.150keV.dRperp
-  uncertainty: *id001
+  uncertainty:
+    status: not_stated
+    checked: 'gibbons1975_si_sheets PDF p.2 page image read 2026-12-11: LSS sheet prints no error column or note; the deviation
+      columns are straggles'
   source:
     key: gibbons1975
     citation: 'Gibbons, James F.; Johnson, William S.; Mylroie, Steven W., Projected Range Statistics: Semiconductors and
@@ -7398,7 +7542,7 @@ records:
     register: proposed C-49 (R2 report G2, 2026-12-04)
     note: measured 3.14 per AM82 Table I (B, 1000 C, 60 min dry O2) via the R2 report, second-hand here; the handed-over 9.27
       is 2.95x the measurement; code not changed
-  uncertainty: *id001
+  uncertainty: *id003
 - site: ted_anneal.py#HOOK_N_STEPS_DEFAULT
   quantity: FVM step count of the S(t, x) hook
   code_units: '1'
@@ -7427,7 +7571,7 @@ records:
   units_identity:
     from: um
     to: cm
-  uncertainty: *id002
+  uncertainty: *id001
 - site: range_tables.py#SRIM_SR_NM
   quantity: SRIM stopping/range tables, projected range (col 0) and longitudinal straggle (col 1), B, P, As in Si, 10-200
     keV

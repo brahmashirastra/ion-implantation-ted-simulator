@@ -21,8 +21,8 @@ def test_unstated_uncertainties_are_listed_not_hidden():
     assert set(r.unknown) == {"D0_pre", "D0_Ea", "Dp_pre", "Dp_Ea"}
     assert r.unknown["D0_pre"] == "not_stated"
     assert "no published uncertainty for 4 of 4 inputs" in r.summary()
-    # fair1981 boron: registry rows, page not read in R1
-    assert set(uncertainty.intrinsic_diffusivity("boron", 1000.0, "fair1981").unknown.values()) == {"not_read"}
+    # fair1981 boron: Fair Table 7.2 (fair1981_ch7 PDF p.28) prints no uncertainty (page image read 2026-12-11)
+    assert set(uncertainty.intrinsic_diffusivity("boron", 1000.0, "fair1981").unknown.values()) == {"not_stated"}
 
 
 def test_linear_propagation_matches_monte_carlo(monkeypatch):

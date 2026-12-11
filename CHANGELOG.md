@@ -5,6 +5,7 @@ All notable changes to this project, in the [Keep a Changelog](https://keepachan
 ## [Unreleased]
 
 ### Changed
+- Provenance: uncertainty read on the page for 47 values (Masetti Table I, Fair, Fahey, Haddara, Stolk, Caughey, Furukawa, Gibbons sheets, ICF examples and appendix, CODATA). Stolk prints 3.8 +/- 0.2 eV for {311} dissolution; CODATA marks e and k exact; the rest print none. Uncertainty gaps 54 -> 7; the 7 left are the same values still unverified. No code value changed.
 - Provenance: Fair 1981 Table 7.3 (PDF p.30) prints the P and Sb terms the fair1981 set carries, and Fahey 1989 Table IV (PDF p.88) prints every P and Sb term of fahey1989_suprem; Sze Appendix H mobilities read too. None differed. Unverified 15 -> 9; the rest are SRIM/TRIM runs, two Ashworth caption cells the scan clips, a figure reading, the elementary-charge copy (D-37), two Masetti literature rows and the disputed OED quote.
 - Provenance: Caughey-Thomas Table II and the 1e20 bound, Ashworth Fig. 4 and 6 fitted moments, Morin-Maita ni (Green eq 21), the Haddara anneal range, Stolk's 3.57 eV and ICF's critical energy density read on their pages; none differed. Ashworth Fig. 3 beta and Fig. 5 moments sit on a caption line the library scan clips, so they stay unverified. Unverified 25 -> 15.
 - Hobler 1987 Tables 1, 2 and 5 and the 10-300 keV range read on the page images (PDF p.4, 5, 8), a second reader after tcad-plan's transcription; phosphorus Table 1 a3 corrected 0.000826 -> 0.000828 (2e-6 um). D-42.
