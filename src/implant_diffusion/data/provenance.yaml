@@ -3492,7 +3492,7 @@ records:
 - site: range_tables.py#TABLE_8_1_NM/phosphorus/10
   quantity: 'ICF Table 8.1 phosphorus, 10 keV: Rp, dRp'
   code_units: nm
-  status: second-hand
+  status: verified in print
   source:
     key: plummer2023icf
     locator: Table 8.1, 10 keV row, printed p.357
@@ -3506,15 +3506,22 @@ records:
       /0: '19.9'
       /1: '6.4'
     units: as code
-    transcribed_from: range_tables.py transcription (not re-read in R1)
-  uncertainty: *id001
+    transcribed_from: plummer2023icf PDF p.369 Table 8.1, page image read 2026-12-11 (150 dpi)
+  verified_by:
+    ref: plummer2023icf p369
+    method: page image read in the 2026-12-11 provenance round, all 15 rows x 8 columns
+  uncertainty:
+    status: not_stated
+    checked: 'plummer2023icf PDF p.369 Table 8.1: printed without uncertainty'
 - site: range_tables.py#TABLE_8_1_NM/phosphorus/20
   quantity: 'ICF Table 8.1 phosphorus, 20 keV: Rp, dRp'
   code_units: nm
   registry_cells:
     /0: imp.icf.t81.P.20keV.Rp
     /1: imp.icf.t81.P.20keV.dRp
-  uncertainty: *id001
+  uncertainty:
+    status: not_stated
+    checked: 'plummer2023icf PDF p.369 Table 8.1: printed without uncertainty'
   source:
     key: plummer2023icf
     citation: 'Plummer, James D.; Griffin, Peter B., Integrated Circuit Fabrication: Science and Technology, Cambridge University
@@ -3537,7 +3544,7 @@ records:
 - site: range_tables.py#TABLE_8_1_NM/phosphorus/30
   quantity: 'ICF Table 8.1 phosphorus, 30 keV: Rp, dRp'
   code_units: nm
-  status: second-hand
+  status: verified in print
   source:
     key: plummer2023icf
     locator: Table 8.1, 30 keV row, printed p.357
@@ -3551,12 +3558,17 @@ records:
       /0: '47.3'
       /1: '17.9'
     units: as code
-    transcribed_from: range_tables.py transcription (not re-read in R1)
-  uncertainty: *id001
+    transcribed_from: plummer2023icf PDF p.369 Table 8.1, page image read 2026-12-11 (150 dpi)
+  verified_by:
+    ref: plummer2023icf p369
+    method: page image read in the 2026-12-11 provenance round, all 15 rows x 8 columns
+  uncertainty:
+    status: not_stated
+    checked: 'plummer2023icf PDF p.369 Table 8.1: printed without uncertainty'
 - site: range_tables.py#TABLE_8_1_NM/phosphorus/40
   quantity: 'ICF Table 8.1 phosphorus, 40 keV: Rp, dRp'
   code_units: nm
-  status: second-hand
+  status: verified in print
   source:
     key: plummer2023icf
     locator: Table 8.1, 40 keV row, printed p.357
@@ -3570,15 +3582,22 @@ records:
       /0: '59.8'
       /1: '22.9'
     units: as code
-    transcribed_from: range_tables.py transcription (not re-read in R1)
-  uncertainty: *id001
+    transcribed_from: plummer2023icf PDF p.369 Table 8.1, page image read 2026-12-11 (150 dpi)
+  verified_by:
+    ref: plummer2023icf p369
+    method: page image read in the 2026-12-11 provenance round, all 15 rows x 8 columns
+  uncertainty:
+    status: not_stated
+    checked: 'plummer2023icf PDF p.369 Table 8.1: printed without uncertainty'
 - site: range_tables.py#TABLE_8_1_NM/phosphorus/50
   quantity: 'ICF Table 8.1 phosphorus, 50 keV: Rp, dRp'
   code_units: nm
   registry_cells:
     /0: imp.icf.t81.P.50keV.Rp
     /1: imp.icf.t81.P.50keV.dRp
-  uncertainty: *id001
+  uncertainty:
+    status: not_stated
+    checked: 'plummer2023icf PDF p.369 Table 8.1: printed without uncertainty'
   source:
     key: plummer2023icf
     citation: 'Plummer, James D.; Griffin, Peter B., Integrated Circuit Fabrication: Science and Technology, Cambridge University
@@ -3601,7 +3620,7 @@ records:
 - site: range_tables.py#TABLE_8_1_NM/phosphorus/60
   quantity: 'ICF Table 8.1 phosphorus, 60 keV: Rp, dRp'
   code_units: nm
-  status: second-hand
+  status: verified in print
   source:
     key: plummer2023icf
     locator: Table 8.1, 60 keV row, printed p.357
@@ -3615,12 +3634,17 @@ records:
       /0: '83.3'
       /1: '31.7'
     units: as code
-    transcribed_from: range_tables.py transcription (not re-read in R1)
-  uncertainty: *id001
+    transcribed_from: plummer2023icf PDF p.369 Table 8.1, page image read 2026-12-11 (150 dpi)
+  verified_by:
+    ref: plummer2023icf p369
+    method: page image read in the 2026-12-11 provenance round, all 15 rows x 8 columns
+  uncertainty:
+    status: not_stated
+    checked: 'plummer2023icf PDF p.369 Table 8.1: printed without uncertainty'
 - site: range_tables.py#TABLE_8_1_NM/phosphorus/70
   quantity: 'ICF Table 8.1 phosphorus, 70 keV: Rp, dRp'
   code_units: nm
-  status: second-hand
+  status: verified in print
   source:
     key: plummer2023icf
     locator: Table 8.1, 70 keV row, printed p.357
@@ -3634,12 +3658,17 @@ records:
       /0: '94.7'
       /1: '35.6'
     units: as code
-    transcribed_from: range_tables.py transcription (not re-read in R1)
-  uncertainty: *id001
+    transcribed_from: plummer2023icf PDF p.369 Table 8.1, page image read 2026-12-11 (150 dpi)
+  verified_by:
+    ref: plummer2023icf p369
+    method: page image read in the 2026-12-11 provenance round, all 15 rows x 8 columns
+  uncertainty:
+    status: not_stated
+    checked: 'plummer2023icf PDF p.369 Table 8.1: printed without uncertainty'
 - site: range_tables.py#TABLE_8_1_NM/phosphorus/80
   quantity: 'ICF Table 8.1 phosphorus, 80 keV: Rp, dRp'
   code_units: nm
-  status: second-hand
+  status: verified in print
   source:
     key: plummer2023icf
     locator: Table 8.1, 80 keV row, printed p.357
@@ -3650,15 +3679,20 @@ records:
     isbn: 978-1-009-30358-3
   printed:
     cells:
-      /0: '105.0'
+      /0: '105'
       /1: '39.3'
     units: as code
-    transcribed_from: range_tables.py transcription (not re-read in R1)
-  uncertainty: *id001
+    transcribed_from: plummer2023icf PDF p.369 Table 8.1, page image read 2026-12-11 (150 dpi)
+  verified_by:
+    ref: plummer2023icf p369
+    method: page image read in the 2026-12-11 provenance round, all 15 rows x 8 columns
+  uncertainty:
+    status: not_stated
+    checked: 'plummer2023icf PDF p.369 Table 8.1: printed without uncertainty'
 - site: range_tables.py#TABLE_8_1_NM/phosphorus/90
   quantity: 'ICF Table 8.1 phosphorus, 90 keV: Rp, dRp'
   code_units: nm
-  status: second-hand
+  status: verified in print
   source:
     key: plummer2023icf
     locator: Table 8.1, 90 keV row, printed p.357
@@ -3669,18 +3703,25 @@ records:
     isbn: 978-1-009-30358-3
   printed:
     cells:
-      /0: '116.0'
+      /0: '116'
       /1: '42.8'
     units: as code
-    transcribed_from: range_tables.py transcription (not re-read in R1)
-  uncertainty: *id001
+    transcribed_from: plummer2023icf PDF p.369 Table 8.1, page image read 2026-12-11 (150 dpi)
+  verified_by:
+    ref: plummer2023icf p369
+    method: page image read in the 2026-12-11 provenance round, all 15 rows x 8 columns
+  uncertainty:
+    status: not_stated
+    checked: 'plummer2023icf PDF p.369 Table 8.1: printed without uncertainty'
 - site: range_tables.py#TABLE_8_1_NM/phosphorus/100
   quantity: 'ICF Table 8.1 phosphorus, 100 keV: Rp, dRp'
   code_units: nm
   registry_cells:
     /0: imp.icf.t81.P.100keV.Rp
     /1: imp.icf.t81.P.100keV.dRp
-  uncertainty: *id001
+  uncertainty:
+    status: not_stated
+    checked: 'plummer2023icf PDF p.369 Table 8.1: printed without uncertainty'
   source:
     key: plummer2023icf
     citation: 'Plummer, James D.; Griffin, Peter B., Integrated Circuit Fabrication: Science and Technology, Cambridge University
@@ -3703,7 +3744,7 @@ records:
 - site: range_tables.py#TABLE_8_1_NM/phosphorus/120
   quantity: 'ICF Table 8.1 phosphorus, 120 keV: Rp, dRp'
   code_units: nm
-  status: second-hand
+  status: verified in print
   source:
     key: plummer2023icf
     locator: Table 8.1, 120 keV row, printed p.357
@@ -3714,18 +3755,25 @@ records:
     isbn: 978-1-009-30358-3
   printed:
     cells:
-      /0: '148.0'
+      /0: '148'
       /1: '52.2'
     units: as code
-    transcribed_from: range_tables.py transcription (not re-read in R1)
-  uncertainty: *id001
+    transcribed_from: plummer2023icf PDF p.369 Table 8.1, page image read 2026-12-11 (150 dpi)
+  verified_by:
+    ref: plummer2023icf p369
+    method: page image read in the 2026-12-11 provenance round, all 15 rows x 8 columns
+  uncertainty:
+    status: not_stated
+    checked: 'plummer2023icf PDF p.369 Table 8.1: printed without uncertainty'
 - site: range_tables.py#TABLE_8_1_NM/phosphorus/140
   quantity: 'ICF Table 8.1 phosphorus, 140 keV: Rp, dRp'
   code_units: nm
   registry_cells:
     /0: imp.icf.t81.P.140keV.Rp
     /1: imp.icf.t81.P.140keV.dRp
-  uncertainty: *id001
+  uncertainty:
+    status: not_stated
+    checked: 'plummer2023icf PDF p.369 Table 8.1: printed without uncertainty'
   source:
     key: plummer2023icf
     citation: 'Plummer, James D.; Griffin, Peter B., Integrated Circuit Fabrication: Science and Technology, Cambridge University
@@ -3751,7 +3799,9 @@ records:
   registry_cells:
     /0: imp.icf.t81.P.160keV.Rp
     /1: imp.icf.t81.P.160keV.dRp
-  uncertainty: *id001
+  uncertainty:
+    status: not_stated
+    checked: 'plummer2023icf PDF p.369 Table 8.1: printed without uncertainty'
   source:
     key: plummer2023icf
     citation: 'Plummer, James D.; Griffin, Peter B., Integrated Circuit Fabrication: Science and Technology, Cambridge University
@@ -3774,7 +3824,7 @@ records:
 - site: range_tables.py#TABLE_8_1_NM/phosphorus/180
   quantity: 'ICF Table 8.1 phosphorus, 180 keV: Rp, dRp'
   code_units: nm
-  status: second-hand
+  status: verified in print
   source:
     key: plummer2023icf
     locator: Table 8.1, 180 keV row, printed p.357
@@ -3785,15 +3835,20 @@ records:
     isbn: 978-1-009-30358-3
   printed:
     cells:
-      /0: '210.0'
+      /0: '210'
       /1: '67.8'
     units: as code
-    transcribed_from: range_tables.py transcription (not re-read in R1)
-  uncertainty: *id001
+    transcribed_from: plummer2023icf PDF p.369 Table 8.1, page image read 2026-12-11 (150 dpi)
+  verified_by:
+    ref: plummer2023icf p369
+    method: page image read in the 2026-12-11 provenance round, all 15 rows x 8 columns
+  uncertainty:
+    status: not_stated
+    checked: 'plummer2023icf PDF p.369 Table 8.1: printed without uncertainty'
 - site: range_tables.py#TABLE_8_1_NM/phosphorus/200
   quantity: 'ICF Table 8.1 phosphorus, 200 keV: Rp, dRp'
   code_units: nm
-  status: second-hand
+  status: verified in print
   source:
     key: plummer2023icf
     locator: Table 8.1, 200 keV row, printed p.357
@@ -3804,15 +3859,20 @@ records:
     isbn: 978-1-009-30358-3
   printed:
     cells:
-      /0: '229.0'
+      /0: '229'
       /1: '72.3'
     units: as code
-    transcribed_from: range_tables.py transcription (not re-read in R1)
-  uncertainty: *id001
+    transcribed_from: plummer2023icf PDF p.369 Table 8.1, page image read 2026-12-11 (150 dpi)
+  verified_by:
+    ref: plummer2023icf p369
+    method: page image read in the 2026-12-11 provenance round, all 15 rows x 8 columns
+  uncertainty:
+    status: not_stated
+    checked: 'plummer2023icf PDF p.369 Table 8.1: printed without uncertainty'
 - site: range_tables.py#TABLE_8_1_NM/arsenic/10
   quantity: 'ICF Table 8.1 arsenic, 10 keV: Rp, dRp'
   code_units: nm
-  status: second-hand
+  status: verified in print
   source:
     key: plummer2023icf
     locator: Table 8.1, 10 keV row, printed p.357
@@ -3826,15 +3886,22 @@ records:
       /0: '8.4'
       /1: '4.3'
     units: as code
-    transcribed_from: range_tables.py transcription (not re-read in R1)
-  uncertainty: *id001
+    transcribed_from: plummer2023icf PDF p.369 Table 8.1, page image read 2026-12-11 (150 dpi)
+  verified_by:
+    ref: plummer2023icf p369
+    method: page image read in the 2026-12-11 provenance round, all 15 rows x 8 columns
+  uncertainty:
+    status: not_stated
+    checked: 'plummer2023icf PDF p.369 Table 8.1: printed without uncertainty'
 - site: range_tables.py#TABLE_8_1_NM/arsenic/20
   quantity: 'ICF Table 8.1 arsenic, 20 keV: Rp, dRp'
   code_units: nm
   registry_cells:
     /0: imp.icf.t81.As.20keV.Rp
     /1: imp.icf.t81.As.20keV.dRp
-  uncertainty: *id001
+  uncertainty:
+    status: not_stated
+    checked: 'plummer2023icf PDF p.369 Table 8.1: printed without uncertainty'
   source:
     key: plummer2023icf
     citation: 'Plummer, James D.; Griffin, Peter B., Integrated Circuit Fabrication: Science and Technology, Cambridge University
@@ -3857,7 +3924,7 @@ records:
 - site: range_tables.py#TABLE_8_1_NM/arsenic/30
   quantity: 'ICF Table 8.1 arsenic, 30 keV: Rp, dRp'
   code_units: nm
-  status: second-hand
+  status: verified in print
   source:
     key: plummer2023icf
     locator: Table 8.1, 30 keV row, printed p.357
@@ -3871,12 +3938,17 @@ records:
       /0: '22.6'
       /1: '10.2'
     units: as code
-    transcribed_from: range_tables.py transcription (not re-read in R1)
-  uncertainty: *id001
+    transcribed_from: plummer2023icf PDF p.369 Table 8.1, page image read 2026-12-11 (150 dpi)
+  verified_by:
+    ref: plummer2023icf p369
+    method: page image read in the 2026-12-11 provenance round, all 15 rows x 8 columns
+  uncertainty:
+    status: not_stated
+    checked: 'plummer2023icf PDF p.369 Table 8.1: printed without uncertainty'
 - site: range_tables.py#TABLE_8_1_NM/arsenic/40
   quantity: 'ICF Table 8.1 arsenic, 40 keV: Rp, dRp'
   code_units: nm
-  status: second-hand
+  status: verified in print
   source:
     key: plummer2023icf
     locator: Table 8.1, 40 keV row, printed p.357
@@ -3890,15 +3962,22 @@ records:
       /0: '29.4'
       /1: '12.8'
     units: as code
-    transcribed_from: range_tables.py transcription (not re-read in R1)
-  uncertainty: *id001
+    transcribed_from: plummer2023icf PDF p.369 Table 8.1, page image read 2026-12-11 (150 dpi)
+  verified_by:
+    ref: plummer2023icf p369
+    method: page image read in the 2026-12-11 provenance round, all 15 rows x 8 columns
+  uncertainty:
+    status: not_stated
+    checked: 'plummer2023icf PDF p.369 Table 8.1: printed without uncertainty'
 - site: range_tables.py#TABLE_8_1_NM/arsenic/50
   quantity: 'ICF Table 8.1 arsenic, 50 keV: Rp, dRp'
   code_units: nm
   registry_cells:
     /0: imp.icf.t81.As.50keV.Rp
     /1: imp.icf.t81.As.50keV.dRp
-  uncertainty: *id001
+  uncertainty:
+    status: not_stated
+    checked: 'plummer2023icf PDF p.369 Table 8.1: printed without uncertainty'
   source:
     key: plummer2023icf
     citation: 'Plummer, James D.; Griffin, Peter B., Integrated Circuit Fabrication: Science and Technology, Cambridge University
@@ -3921,7 +4000,7 @@ records:
 - site: range_tables.py#TABLE_8_1_NM/arsenic/60
   quantity: 'ICF Table 8.1 arsenic, 60 keV: Rp, dRp'
   code_units: nm
-  status: second-hand
+  status: verified in print
   source:
     key: plummer2023icf
     locator: Table 8.1, 60 keV row, printed p.357
@@ -3935,12 +4014,17 @@ records:
       /0: '42.9'
       /1: '17.6'
     units: as code
-    transcribed_from: range_tables.py transcription (not re-read in R1)
-  uncertainty: *id001
+    transcribed_from: plummer2023icf PDF p.369 Table 8.1, page image read 2026-12-11 (150 dpi)
+  verified_by:
+    ref: plummer2023icf p369
+    method: page image read in the 2026-12-11 provenance round, all 15 rows x 8 columns
+  uncertainty:
+    status: not_stated
+    checked: 'plummer2023icf PDF p.369 Table 8.1: printed without uncertainty'
 - site: range_tables.py#TABLE_8_1_NM/arsenic/70
   quantity: 'ICF Table 8.1 arsenic, 70 keV: Rp, dRp'
   code_units: nm
-  status: second-hand
+  status: verified in print
   source:
     key: plummer2023icf
     locator: Table 8.1, 70 keV row, printed p.357
@@ -3954,12 +4038,17 @@ records:
       /0: '49.5'
       /1: '19.8'
     units: as code
-    transcribed_from: range_tables.py transcription (not re-read in R1)
-  uncertainty: *id001
+    transcribed_from: plummer2023icf PDF p.369 Table 8.1, page image read 2026-12-11 (150 dpi)
+  verified_by:
+    ref: plummer2023icf p369
+    method: page image read in the 2026-12-11 provenance round, all 15 rows x 8 columns
+  uncertainty:
+    status: not_stated
+    checked: 'plummer2023icf PDF p.369 Table 8.1: printed without uncertainty'
 - site: range_tables.py#TABLE_8_1_NM/arsenic/80
   quantity: 'ICF Table 8.1 arsenic, 80 keV: Rp, dRp'
   code_units: nm
-  status: second-hand
+  status: verified in print
   source:
     key: plummer2023icf
     locator: Table 8.1, 80 keV row, printed p.357
@@ -3973,12 +4062,17 @@ records:
       /0: '56.1'
       /1: '22.0'
     units: as code
-    transcribed_from: range_tables.py transcription (not re-read in R1)
-  uncertainty: *id001
+    transcribed_from: plummer2023icf PDF p.369 Table 8.1, page image read 2026-12-11 (150 dpi)
+  verified_by:
+    ref: plummer2023icf p369
+    method: page image read in the 2026-12-11 provenance round, all 15 rows x 8 columns
+  uncertainty:
+    status: not_stated
+    checked: 'plummer2023icf PDF p.369 Table 8.1: printed without uncertainty'
 - site: range_tables.py#TABLE_8_1_NM/arsenic/90
   quantity: 'ICF Table 8.1 arsenic, 90 keV: Rp, dRp'
   code_units: nm
-  status: second-hand
+  status: verified in print
   source:
     key: plummer2023icf
     locator: Table 8.1, 90 keV row, printed p.357
@@ -3992,15 +4086,22 @@ records:
       /0: '62.6'
       /1: '24.1'
     units: as code
-    transcribed_from: range_tables.py transcription (not re-read in R1)
-  uncertainty: *id001
+    transcribed_from: plummer2023icf PDF p.369 Table 8.1, page image read 2026-12-11 (150 dpi)
+  verified_by:
+    ref: plummer2023icf p369
+    method: page image read in the 2026-12-11 provenance round, all 15 rows x 8 columns
+  uncertainty:
+    status: not_stated
+    checked: 'plummer2023icf PDF p.369 Table 8.1: printed without uncertainty'
 - site: range_tables.py#TABLE_8_1_NM/arsenic/100
   quantity: 'ICF Table 8.1 arsenic, 100 keV: Rp, dRp'
   code_units: nm
   registry_cells:
     /0: imp.icf.t81.As.100keV.Rp
     /1: imp.icf.t81.As.100keV.dRp
-  uncertainty: *id001
+  uncertainty:
+    status: not_stated
+    checked: 'plummer2023icf PDF p.369 Table 8.1: printed without uncertainty'
   source:
     key: plummer2023icf
     citation: 'Plummer, James D.; Griffin, Peter B., Integrated Circuit Fabrication: Science and Technology, Cambridge University
@@ -4023,7 +4124,7 @@ records:
 - site: range_tables.py#TABLE_8_1_NM/arsenic/120
   quantity: 'ICF Table 8.1 arsenic, 120 keV: Rp, dRp'
   code_units: nm
-  status: second-hand
+  status: verified in print
   source:
     key: plummer2023icf
     locator: Table 8.1, 120 keV row, printed p.357
@@ -4037,15 +4138,22 @@ records:
       /0: '82.1'
       /1: '30.1'
     units: as code
-    transcribed_from: range_tables.py transcription (not re-read in R1)
-  uncertainty: *id001
+    transcribed_from: plummer2023icf PDF p.369 Table 8.1, page image read 2026-12-11 (150 dpi)
+  verified_by:
+    ref: plummer2023icf p369
+    method: page image read in the 2026-12-11 provenance round, all 15 rows x 8 columns
+  uncertainty:
+    status: not_stated
+    checked: 'plummer2023icf PDF p.369 Table 8.1: printed without uncertainty'
 - site: range_tables.py#TABLE_8_1_NM/arsenic/140
   quantity: 'ICF Table 8.1 arsenic, 140 keV: Rp, dRp'
   code_units: nm
   registry_cells:
     /0: imp.icf.t81.As.140keV.Rp
     /1: imp.icf.t81.As.140keV.dRp
-  uncertainty: *id001
+  uncertainty:
+    status: not_stated
+    checked: 'plummer2023icf PDF p.369 Table 8.1: printed without uncertainty'
   source:
     key: plummer2023icf
     citation: 'Plummer, James D.; Griffin, Peter B., Integrated Circuit Fabrication: Science and Technology, Cambridge University
@@ -4071,7 +4179,9 @@ records:
   registry_cells:
     /0: imp.icf.t81.As.160keV.Rp
     /1: imp.icf.t81.As.160keV.dRp
-  uncertainty: *id001
+  uncertainty:
+    status: not_stated
+    checked: 'plummer2023icf PDF p.369 Table 8.1: printed without uncertainty'
   source:
     key: plummer2023icf
     citation: 'Plummer, James D.; Griffin, Peter B., Integrated Circuit Fabrication: Science and Technology, Cambridge University
@@ -4094,7 +4204,7 @@ records:
 - site: range_tables.py#TABLE_8_1_NM/arsenic/180
   quantity: 'ICF Table 8.1 arsenic, 180 keV: Rp, dRp'
   code_units: nm
-  status: second-hand
+  status: verified in print
   source:
     key: plummer2023icf
     locator: Table 8.1, 180 keV row, printed p.357
@@ -4105,15 +4215,20 @@ records:
     isbn: 978-1-009-30358-3
   printed:
     cells:
-      /0: '120.0'
+      /0: '120'
       /1: '41.1'
     units: as code
-    transcribed_from: range_tables.py transcription (not re-read in R1)
-  uncertainty: *id001
+    transcribed_from: plummer2023icf PDF p.369 Table 8.1, page image read 2026-12-11 (150 dpi)
+  verified_by:
+    ref: plummer2023icf p369
+    method: page image read in the 2026-12-11 provenance round, all 15 rows x 8 columns
+  uncertainty:
+    status: not_stated
+    checked: 'plummer2023icf PDF p.369 Table 8.1: printed without uncertainty'
 - site: range_tables.py#TABLE_8_1_NM/arsenic/200
   quantity: 'ICF Table 8.1 arsenic, 200 keV: Rp, dRp'
   code_units: nm
-  status: second-hand
+  status: verified in print
   source:
     key: plummer2023icf
     locator: Table 8.1, 200 keV row, printed p.357
@@ -4124,15 +4239,20 @@ records:
     isbn: 978-1-009-30358-3
   printed:
     cells:
-      /0: '133.0'
+      /0: '133'
       /1: '44.6'
     units: as code
-    transcribed_from: range_tables.py transcription (not re-read in R1)
-  uncertainty: *id001
+    transcribed_from: plummer2023icf PDF p.369 Table 8.1, page image read 2026-12-11 (150 dpi)
+  verified_by:
+    ref: plummer2023icf p369
+    method: page image read in the 2026-12-11 provenance round, all 15 rows x 8 columns
+  uncertainty:
+    status: not_stated
+    checked: 'plummer2023icf PDF p.369 Table 8.1: printed without uncertainty'
 - site: range_tables.py#TABLE_8_1_NM/antimony/10
   quantity: 'ICF Table 8.1 antimony, 10 keV: Rp, dRp'
   code_units: nm
-  status: second-hand
+  status: verified in print
   source:
     key: plummer2023icf
     locator: Table 8.1, 10 keV row, printed p.357
@@ -4146,15 +4266,22 @@ records:
       /0: '12.1'
       /1: '5.8'
     units: as code
-    transcribed_from: range_tables.py transcription (not re-read in R1)
-  uncertainty: *id001
+    transcribed_from: plummer2023icf PDF p.369 Table 8.1, page image read 2026-12-11 (150 dpi)
+  verified_by:
+    ref: plummer2023icf p369
+    method: page image read in the 2026-12-11 provenance round, all 15 rows x 8 columns
+  uncertainty:
+    status: not_stated
+    checked: 'plummer2023icf PDF p.369 Table 8.1: printed without uncertainty'
 - site: range_tables.py#TABLE_8_1_NM/antimony/20
   quantity: 'ICF Table 8.1 antimony, 20 keV: Rp, dRp'
   code_units: nm
   registry_cells:
     /0: imp.icf.t81.Sb.20keV.Rp
     /1: imp.icf.t81.Sb.20keV.dRp
-  uncertainty: *id001
+  uncertainty:
+    status: not_stated
+    checked: 'plummer2023icf PDF p.369 Table 8.1: printed without uncertainty'
   source:
     key: plummer2023icf
     citation: 'Plummer, James D.; Griffin, Peter B., Integrated Circuit Fabrication: Science and Technology, Cambridge University
@@ -4177,7 +4304,7 @@ records:
 - site: range_tables.py#TABLE_8_1_NM/antimony/30
   quantity: 'ICF Table 8.1 antimony, 30 keV: Rp, dRp'
   code_units: nm
-  status: second-hand
+  status: verified in print
   source:
     key: plummer2023icf
     locator: Table 8.1, 30 keV row, printed p.357
@@ -4191,12 +4318,17 @@ records:
       /0: '30.6'
       /1: '13.3'
     units: as code
-    transcribed_from: range_tables.py transcription (not re-read in R1)
-  uncertainty: *id001
+    transcribed_from: plummer2023icf PDF p.369 Table 8.1, page image read 2026-12-11 (150 dpi)
+  verified_by:
+    ref: plummer2023icf p369
+    method: page image read in the 2026-12-11 provenance round, all 15 rows x 8 columns
+  uncertainty:
+    status: not_stated
+    checked: 'plummer2023icf PDF p.369 Table 8.1: printed without uncertainty'
 - site: range_tables.py#TABLE_8_1_NM/antimony/40
   quantity: 'ICF Table 8.1 antimony, 40 keV: Rp, dRp'
   code_units: nm
-  status: second-hand
+  status: verified in print
   source:
     key: plummer2023icf
     locator: Table 8.1, 40 keV row, printed p.357
@@ -4210,15 +4342,22 @@ records:
       /0: '38.5'
       /1: '16.2'
     units: as code
-    transcribed_from: range_tables.py transcription (not re-read in R1)
-  uncertainty: *id001
+    transcribed_from: plummer2023icf PDF p.369 Table 8.1, page image read 2026-12-11 (150 dpi)
+  verified_by:
+    ref: plummer2023icf p369
+    method: page image read in the 2026-12-11 provenance round, all 15 rows x 8 columns
+  uncertainty:
+    status: not_stated
+    checked: 'plummer2023icf PDF p.369 Table 8.1: printed without uncertainty'
 - site: range_tables.py#TABLE_8_1_NM/antimony/50
   quantity: 'ICF Table 8.1 antimony, 50 keV: Rp, dRp'
   code_units: nm
   registry_cells:
     /0: imp.icf.t81.Sb.50keV.Rp
     /1: imp.icf.t81.Sb.50keV.dRp
-  uncertainty: *id001
+  uncertainty:
+    status: not_stated
+    checked: 'plummer2023icf PDF p.369 Table 8.1: printed without uncertainty'
   source:
     key: plummer2023icf
     citation: 'Plummer, James D.; Griffin, Peter B., Integrated Circuit Fabrication: Science and Technology, Cambridge University
@@ -4241,7 +4380,7 @@ records:
 - site: range_tables.py#TABLE_8_1_NM/antimony/60
   quantity: 'ICF Table 8.1 antimony, 60 keV: Rp, dRp'
   code_units: nm
-  status: second-hand
+  status: verified in print
   source:
     key: plummer2023icf
     locator: Table 8.1, 60 keV row, printed p.357
@@ -4255,12 +4394,17 @@ records:
       /0: '52.8'
       /1: '20.9'
     units: as code
-    transcribed_from: range_tables.py transcription (not re-read in R1)
-  uncertainty: *id001
+    transcribed_from: plummer2023icf PDF p.369 Table 8.1, page image read 2026-12-11 (150 dpi)
+  verified_by:
+    ref: plummer2023icf p369
+    method: page image read in the 2026-12-11 provenance round, all 15 rows x 8 columns
+  uncertainty:
+    status: not_stated
+    checked: 'plummer2023icf PDF p.369 Table 8.1: printed without uncertainty'
 - site: range_tables.py#TABLE_8_1_NM/antimony/70
   quantity: 'ICF Table 8.1 antimony, 70 keV: Rp, dRp'
   code_units: nm
-  status: second-hand
+  status: verified in print
   source:
     key: plummer2023icf
     locator: Table 8.1, 70 keV row, printed p.357
@@ -4274,12 +4418,17 @@ records:
       /0: '59.4'
       /1: '22.9'
     units: as code
-    transcribed_from: range_tables.py transcription (not re-read in R1)
-  uncertainty: *id001
+    transcribed_from: plummer2023icf PDF p.369 Table 8.1, page image read 2026-12-11 (150 dpi)
+  verified_by:
+    ref: plummer2023icf p369
+    method: page image read in the 2026-12-11 provenance round, all 15 rows x 8 columns
+  uncertainty:
+    status: not_stated
+    checked: 'plummer2023icf PDF p.369 Table 8.1: printed without uncertainty'
 - site: range_tables.py#TABLE_8_1_NM/antimony/80
   quantity: 'ICF Table 8.1 antimony, 80 keV: Rp, dRp'
   code_units: nm
-  status: second-hand
+  status: verified in print
   source:
     key: plummer2023icf
     locator: Table 8.1, 80 keV row, printed p.357
@@ -4293,12 +4442,17 @@ records:
       /0: '65.6'
       /1: '24.8'
     units: as code
-    transcribed_from: range_tables.py transcription (not re-read in R1)
-  uncertainty: *id001
+    transcribed_from: plummer2023icf PDF p.369 Table 8.1, page image read 2026-12-11 (150 dpi)
+  verified_by:
+    ref: plummer2023icf p369
+    method: page image read in the 2026-12-11 provenance round, all 15 rows x 8 columns
+  uncertainty:
+    status: not_stated
+    checked: 'plummer2023icf PDF p.369 Table 8.1: printed without uncertainty'
 - site: range_tables.py#TABLE_8_1_NM/antimony/90
   quantity: 'ICF Table 8.1 antimony, 90 keV: Rp, dRp'
   code_units: nm
-  status: second-hand
+  status: verified in print
   source:
     key: plummer2023icf
     locator: Table 8.1, 90 keV row, printed p.357
@@ -4312,15 +4466,22 @@ records:
       /0: '71.6'
       /1: '26.5'
     units: as code
-    transcribed_from: range_tables.py transcription (not re-read in R1)
-  uncertainty: *id001
+    transcribed_from: plummer2023icf PDF p.369 Table 8.1, page image read 2026-12-11 (150 dpi)
+  verified_by:
+    ref: plummer2023icf p369
+    method: page image read in the 2026-12-11 provenance round, all 15 rows x 8 columns
+  uncertainty:
+    status: not_stated
+    checked: 'plummer2023icf PDF p.369 Table 8.1: printed without uncertainty'
 - site: range_tables.py#TABLE_8_1_NM/antimony/100
   quantity: 'ICF Table 8.1 antimony, 100 keV: Rp, dRp'
   code_units: nm
   registry_cells:
     /0: imp.icf.t81.Sb.100keV.Rp
     /1: imp.icf.t81.Sb.100keV.dRp
-  uncertainty: *id001
+  uncertainty:
+    status: not_stated
+    checked: 'plummer2023icf PDF p.369 Table 8.1: printed without uncertainty'
   source:
     key: plummer2023icf
     citation: 'Plummer, James D.; Griffin, Peter B., Integrated Circuit Fabrication: Science and Technology, Cambridge University
@@ -4343,7 +4504,7 @@ records:
 - site: range_tables.py#TABLE_8_1_NM/antimony/120
   quantity: 'ICF Table 8.1 antimony, 120 keV: Rp, dRp'
   code_units: nm
-  status: second-hand
+  status: verified in print
   source:
     key: plummer2023icf
     locator: Table 8.1, 120 keV row, printed p.357
@@ -4357,15 +4518,22 @@ records:
       /0: '88.3'
       /1: '30.9'
     units: as code
-    transcribed_from: range_tables.py transcription (not re-read in R1)
-  uncertainty: *id001
+    transcribed_from: plummer2023icf PDF p.369 Table 8.1, page image read 2026-12-11 (150 dpi)
+  verified_by:
+    ref: plummer2023icf p369
+    method: page image read in the 2026-12-11 provenance round, all 15 rows x 8 columns
+  uncertainty:
+    status: not_stated
+    checked: 'plummer2023icf PDF p.369 Table 8.1: printed without uncertainty'
 - site: range_tables.py#TABLE_8_1_NM/antimony/140
   quantity: 'ICF Table 8.1 antimony, 140 keV: Rp, dRp'
   code_units: nm
   registry_cells:
     /0: imp.icf.t81.Sb.140keV.Rp
     /1: imp.icf.t81.Sb.140keV.dRp
-  uncertainty: *id001
+  uncertainty:
+    status: not_stated
+    checked: 'plummer2023icf PDF p.369 Table 8.1: printed without uncertainty'
   source:
     key: plummer2023icf
     citation: 'Plummer, James D.; Griffin, Peter B., Integrated Circuit Fabrication: Science and Technology, Cambridge University
@@ -4391,7 +4559,9 @@ records:
   registry_cells:
     /0: imp.icf.t81.Sb.160keV.Rp
     /1: imp.icf.t81.Sb.160keV.dRp
-  uncertainty: *id001
+  uncertainty:
+    status: not_stated
+    checked: 'plummer2023icf PDF p.369 Table 8.1: printed without uncertainty'
   source:
     key: plummer2023icf
     citation: 'Plummer, James D.; Griffin, Peter B., Integrated Circuit Fabrication: Science and Technology, Cambridge University
@@ -4414,7 +4584,7 @@ records:
 - site: range_tables.py#TABLE_8_1_NM/antimony/180
   quantity: 'ICF Table 8.1 antimony, 180 keV: Rp, dRp'
   code_units: nm
-  status: second-hand
+  status: verified in print
   source:
     key: plummer2023icf
     locator: Table 8.1, 180 keV row, printed p.357
@@ -4425,15 +4595,20 @@ records:
     isbn: 978-1-009-30358-3
   printed:
     cells:
-      /0: '117.0'
+      /0: '117'
       /1: '37.8'
     units: as code
-    transcribed_from: range_tables.py transcription (not re-read in R1)
-  uncertainty: *id001
+    transcribed_from: plummer2023icf PDF p.369 Table 8.1, page image read 2026-12-11 (150 dpi)
+  verified_by:
+    ref: plummer2023icf p369
+    method: page image read in the 2026-12-11 provenance round, all 15 rows x 8 columns
+  uncertainty:
+    status: not_stated
+    checked: 'plummer2023icf PDF p.369 Table 8.1: printed without uncertainty'
 - site: range_tables.py#TABLE_8_1_NM/antimony/200
   quantity: 'ICF Table 8.1 antimony, 200 keV: Rp, dRp'
   code_units: nm
-  status: second-hand
+  status: verified in print
   source:
     key: plummer2023icf
     locator: Table 8.1, 200 keV row, printed p.357
@@ -4444,15 +4619,20 @@ records:
     isbn: 978-1-009-30358-3
   printed:
     cells:
-      /0: '126.0'
+      /0: '126'
       /1: '39.7'
     units: as code
-    transcribed_from: range_tables.py transcription (not re-read in R1)
-  uncertainty: *id001
+    transcribed_from: plummer2023icf PDF p.369 Table 8.1, page image read 2026-12-11 (150 dpi)
+  verified_by:
+    ref: plummer2023icf p369
+    method: page image read in the 2026-12-11 provenance round, all 15 rows x 8 columns
+  uncertainty:
+    status: not_stated
+    checked: 'plummer2023icf PDF p.369 Table 8.1: printed without uncertainty'
 - site: range_tables.py#TABLE_8_1_NM/boron/10
   quantity: 'ICF Table 8.1 boron, 10 keV: Rp, dRp'
   code_units: nm
-  status: second-hand
+  status: verified in print
   source:
     key: plummer2023icf
     locator: Table 8.1, 10 keV row, printed p.357
@@ -4466,15 +4646,22 @@ records:
       /0: '47.3'
       /1: '24.9'
     units: as code
-    transcribed_from: range_tables.py transcription (not re-read in R1)
-  uncertainty: *id001
+    transcribed_from: plummer2023icf PDF p.369 Table 8.1, page image read 2026-12-11 (150 dpi)
+  verified_by:
+    ref: plummer2023icf p369
+    method: page image read in the 2026-12-11 provenance round, all 15 rows x 8 columns
+  uncertainty:
+    status: not_stated
+    checked: 'plummer2023icf PDF p.369 Table 8.1: printed without uncertainty'
 - site: range_tables.py#TABLE_8_1_NM/boron/20
   quantity: 'ICF Table 8.1 boron, 20 keV: Rp, dRp'
   code_units: nm
   registry_cells:
     /0: imp.icf.t81.B.20keV.Rp
     /1: imp.icf.t81.B.20keV.dRp
-  uncertainty: *id001
+  uncertainty:
+    status: not_stated
+    checked: 'plummer2023icf PDF p.369 Table 8.1: printed without uncertainty'
   source:
     key: plummer2023icf
     citation: 'Plummer, James D.; Griffin, Peter B., Integrated Circuit Fabrication: Science and Technology, Cambridge University
@@ -4497,7 +4684,7 @@ records:
 - site: range_tables.py#TABLE_8_1_NM/boron/30
   quantity: 'ICF Table 8.1 boron, 30 keV: Rp, dRp'
   code_units: nm
-  status: second-hand
+  status: verified in print
   source:
     key: plummer2023icf
     locator: Table 8.1, 30 keV row, printed p.357
@@ -4508,15 +4695,20 @@ records:
     isbn: 978-1-009-30358-3
   printed:
     cells:
-      /0: '114.0'
+      /0: '114'
       /1: '48.3'
     units: as code
-    transcribed_from: range_tables.py transcription (not re-read in R1)
-  uncertainty: *id001
+    transcribed_from: plummer2023icf PDF p.369 Table 8.1, page image read 2026-12-11 (150 dpi)
+  verified_by:
+    ref: plummer2023icf p369
+    method: page image read in the 2026-12-11 provenance round, all 15 rows x 8 columns
+  uncertainty:
+    status: not_stated
+    checked: 'plummer2023icf PDF p.369 Table 8.1: printed without uncertainty'
 - site: range_tables.py#TABLE_8_1_NM/boron/40
   quantity: 'ICF Table 8.1 boron, 40 keV: Rp, dRp'
   code_units: nm
-  status: second-hand
+  status: verified in print
   source:
     key: plummer2023icf
     locator: Table 8.1, 40 keV row, printed p.357
@@ -4527,18 +4719,25 @@ records:
     isbn: 978-1-009-30358-3
   printed:
     cells:
-      /0: '143.0'
+      /0: '143'
       /1: '56.2'
     units: as code
-    transcribed_from: range_tables.py transcription (not re-read in R1)
-  uncertainty: *id001
+    transcribed_from: plummer2023icf PDF p.369 Table 8.1, page image read 2026-12-11 (150 dpi)
+  verified_by:
+    ref: plummer2023icf p369
+    method: page image read in the 2026-12-11 provenance round, all 15 rows x 8 columns
+  uncertainty:
+    status: not_stated
+    checked: 'plummer2023icf PDF p.369 Table 8.1: printed without uncertainty'
 - site: range_tables.py#TABLE_8_1_NM/boron/50
   quantity: 'ICF Table 8.1 boron, 50 keV: Rp, dRp'
   code_units: nm
   registry_cells:
     /0: imp.icf.t81.B.50keV.Rp
     /1: imp.icf.t81.B.50keV.dRp
-  uncertainty: *id001
+  uncertainty:
+    status: not_stated
+    checked: 'plummer2023icf PDF p.369 Table 8.1: printed without uncertainty'
   source:
     key: plummer2023icf
     citation: 'Plummer, James D.; Griffin, Peter B., Integrated Circuit Fabrication: Science and Technology, Cambridge University
@@ -4561,7 +4760,7 @@ records:
 - site: range_tables.py#TABLE_8_1_NM/boron/60
   quantity: 'ICF Table 8.1 boron, 60 keV: Rp, dRp'
   code_units: nm
-  status: second-hand
+  status: verified in print
   source:
     key: plummer2023icf
     locator: Table 8.1, 60 keV row, printed p.357
@@ -4572,15 +4771,20 @@ records:
     isbn: 978-1-009-30358-3
   printed:
     cells:
-      /0: '198.0'
+      /0: '198'
       /1: '68.5'
     units: as code
-    transcribed_from: range_tables.py transcription (not re-read in R1)
-  uncertainty: *id001
+    transcribed_from: plummer2023icf PDF p.369 Table 8.1, page image read 2026-12-11 (150 dpi)
+  verified_by:
+    ref: plummer2023icf p369
+    method: page image read in the 2026-12-11 provenance round, all 15 rows x 8 columns
+  uncertainty:
+    status: not_stated
+    checked: 'plummer2023icf PDF p.369 Table 8.1: printed without uncertainty'
 - site: range_tables.py#TABLE_8_1_NM/boron/70
   quantity: 'ICF Table 8.1 boron, 70 keV: Rp, dRp'
   code_units: nm
-  status: second-hand
+  status: verified in print
   source:
     key: plummer2023icf
     locator: Table 8.1, 70 keV row, printed p.357
@@ -4591,15 +4795,20 @@ records:
     isbn: 978-1-009-30358-3
   printed:
     cells:
-      /0: '223.0'
+      /0: '223'
       /1: '73.6'
     units: as code
-    transcribed_from: range_tables.py transcription (not re-read in R1)
-  uncertainty: *id001
+    transcribed_from: plummer2023icf PDF p.369 Table 8.1, page image read 2026-12-11 (150 dpi)
+  verified_by:
+    ref: plummer2023icf p369
+    method: page image read in the 2026-12-11 provenance round, all 15 rows x 8 columns
+  uncertainty:
+    status: not_stated
+    checked: 'plummer2023icf PDF p.369 Table 8.1: printed without uncertainty'
 - site: range_tables.py#TABLE_8_1_NM/boron/80
   quantity: 'ICF Table 8.1 boron, 80 keV: Rp, dRp'
   code_units: nm
-  status: second-hand
+  status: verified in print
   source:
     key: plummer2023icf
     locator: Table 8.1, 80 keV row, printed p.357
@@ -4610,15 +4819,20 @@ records:
     isbn: 978-1-009-30358-3
   printed:
     cells:
-      /0: '248.0'
+      /0: '248'
       /1: '78.0'
     units: as code
-    transcribed_from: range_tables.py transcription (not re-read in R1)
-  uncertainty: *id001
+    transcribed_from: plummer2023icf PDF p.369 Table 8.1, page image read 2026-12-11 (150 dpi)
+  verified_by:
+    ref: plummer2023icf p369
+    method: page image read in the 2026-12-11 provenance round, all 15 rows x 8 columns
+  uncertainty:
+    status: not_stated
+    checked: 'plummer2023icf PDF p.369 Table 8.1: printed without uncertainty'
 - site: range_tables.py#TABLE_8_1_NM/boron/90
   quantity: 'ICF Table 8.1 boron, 90 keV: Rp, dRp'
   code_units: nm
-  status: second-hand
+  status: verified in print
   source:
     key: plummer2023icf
     locator: Table 8.1, 90 keV row, printed p.357
@@ -4629,18 +4843,25 @@ records:
     isbn: 978-1-009-30358-3
   printed:
     cells:
-      /0: '272.0'
+      /0: '272'
       /1: '82.1'
     units: as code
-    transcribed_from: range_tables.py transcription (not re-read in R1)
-  uncertainty: *id001
+    transcribed_from: plummer2023icf PDF p.369 Table 8.1, page image read 2026-12-11 (150 dpi)
+  verified_by:
+    ref: plummer2023icf p369
+    method: page image read in the 2026-12-11 provenance round, all 15 rows x 8 columns
+  uncertainty:
+    status: not_stated
+    checked: 'plummer2023icf PDF p.369 Table 8.1: printed without uncertainty'
 - site: range_tables.py#TABLE_8_1_NM/boron/100
   quantity: 'ICF Table 8.1 boron, 100 keV: Rp, dRp'
   code_units: nm
   registry_cells:
     /0: imp.icf.t81.B.100keV.Rp
     /1: imp.icf.t81.B.100keV.dRp
-  uncertainty: *id001
+  uncertainty:
+    status: not_stated
+    checked: 'plummer2023icf PDF p.369 Table 8.1: printed without uncertainty'
   source:
     key: plummer2023icf
     citation: 'Plummer, James D.; Griffin, Peter B., Integrated Circuit Fabrication: Science and Technology, Cambridge University
@@ -4663,7 +4884,7 @@ records:
 - site: range_tables.py#TABLE_8_1_NM/boron/120
   quantity: 'ICF Table 8.1 boron, 120 keV: Rp, dRp'
   code_units: nm
-  status: second-hand
+  status: verified in print
   source:
     key: plummer2023icf
     locator: Table 8.1, 120 keV row, printed p.357
@@ -4674,18 +4895,25 @@ records:
     isbn: 978-1-009-30358-3
   printed:
     cells:
-      /0: '341.0'
+      /0: '341'
       /1: '92.2'
     units: as code
-    transcribed_from: range_tables.py transcription (not re-read in R1)
-  uncertainty: *id001
+    transcribed_from: plummer2023icf PDF p.369 Table 8.1, page image read 2026-12-11 (150 dpi)
+  verified_by:
+    ref: plummer2023icf p369
+    method: page image read in the 2026-12-11 provenance round, all 15 rows x 8 columns
+  uncertainty:
+    status: not_stated
+    checked: 'plummer2023icf PDF p.369 Table 8.1: printed without uncertainty'
 - site: range_tables.py#TABLE_8_1_NM/boron/140
   quantity: 'ICF Table 8.1 boron, 140 keV: Rp, dRp'
   code_units: nm
   registry_cells:
     /0: imp.icf.t81.B.140keV.Rp
     /1: imp.icf.t81.B.140keV.dRp
-  uncertainty: *id001
+  uncertainty:
+    status: not_stated
+    checked: 'plummer2023icf PDF p.369 Table 8.1: printed without uncertainty'
   source:
     key: plummer2023icf
     citation: 'Plummer, James D.; Griffin, Peter B., Integrated Circuit Fabrication: Science and Technology, Cambridge University
@@ -4711,7 +4939,9 @@ records:
   registry_cells:
     /0: imp.icf.t81.B.160keV.Rp
     /1: imp.icf.t81.B.160keV.dRp
-  uncertainty: *id001
+  uncertainty:
+    status: not_stated
+    checked: 'plummer2023icf PDF p.369 Table 8.1: printed without uncertainty'
   source:
     key: plummer2023icf
     citation: 'Plummer, James D.; Griffin, Peter B., Integrated Circuit Fabrication: Science and Technology, Cambridge University
@@ -4734,7 +4964,7 @@ records:
 - site: range_tables.py#TABLE_8_1_NM/boron/180
   quantity: 'ICF Table 8.1 boron, 180 keV: Rp, dRp'
   code_units: nm
-  status: second-hand
+  status: verified in print
   source:
     key: plummer2023icf
     locator: Table 8.1, 180 keV row, printed p.357
@@ -4745,15 +4975,20 @@ records:
     isbn: 978-1-009-30358-3
   printed:
     cells:
-      /0: '469.0'
-      /1: '107.0'
+      /0: '469'
+      /1: '107'
     units: as code
-    transcribed_from: range_tables.py transcription (not re-read in R1)
-  uncertainty: *id001
+    transcribed_from: plummer2023icf PDF p.369 Table 8.1, page image read 2026-12-11 (150 dpi)
+  verified_by:
+    ref: plummer2023icf p369
+    method: page image read in the 2026-12-11 provenance round, all 15 rows x 8 columns
+  uncertainty:
+    status: not_stated
+    checked: 'plummer2023icf PDF p.369 Table 8.1: printed without uncertainty'
 - site: range_tables.py#TABLE_8_1_NM/boron/200
   quantity: 'ICF Table 8.1 boron, 200 keV: Rp, dRp'
   code_units: nm
-  status: second-hand
+  status: verified in print
   source:
     key: plummer2023icf
     locator: Table 8.1, 200 keV row, printed p.357
@@ -4764,11 +4999,16 @@ records:
     isbn: 978-1-009-30358-3
   printed:
     cells:
-      /0: '509.0'
-      /1: '110.0'
+      /0: '509'
+      /1: '110'
     units: as code
-    transcribed_from: range_tables.py transcription (not re-read in R1)
-  uncertainty: *id001
+    transcribed_from: plummer2023icf PDF p.369 Table 8.1, page image read 2026-12-11 (150 dpi)
+  verified_by:
+    ref: plummer2023icf p369
+    method: page image read in the 2026-12-11 provenance round, all 15 rows x 8 columns
+  uncertainty:
+    status: not_stated
+    checked: 'plummer2023icf PDF p.369 Table 8.1: printed without uncertainty'
 - site: range_tables.py#ASHWORTH_ANCHORS/arsenic,100.0,0
   quantity: Ashworth Fig. 3 fitted Pearson moments
   code_units:
@@ -6406,3 +6646,41 @@ records:
     from: um
     to: cm
   uncertainty: *id002
+- site: range_tables.py#SRIM_SR_NM
+  quantity: SRIM stopping/range tables, projected range (col 0) and longitudinal straggle (col 1), B, P, As in Si, 10-200 keV
+  code_units:
+    /*/*/0: nm
+    /*/*/1: nm
+  status: unverified
+  source:
+    key: ziegler2008_srim_book
+    citation: 'Ziegler, James F.; Biersack, Jochen P.; Ziegler, Matthias D., SRIM: The Stopping and Range of Ions in Matter, SRIM
+      Co. (2008)'
+    locator: 'local SRIM-2013 run by the maintainer, entered in the first commit f55cbeb (2026-08-03); conditions in range_tables.py
+      section 2c; the raw output file is not archived in any repository, so no page or file to check against'
+  notes: diagnostic only (feeds no profile; test 12). To verify, archive the SR module output (or re-run SRIM-2013 SR for B, P,
+    As in Si) and compare digits after the A -> nm conversion.
+  uncertainty:
+    status: not_read
+- site: range_tables.py#TRIM_RUNS
+  quantity: local TRIM Monte Carlo runs, Rp, dRp, skewness, kurtosis, vacancies per ion, backscattered fraction, ion count
+  code_units:
+    /*/Rp_um: um
+    /*/dRp_um: um
+    /*/gamma: '1'
+    /*/beta: '1'
+    /*/vacancies_per_ion: '1'
+    /*/backscattered_fraction: '1'
+    /*/ions: '1'
+  status: unverified
+  source:
+    key: ziegler2008_srim_book
+    citation: 'Ziegler, James F.; Biersack, Jochen P.; Ziegler, Matthias D., SRIM: The Stopping and Range of Ions in Matter, SRIM
+      Co. (2008)'
+    locator: 'local TRIM runs by the maintainer, entered in the first commit f55cbeb (2026-08-03); conditions (code version, ions,
+      layer, density 2.321 g/cm3, Ed 15 eV, Kinchin-Pease) in range_tables.py section 2d; raw output files not archived, so no
+      page or file to check against'
+  notes: '`ions` is a run setting, not a result. Counting uncertainty of Rp is about dRp/sqrt(ions) (PROVENANCE.md row on the As
+    2 keV run); not yet computed per entry. To verify, archive the TRIM output files (RANGE.txt, VACANCY.txt, TDATA.txt) and compare.'
+  uncertainty:
+    status: not_read
