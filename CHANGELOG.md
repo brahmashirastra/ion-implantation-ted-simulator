@@ -5,6 +5,7 @@ All notable changes to this project, in the [Keep a Changelog](https://keepachan
 ## [Unreleased]
 
 ### Changed
+- Provenance: Caughey-Thomas Table II and the 1e20 bound, Ashworth Fig. 4 and 6 fitted moments, Morin-Maita ni (Green eq 21), the Haddara anneal range, Stolk's 3.57 eV and ICF's critical energy density read on their pages; none differed. Ashworth Fig. 3 beta and Fig. 5 moments sit on a caption line the library scan clips, so they stay unverified. Unverified 25 -> 15.
 - Hobler 1987 Tables 1, 2 and 5 and the 10-300 keV range read on the page images (PDF p.4, 5, 8), a second reader after tcad-plan's transcription; phosphorus Table 1 a3 corrected 0.000826 -> 0.000828 (2e-6 um). D-42.
 - Provenance: nine single values read on their pages (ICF eq 7.50 segregation, boron solubility at 950 C, displacement energy, plane spacing, d_I = 51 exp(-1.8/kT), Table 8.1 lowest energy; Gibbons As and P nuclear stopping at 100 keV); none differed. The silicon-consumed fraction is now the oxidation repo's own calculation (2.2e22/5.0e22 = 0.44), still disputed on purpose (C-51). Unverified 39 -> 29, incomplete 26 -> 19.
 - Gibbons SiO2 range tables (B, P, As, Sb, 10 to 200 keV) read on the sheet images (PDF p.57, 39, 59, 61): nine misread digits corrected, two of them above 1 % (P at 10 keV, Rp +4.9 % and dRp +9 %; B at 10 keV, Rp +2.8 %). Unverified 43 -> 39. D-41.

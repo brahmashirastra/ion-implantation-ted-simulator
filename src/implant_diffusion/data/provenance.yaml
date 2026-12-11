@@ -501,7 +501,7 @@ records:
 - site: diffusivity.py#HADDARA2000_BORON_RANGE_C
   quantity: haddara2000 boron temperature range
   code_units: degC
-  status: second-hand
+  status: verified in print
   source:
     key: haddara2000
     locator: anneals at 850, 900, 1000 C, printed p.1977; use as a validity range is Vol I ch03 (second-hand)
@@ -513,42 +513,61 @@ records:
       /0: '850.0'
       /1: '1000.0'
     units: as code
-    transcribed_from: diffusivity.py; PROVENANCE.md ledger (page read 2026-12-02, not in R1)
-  uncertainty: *id001
+    transcribed_from: haddara2000 PDF p.3, page image read 2026-12-11
+  uncertainty:
+    status: not_stated
+    checked: 'haddara2000 PDF p.3: anneal temperatures, no uncertainty printed'
+  verified_by:
+    ref: haddara2000 p3
+    method: page image read in the 2026-12-11 provenance round
 - site: diffusivity.py#NI_MORIN_MAITA/0
   quantity: ni(T) prefactor NI.0 (Morin and Maita constants)
   code_units: cm**-3/K**1.5
   registry: mat.ni.MM.pre
-  uncertainty: *id001
+  uncertainty:
+    status: not_stated
+    checked: 'green1990 PDF p.6: eq 21 printed without uncertainty (fit below 700 K)'
   source:
-    locator: implant repo diffusivity.py NI_MORIN_MAITA; VERIFY_REPORT row 24
+    locator: Green 1990 eq 21, ni = 3.87e16 T^3/2 exp(-0.605q/kT) cm^-3, below 700 K (ref 37 fit; printed p.2949)
+    key: green1990
+    citation: Green, Martin A., "Intrinsic concentration, effective densities of states, and effective mass in silicon", Journal
+      of Applied Physics 67, 2944-2954 (1990)
+    doi: 10.1063/1.345414
+    page_pdf: 6
   printed:
     units: cm^-3 K^-1.5
     text: 3.87e16
     transcribed_from: tcad-plan constants.csv value column (digits as printed)
-  status: second-hand
+  status: verified in print
   verified_by:
-    ref: VR#24
+    ref: VP1211
     method: page image, tcad-plan vol1/VERIFY_REPORT.md row or constants/verify_pass_*.md pass (registry row mat.ni.MM.pre)
 - site: diffusivity.py#NI_MORIN_MAITA/1
   quantity: ni(T) activation NI.E (Morin and Maita constants)
   code_units: eV
   registry: mat.ni.MM.Ea
-  uncertainty: *id001
+  uncertainty:
+    status: not_stated
+    checked: 'green1990 PDF p.6: eq 21 printed without uncertainty (fit below 700 K)'
   source:
-    locator: VERIFY_REPORT row 24
+    locator: Green 1990 eq 21 (see mat.ni.MM.pre)
+    key: green1990
+    citation: Green, Martin A., "Intrinsic concentration, effective densities of states, and effective mass in silicon", Journal
+      of Applied Physics 67, 2944-2954 (1990)
+    doi: 10.1063/1.345414
+    page_pdf: 6
   printed:
     units: eV
     text: '0.605'
     transcribed_from: tcad-plan constants.csv value column (digits as printed)
-  status: second-hand
+  status: verified in print
   verified_by:
-    ref: VR#24
+    ref: VP1211
     method: page image, tcad-plan vol1/VERIFY_REPORT.md row or constants/verify_pass_*.md pass (registry row mat.ni.MM.Ea)
 - site: diffusivity.py#NI_MORIN_MAITA/2
   quantity: ni(T) power of T, NI.POW
   code_units: '1'
-  status: second-hand
+  status: verified in print
   source:
     key: green1990
     locator: eq 21, ni = 3.87e16 T^1.5 exp(-0.605/kT) (Morin and Maita fit as Green prints it)
@@ -559,8 +578,13 @@ records:
   printed:
     text: '1.5'
     units: as code
-    transcribed_from: R2 report values table row green1990.ni.MM (page viewed by the R2 thread, not in R1)
-  uncertainty: *id001
+    transcribed_from: green1990 PDF p.6, page image read 2026-12-11
+  uncertainty:
+    status: not_stated
+    checked: 'green1990 PDF p.6: eq 21 printed without uncertainty (fit below 700 K)'
+  verified_by:
+    ref: green1990 p6
+    method: page image read in the 2026-12-11 provenance round
 - site: ted.py#E_B_EV
   quantity: binding energy of I to a {311} cluster
   code_units: eV
@@ -931,7 +955,7 @@ records:
 - site: ted.py#STOLK1997_E_EVAP_EV
   quantity: Stolk E_evap = E_b + E_m
   code_units: eV
-  status: second-hand
+  status: verified in print
   source:
     key: stolk1997
     locator: eq 16, journal p.6047
@@ -943,8 +967,13 @@ records:
   printed:
     text: '3.57'
     units: as code
-    transcribed_from: ted.py; PROVENANCE.md ledger (page read in milestone I7, not in R1)
-  uncertainty: *id001
+    transcribed_from: stolk1997 PDF p.18, page image read 2026-12-11
+  uncertainty:
+    status: not_stated
+    checked: 'stolk1997 PDF p.18: "taken to be 3.57 eV", no uncertainty printed'
+  verified_by:
+    ref: stolk1997 p18
+    method: page image read in the 2026-12-11 provenance round
 - site: ted.py#STOLK1997_DISSOLUTION_EV
   quantity: Stolk {311} dissolution activation (not a duration energy)
   code_units: eV
@@ -5595,7 +5624,7 @@ records:
   status: second-hand
   source:
     key: ashworth1990
-    locator: Fig. 3 caption, fitted-Pearson moments
+    locator: Fig. 3 caption, moments of the fitted Pearson (Type I), PDF p.5
     page_pdf: 5
     citation: 'Ashworth, D. G.; Oven, R.; Mundin, B., "Representation of Ion Implantation Profiles by Pearson Frequency Distribution
       Curves", Journal of Physics D: Applied Physics 23, 870-876 (1990)'
@@ -5609,6 +5638,9 @@ records:
     units: as code
     transcribed_from: range_tables.py transcription; PROVENANCE.md ledger (not re-read in R1)
   uncertainty: *id001
+  notes: '2026-12-11: Rp 6.964e-2 um, sigma_p 2.562e-2 um and gamma 4.325e-1 read on the page image and match; beta (3.231)
+    is on the last caption line, which the library scan clips, so it cannot be read in this copy. Needs a clean copy of the
+    page.'
 - site: range_tables.py#ASHWORTH_ANCHORS/arsenic,100.0,45
   quantity: Ashworth Fig. 4 fitted Pearson moments
   code_units:
@@ -5616,10 +5648,11 @@ records:
     /dRp_um: um
     /gamma: '1'
     /beta: '1'
-  status: second-hand
+  status: verified in print
   source:
     key: ashworth1990
-    locator: Fig. 4 caption, fitted-Pearson moments (page not recorded)
+    page_pdf: 6
+    locator: Fig. 4 caption, moments of the fitted Pearson (Type IV)
     citation: 'Ashworth, D. G.; Oven, R.; Mundin, B., "Representation of Ion Implantation Profiles by Pearson Frequency Distribution
       Curves", Journal of Physics D: Applied Physics 23, 870-876 (1990)'
     doi: 10.1088/0022-3727/23/7/018
@@ -5630,8 +5663,13 @@ records:
       /gamma: '0.2649'
       /beta: '3.225'
     units: as code
-    transcribed_from: range_tables.py transcription; PROVENANCE.md ledger (not re-read in R1)
-  uncertainty: *id001
+    transcribed_from: ashworth1990 PDF p.6, page image read 2026-12-11
+  uncertainty:
+    status: not_stated
+    checked: 'ashworth1990 PDF p.6: fitted moments printed without uncertainty'
+  verified_by:
+    ref: ashworth1990 p6
+    method: page image read in the 2026-12-11 provenance round
 - site: range_tables.py#ASHWORTH_ANCHORS/boron,40.0,0
   quantity: Ashworth Fig. 5 fitted Pearson moments
   code_units:
@@ -5642,10 +5680,11 @@ records:
   status: second-hand
   source:
     key: ashworth1990
-    locator: Fig. 5 caption, fitted-Pearson moments (page not recorded)
+    locator: Fig. 5 caption, moments of the fitted Pearson (Type VI), last line of PDF p.6
     citation: 'Ashworth, D. G.; Oven, R.; Mundin, B., "Representation of Ion Implantation Profiles by Pearson Frequency Distribution
       Curves", Journal of Physics D: Applied Physics 23, 870-876 (1990)'
     doi: 10.1088/0022-3727/23/7/018
+    page_pdf: 6
   printed:
     cells:
       /Rp_um: '0.1274'
@@ -5655,6 +5694,9 @@ records:
     units: as code
     transcribed_from: range_tables.py transcription; PROVENANCE.md ledger (not re-read in R1)
   uncertainty: *id001
+  notes: '2026-12-11: the library scan clips the last caption line on PDF p.6, so the fitted Type VI moments cannot be read
+    in this copy (the initial-guess moments above them read 1.290e-1, 4.373e-2, -3.723e-1, 2.830). Needs a clean copy of the
+    page.'
 - site: range_tables.py#ASHWORTH_ANCHORS/boron,40.0,45
   quantity: Ashworth Fig. 6 fitted Pearson moments
   code_units:
@@ -5662,10 +5704,11 @@ records:
     /dRp_um: um
     /gamma: '1'
     /beta: '1'
-  status: second-hand
+  status: verified in print
   source:
     key: ashworth1990
-    locator: Fig. 6 caption, fitted-Pearson moments (page not recorded)
+    page_pdf: 7
+    locator: Fig. 6 caption, moments of the fitted Pearson (Type IV)
     citation: 'Ashworth, D. G.; Oven, R.; Mundin, B., "Representation of Ion Implantation Profiles by Pearson Frequency Distribution
       Curves", Journal of Physics D: Applied Physics 23, 870-876 (1990)'
     doi: 10.1088/0022-3727/23/7/018
@@ -5676,8 +5719,13 @@ records:
       /gamma: '-0.8517'
       /beta: '4.56'
     units: as code
-    transcribed_from: range_tables.py transcription; PROVENANCE.md ledger (not re-read in R1)
-  uncertainty: *id001
+    transcribed_from: ashworth1990 PDF p.7, page image read 2026-12-11
+  uncertainty:
+    status: not_stated
+    checked: 'ashworth1990 PDF p.7: fitted moments printed without uncertainty'
+  verified_by:
+    ref: ashworth1990 p7
+    method: page image read in the 2026-12-11 provenance round
 - site: range_tables.py#GIBBONS_SIO2/boron
   quantity: 'Gibbons boron in SiO2: Rp, dRp (um)'
   code_units: um
@@ -6109,7 +6157,7 @@ records:
 - site: damage.py#E_CR_EV_CM3
   quantity: critical deposited energy density for amorphization (eq 8.34)
   code_units: eV/cm**3
-  status: second-hand
+  status: verified in print
   source:
     key: plummer2023icf
     locator: eq 8.34 and worked example, PDF pp. 397-398 per the A2 audit (ref [8.26])
@@ -6121,8 +6169,13 @@ records:
   printed:
     text: 5e+23
     units: as code
-    transcribed_from: damage.py; A2 audit checked the page
-  uncertainty: *id001
+    transcribed_from: plummer2023icf PDF p.397, page image read 2026-12-11
+  uncertainty:
+    status: not_stated
+    checked: 'plummer2023icf PDF p.397: "on the order of" 5x10^23 eV/cm3, no uncertainty printed'
+  verified_by:
+    ref: plummer2023icf p397
+    method: page image read in the 2026-12-11 provenance round
 - site: damage.py#NSN_AS_100KEV_FIG_8_19
   quantity: As 100 keV nuclear stopping, ICF Fig. 8.19 reading
   code_units: keV/um
@@ -6300,28 +6353,35 @@ records:
 - site: electrical.py#CT_VALID_MAX_CM3
   quantity: Caughey-Thomas stated 10 percent validity bound
   code_units: cm**-3
-  status: second-hand
+  status: verified in print
   source:
     key: caughey1967
-    locator: text on the fit's accuracy (page not recorded)
+    page_pdf: 1
+    locator: 'text under eq 1: "discrepancies are less than 10 percent up to 10^20 atoms per cubic centimeter", printed p.2192'
     citation: Caughey, D. M.; Thomas, R. E., "Carrier Mobilities in Silicon Empirically Related to Doping and Field", Proceedings
       of the IEEE 55, 2192-2193 (1967)
     doi: 10.1109/PROC.1967.6123
   printed:
     text: 1e+20
     units: as code
-    transcribed_from: electrical.py (second-hand)
-  uncertainty: *id001
+    transcribed_from: caughey1967 PDF p.1, page image read 2026-12-11
+  uncertainty:
+    status: not_stated
+    checked: 'caughey1967 PDF p.1: the bound is itself the stated accuracy (10 percent); no uncertainty on the 1e20 limit'
+  verified_by:
+    ref: caughey1967 p1
+    method: page image read in the 2026-12-11 provenance round
 - site: electrical.py#CT_FIELD
   quantity: Caughey-Thomas eq 2 / Table II field dependence (v_m, E_c, beta)
   code_units:
     /*/0: cm/s
     /*/1: V/cm
     /*/2: '1'
-  status: second-hand
+  status: verified in print
   source:
     key: caughey1967
-    locator: eq 2 and Table II (page not recorded)
+    page_pdf: 2
+    locator: Table II (v_m cm/s, E_c V/cm, beta for holes and electrons), printed p.2193
     citation: Caughey, D. M.; Thomas, R. E., "Carrier Mobilities in Silicon Empirically Related to Doping and Field", Proceedings
       of the IEEE 55, 2192-2193 (1967)
     doi: 10.1109/PROC.1967.6123
@@ -6334,8 +6394,14 @@ records:
       /p/1: '19500.0'
       /p/2: '1.0'
     units: as code
-    transcribed_from: electrical.py (second-hand)
-  uncertainty: *id001
+    transcribed_from: caughey1967 PDF p.2, page image read 2026-12-11
+  uncertainty:
+    status: not_stated
+    checked: 'caughey1967 PDF p.2: Table II printed without uncertainty; the text says the curves lie within the 5 percent
+      experimental accuracy'
+  verified_by:
+    ref: caughey1967 p2
+    method: page image read in the 2026-12-11 provenance round
 - site: electrical.py#MASETTI_1983/@lit0
   quantity: Masetti 1983 Table I elec_As mu0
   code_units: cm**2/(V*s)
