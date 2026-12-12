@@ -6695,13 +6695,6 @@ records:
   uncertainty:
     status: design choice
   notes: numerics; checked against scipy quad of the same equations within 1e-6 relative (tests/test_ted_ramp.py)
-- site: clusters.py#ClusterOptions.n_steps
-  quantity: time steps of the opt-in cluster integration (numerical)
-  code_units: '1'
-  status: design choice
-  decision: D-44
-  uncertainty:
-    status: design choice
 - site: ted.py#COWERN1999_DIC_ENERGY_EV
   quantity: activation energy Q of the fitted interstitial transport product D_I C_I* (opt-in cowern1999 set)
   code_units: eV
