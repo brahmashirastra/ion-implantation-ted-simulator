@@ -329,3 +329,17 @@ Context: referee audit 2026-12-12, findings 6 and 7, plus two text rows it found
 Chosen: `build_profile` refuses every Pearson type below the Ashworth eq 10 bell-shape floor, not only type II, as README and the live panel's docstring already said (a type I at gamma -1, beta 2.2 had returned Rp 0.946 for 1.0; no shipped path reaches the floor). `furukawa1972` boron uses Table I(a)'s B* row, 857 A at 100 keV (Eisen electronic stopping; Furukawa's footnote says it fits the measured boron range; page image read 2026-12-12), Track default item 4; the LSS row, 1267 A, is kept labelled and unused. Boron lateral sigma from this source falls 32 % (it was 48 % high; now 0.7 % from Gibbons dR_perp/sqrt(2) = 851 A). README's TRIM row says B 0.5-5 keV, P and As 1-10 keV (it said 0.5-100 keV). docs/models.md no longer says solubility is "not currently binding": the Hofker comparison runs to 1e15 cm-2, a third of the boron solubility dose at 30 keV.
 Decided by: the assistant on the Track default; the maintainer decides.
 Register: C-13, C-41 (tcad-plan; new registry row imp.furukawa.dX.Bstar.100keV).
+
+## D-49 implant: heat-up and cool-down ramps for the box TED anneal, opt-in (proposed)
+Context: the Dec 12 uncertainty budget found the isothermal anneal (wafer at temperature from t = 0) the largest
+model-form omission for boron junction depth; Hofker's 35 min excludes heating-up and cooling-down (hofker1975 p78).
+Chosen: `anneal_with_ted(..., ramp=None)`; a dict adds a linear or exponential heat-up and optional cool-down, and
+the eq 8.43 / 8.47 box runs on T(t): the {311} store drains at 1/tau(T(t)), D follows T (module `ted_ramp`). time_s
+stays the time at temperature, Hofker's convention. Off by default, output unchanged when off. Box model only:
+refused with depth_dependent, concentration_dependent, an external supersaturation or the S(t, x) hook (the history
+would have to be stepped on the grid). Quasi-steady S(T) along the ramp is a stated assumption.
+Not chosen: a default ramp rate. No source held here gives the heat-up of the measured anneals; the Dec 12 report
+(research/1212/heatup-ramp-report.md in tcad-plan's shared folder) brackets rates from open sources and shows the
+result depends on them and on the diffusivity set.
+Decided by: the assistant (opt-in feature, Adé asked for it off by default); the maintainer decides.
+Register: proposed new conflict entry, isothermal vs heat-up ramp (tcad-plan, Adé files).

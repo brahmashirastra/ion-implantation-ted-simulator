@@ -92,6 +92,7 @@ from .diffusivity import intrinsic_diffusivity, ni_intrinsic
 from .extrinsic import concentration_dependent_d, diffuse_variable
 from .refusals import check_nonnegative, check_positive
 from .solver import diffuse
+from .ted_ramp import ramp_budget
 from .solvers.fvm import Grid, diffuse_fvm
 from .ted import (
     DEFAULT_TED_SET,
@@ -391,11 +392,40 @@ def _anneal_with_external(x_um, c0_cm3, sp, temp_c, time_s, rp_cm, dose_cm2, dep
     return c, info
 
 
+def _anneal_with_ramp(x_um, c0_cm3, sp, temp_c, time_s, rp_cm, dose_cm2, depth_cm, vacancy_model, ramp):
+    """Box model on a heat-up, hold and cool-down history (ted_ramp). D depends on time only, so the profile is
+    the constant-D anneal with the history's integral of D dt."""
+    check_nonnegative("time_s", time_s)
+    check_nonnegative("dose_cm2", dose_cm2)
+    check_positive("rp_cm", rp_cm)
+    threshold = _amorphization_check(sp, dose_cm2, depth_cm)
+    b = ramp_budget(sp, temp_c, time_s, rp_cm, dose_cm2, ramp, depth_cm, vacancy_model)
+    c = np.asarray(c0_cm3, dtype=float)
+    t_tot = b["t_total_s"]
+    if t_tot > 0.0 and b["dt_total_cm2"] > 0.0:
+        c, _ = diffuse(x_um, c, b["dt_total_cm2"] / t_tot, t_tot)
+    ph = b["phases"]
+    t_enh = sum(p["t_enhanced_s"] for p in ph.values())
+    dt_enh = sum(p["dt_excess_cm2"] for p in ph.values())
+    info = {"S": b["S_hold"], "tau_s": b["tau_hold_s"], "t_enhanced_s": t_enh,
+            "t_normal_s": t_tot - t_enh,
+            "f_I": F_I_TABLE_7_4[sp], "vacancy_model": vacancy_model,
+            "enhancement": b["enhancement_hold"],
+            "dt_total_cm2": b["dt_total_cm2"],
+            "dt_ted_excess_cm2": dt_enh,
+            "dt_isothermal_cm2": b["dt_isothermal_cm2"],
+            "model": "figure 8.47 box on a temperature history (heat-up, hold, cool-down)",
+            "supersaturation_source": "icf closed form, eq 8.43, at the instantaneous temperature",
+            "ted_set": DEFAULT_TED_SET, "amorphization_dose_cm2": threshold,
+            "ramp_budget": b}
+    return c, info
+
+
 def anneal_with_ted(x_um, c0_cm3, species, temp_c, time_s, rp_cm,
                     dose_cm2, depth_cm=None, depth_dependent=False,
                     concentration_dependent=False, ni_cm3=None,
                     vacancy_model="frozen", supersaturation_override=None,
-                    supersaturation=None, supersaturation_duration_s=None):
+                    supersaturation=None, supersaturation_duration_s=None, ramp=None):
     """
     Anneal an implanted profile through the transient.
 
@@ -445,7 +475,13 @@ def anneal_with_ted(x_um, c0_cm3, species, temp_c, time_s, rp_cm,
     at 1000 C), which left oxidation-enhanced diffusion out (referee audit
     finding 1).
 
-    The options compose, so an anneal can carry any combination.
+    The options compose, so an anneal can carry any combination, except ramp.
+
+    ramp (opt-in, default None: isothermal, unchanged) adds a heat-up before and optionally a cool-down after the
+    hold; time_s stays the time at temp_c, excluding the ramps. The box model then runs on the temperature history
+    (ted_ramp module docstring; D-49): the {311} store drains at 1/tau(T(t)) and D follows T. In this version it
+    works with the box model only and is refused with depth_dependent, concentration_dependent,
+    supersaturation_override and the supersaturation hook. info adds "ramp_budget" with each phase's budget.
 
     supersaturation (I7) is the optional S(t, x) hook described in the
     module docstring: {"callable": f, "label": text} with f(t_s, x_um)
@@ -471,6 +507,17 @@ def anneal_with_ted(x_um, c0_cm3, species, temp_c, time_s, rp_cm,
             f"cannot be evaluated. Available: {sorted(F_I_TABLE_7_4)}.")
     if vacancy_model not in VACANCY_MODELS:
         raise ValueError(f"vacancy_model must be one of {VACANCY_MODELS}")
+    if ramp is not None:
+        clash = [n for n, v in (("supersaturation", supersaturation),
+                                ("supersaturation_override", supersaturation_override),
+                                ("supersaturation_duration_s", supersaturation_duration_s)) if v is not None]
+        clash += [n for n, v in (("depth_dependent", depth_dependent),
+                                 ("concentration_dependent", concentration_dependent)) if v]
+        if clash:
+            raise ValueError(f"ramp works with the box model only in this version; refused with {clash} "
+                             f"(the shape or coupling would need the history stepped on the grid, not built)")
+        return _anneal_with_ramp(x_um, c0_cm3, sp, temp_c, time_s, rp_cm, dose_cm2, depth_cm,
+                                 vacancy_model, ramp)
     if supersaturation is not None:
         if supersaturation_override is not None:
             raise ValueError("supersaturation hook and supersaturation_override given both; choose one")
