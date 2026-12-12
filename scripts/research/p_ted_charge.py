@@ -34,6 +34,8 @@ ap.add_argument("--weight", default="profile")
 ap.add_argument("--ip", type=float, default=0.34, help="E_I+ - E_V (eV)")
 ap.add_argument("--cap", type=float, default=None, help="carriers from min(C, cap): inactive dopant above cap")
 ap.add_argument("--im", type=float, default=0.09, help="E_C - E_I- (eV)")
+ap.add_argument("--conc", action="store_true", help="Hofker rows with concentration-dependent diffusion on")
+ap.add_argument("--hofker-only", action="store_true")
 a = ap.parse_args()
 sys.path.insert(0, a.data)
 import improf as I  # noqa: E402
@@ -90,7 +92,7 @@ for k in sorted(H[0]):
     out = []
     for st in use:
         for s2, g in ((st, 1.0), charged(st, T, c0, I.X, "boron")):
-            c, _ = M.anneal_set(I.X, c0, "boron", T, t, s2, L, 1e14)
+            c, _ = M.anneal_set(I.X, c0, "boron", T, t, s2, L, 1e14, concentration_dependent=a.conc)
             dev = 100 * (xj(np.c_[I.X, np.maximum(c, 1e-30)], 3e17) / x1 - 1)
             res.setdefault(s2.name, []).append((T, dev))
             out.append(f"{s2.name} {dev:+.1f}" + (f" (C_I* x{g:.2f})" if g != 1.0 else ""))
@@ -101,6 +103,8 @@ for nm, v in res.items():
     print(f"  rms {nm:12s} 700-900 C {math.sqrt(np.mean(np.square(lo))):.1f} %  1000-1100 C "
           f"{math.sqrt(np.mean(np.square(hi))):.1f} %")
 
+if a.hofker_only:
+    sys.exit(0)
 print("\n## Chakravarthi-Dunham replots, Intel/Solmi boron (mean tail error at 1e18/1e17, um; B > 3e18 immobile)")
 for name, case in cd.D.items():
     c0 = cd.start_profile(case["as_impl"])

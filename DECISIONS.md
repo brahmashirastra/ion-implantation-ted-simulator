@@ -370,7 +370,8 @@ Register: C-55 (tcad-plan).
   Thurmond-form Eg(T) (assumptions). Averaged over the as-implanted profile by default ("profile"); "peak" and an
   active-dopant cap are options. S is held; only the duration changes. Default stays off.
 - Why: Hofker 70 keV 1e14 boron 700-900 C x_j rms 4.7 % -> 2.5 % under icf (800 C row +10.3 % -> +2.5 %); the
-  variants (peak, donor level 0.39, cap 3e18) give 2.6-3.3 %. Under cowern1999 the rms stays 3.6 %. Intel/Solmi boron
+  variants (peak, donor level 0.39, cap 3e18) give 2.6-3.3 %. Under cowern1999 the rms stays 3.6 %. With the
+  dopant's own concentration dependence on, icf 10.1 -> 7.4 % and cowern1999 5.5 -> 2.5 % (`--conc --hofker-only`). Intel/Solmi boron
   tails improve, by an amount that depends on whether inactive boron counts (no cap vs cap 3e18). Phosphorus (Giles)
   moves only about 11 % toward the data, so this is not the phosphorus cause. Reproduce:
   `python3 -I scripts/research/p_ted_charge.py <tcad-plan>/research/1212`. Report: research/1212/phosphorus-ted-report.md.
