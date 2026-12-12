@@ -362,3 +362,19 @@ Register: C-55 (tcad-plan).
   about 3.6x below icf there. Whether to apply the Fair-to-icf D_B conversion is Adé's call (proposed C-xx). Kept
   apart from TED_SETS because its duration is not of the eq 8.47 form (D-21: sets are never combined); the
   icf-S + Cowern-D_I C_I* mix that scored best on Hofker is therefore not offered.
+
+## D-51 implant: opt-in concentration-dependent diffusion of mobile boron in the cluster model (proposed)
+- Choice: `ClusterOptions(concentration_dependent=True)` multiplies the cluster model's TED diffusivity by Fahey,
+  Griffin and Plummer 1989 eqs 10.18-10.19 (p.316, page image read 2026-12-12): D* = h [D0 + D+ p/ni], with ICF
+  Table 7.3 boron D0, D+ and carriers from mobile boron only (exact neutrality). Non-equilibrium per eq 13.6 (p.338,
+  page image read): D = S D*(C), f_I = 1, the same S in every charge state (a model assumption). `field=False` drops h.
+  `ted_set` reaches the cluster model (cowern1999 now works with clusters). Off by default; option off is
+  bit-identical except for the store fix below.
+- Store fix (applies with clusters on, option on or off): one step can no longer trap more interstitials than the
+  +1 store holds. Before, the first step at 1e16 trapped up to 1.2x the dose and the result changed with step count.
+  Changes cluster-model output only where the cap fires (1e16 at 1000 C, up to 17 % locally).
+- Why proposed and not adopted: on all 33 Hofker rows it fixes 1e16 1000 C depth (-27..-41 % -> -12..-15 %) but
+  breaks 1e15 (median |x_j| 4 % -> 46 %) unless r_trap is raised to 6, three times the printed 1.5-2, and then the
+  1e15 and 1e16 peaks drop to 0.31-0.44 of as-implanted against measured 0.58-1.43. With cowern1999 it double counts
+  the Fermi factor of Cowern's markers (S0 high by about 1.4x); correcting that moves no row across the 3 % band.
+  Report: tcad-plan research/1212 cluster-cdd-report.md. Keep the r_trap = 2 fit (D-44) unchanged.

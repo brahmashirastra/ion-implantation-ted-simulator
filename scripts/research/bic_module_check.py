@@ -1,6 +1,6 @@
 """Driver for the cluster module (src/implant_diffusion/clusters.py): Hofker Table 6-I rows with the module, either
 initial profile, any interstitial set / r_trap. Run: python3 -I scripts/research/bic_module_check.py [--set icf]
-[--r 2] [--init hofker|gaussian] [--off] [--json]"""
+[--r 2] [--init hofker|gaussian] [--off] [--json] [--cdd] [--no-field] [--ted-set cowern1999]"""
 import argparse
 import json
 import sys
@@ -49,8 +49,13 @@ if __name__ == "__main__":
     p.add_argument("--release", action="store_true")
     p.add_argument("--off", action="store_true")
     p.add_argument("--json", action="store_true")
+    p.add_argument("--cdd", action="store_true", help="concentration-dependent diffusion of mobile boron (D-51)")
+    p.add_argument("--no-field", action="store_true")
+    p.add_argument("--ted-set", default="icf", choices=["icf", "cowern1999"])
     a = p.parse_args()
-    rows = table(cl.ClusterOptions(interstitial_set=a.set, r_trap=a.r, release=a.release), a.init, a.off)
+    opts = cl.ClusterOptions(interstitial_set=a.set, r_trap=a.r, release=a.release, concentration_dependent=a.cdd,
+                             field=not a.no_field, ted_set=a.ted_set)
+    rows = table(opts, a.init, a.off)
     if a.json:
         print(json.dumps(rows))
     else:
