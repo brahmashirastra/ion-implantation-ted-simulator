@@ -6,14 +6,13 @@ import json
 import sys
 from pathlib import Path
 
-import numpy as np
-
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / "src"))
 sys.path.insert(0, str(Path(__file__).resolve().parent))
+import bic_prototype as proto  # noqa: E402  (initial profiles, Hofker table)
+
 from implant_diffusion import clusters as cl  # noqa: E402
 from implant_diffusion import range_tables as rt  # noqa: E402
-import bic_prototype as proto  # noqa: E402  (initial profiles, Hofker table)
 
 T_ANNEAL = 35 * 60.0
 

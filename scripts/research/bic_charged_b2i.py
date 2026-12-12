@@ -9,6 +9,7 @@ charge split of interstitials is not read yet, so C_I0 = ci0 * S * C_I*; ci0 = 1
 the module's neutral ones, p from charge neutrality with B- and (B3I)- as acceptors, n_i from the repo
 (diffusivity.ni_intrinsic). --extrinsic multiplies the mobile boron D by p/n_i (C&D: D_B ~ p/n_i when extrinsic).
 Run: python3 -I scripts/research/bic_charged_b2i.py [--ci0 1 0.1] [--extrinsic] [--calib tau]"""
+
 import argparse
 import math
 import sys
@@ -19,62 +20,85 @@ import numpy as np
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE.parents[1] / "src"))
 sys.path.insert(0, str(HERE))
-from implant_diffusion import clusters as cl  # noqa: E402
-from implant_diffusion import diffusivity as dv  # noqa: E402
-from implant_diffusion import range_tables as rt  # noqa: E402
-from implant_diffusion import ted  # noqa: E402
 import bic_cd2001_check as cd  # noqa: E402
 import bic_prototype as proto  # noqa: E402
 import yaml  # noqa: E402
 
+from implant_diffusion import clusters as cl  # noqa: E402
+from implant_diffusion import diffusivity as dv  # noqa: E402
+from implant_diffusion import range_tables as rt  # noqa: E402
+from implant_diffusion import ted  # noqa: E402
+
 K_BOLTZ_EV = 8.617333e-5
-TABLE3_PREF = 2e-23           # cm^3, both constants below (C&D Table III)
-E_BI_MINUS_EV = 0.93          # K_(Bi)-/B-,I0
-E_B2I0_EV = 1.2               # K_(B2I)0, eq 15/17
+TABLE3_PREF = 2e-23  # cm^3, both constants below (C&D Table III)
+E_BI_MINUS_EV = 0.93  # K_(Bi)-/B-,I0
+E_B2I0_EV = 1.2  # K_(B2I)0, eq 15/17
 # De Salvador et al., APL 87, 221902 (2005), doi 10.1063/1.2126128, Fig 3 (PDF p.2, read on the page image
 # 2026-12-12, open copy at iris.unict.it): Arrhenius fits r = 10^A exp(-E/kT) of B-cluster dissolution, fast A = 13.2
 # +-1.1, E = 3.58 +-0.25 eV; slow A = 17.2 +-0.9, E = 4.83 +-0.20 eV; data 815-1000 C. An O2 anneal (10-20x more
 # interstitials) dissolves at the N2 rate, so neither path is interstitial limited.
-DESALVADOR = {"fast": (10 ** 13.2, 3.58), "slow": (10 ** 17.2, 4.83)}
-HOFKER_M_TAU = {700: 0.026, 800: 0.39, 900: 0.78, 1000: 5.3}   # section 5 of the report, fitted on Hofker 1e14
+DESALVADOR = {"fast": (10**13.2, 3.58), "slow": (10**17.2, 4.83)}
+HOFKER_M_TAU = {700: 0.026, 800: 0.39, 900: 0.78, 1000: 5.3}  # section 5 of the report, fitted on Hofker 1e14
 
 
 def vardiff(c, d_face, dt, dx):
     """Backward Euler, dC/dt = d/dx(D dC/dx), D given on the n-1 faces, zero flux ends."""
     n = c.size
-    r = d_face * dt / dx ** 2
-    lo = np.zeros(n); up = np.zeros(n)
-    lo[1:] = -r; up[:-1] = -r
+    r = d_face * dt / dx**2
+    lo = np.zeros(n)
+    up = np.zeros(n)
+    lo[1:] = -r
+    up[:-1] = -r
     di = 1.0 - lo - up
-    cp = np.empty(n); dp = np.empty(n)
-    cp[0] = up[0] / di[0]; dp[0] = c[0] / di[0]
+    cp = np.empty(n)
+    dp = np.empty(n)
+    cp[0] = up[0] / di[0]
+    dp[0] = c[0] / di[0]
     for i in range(1, n):
         m = di[i] - lo[i] * cp[i - 1]
         cp[i] = up[i] / m
         dp[i] = (c[i] - lo[i] * dp[i - 1]) / m
-    x = np.empty(n); x[-1] = dp[-1]
+    x = np.empty(n)
+    x[-1] = dp[-1]
     for i in range(n - 2, -1, -1):
         x[i] = dp[i] - cp[i] * x[i + 1]
     return x
 
 
 def partition(mob, imm, a_coef, ni):
-    """Split non-B3I boron mob into substitutional C_s and boron held in (B2I)0 (2 B each): C_s + 2 A C_s^2 (p/ni)^2 = mob."""
+    """Split non-B3I boron mob into substitutional C_s and boron held in (B2I)0 (2 B each): C_s + 2 A C_s^2 (p/ni)^2 = mob."""  # noqa: E501
     lo, hi = np.zeros_like(mob), mob.copy()
     for _ in range(60):
         cs = 0.5 * (lo + hi)
         acc = cs + imm / 3.0
-        p = 0.5 * acc + np.sqrt(0.25 * acc ** 2 + ni ** 2)
-        g = cs + 2.0 * a_coef * cs ** 2 * (p / ni) ** 2 - mob
+        p = 0.5 * acc + np.sqrt(0.25 * acc**2 + ni**2)
+        g = cs + 2.0 * a_coef * cs**2 * (p / ni) ** 2 - mob
         lo, hi = np.where(g < 0, cs, lo), np.where(g < 0, hi, cs)
     cs = 0.5 * (lo + hi)
     acc = cs + imm / 3.0
-    p = 0.5 * acc + np.sqrt(0.25 * acc ** 2 + ni ** 2)
+    p = 0.5 * acc + np.sqrt(0.25 * acc**2 + ni**2)
     return cs, p
 
 
-def anneal(x_um, c0, temp_c, time_s, rp_cm, dose, r=2.0, ci0=1.0, extrinsic=False, m_tau=1.0, b2i=True, n_steps=2000,
-           diss=None, release=False, burst_s=0.0, burst_frac=1.0, burst_r=None):
+def anneal(
+    x_um,
+    c0,
+    temp_c,
+    time_s,
+    rp_cm,
+    dose,
+    r=2.0,
+    ci0=1.0,
+    extrinsic=False,
+    m_tau=1.0,
+    b2i=True,
+    n_steps=2000,
+    diss=None,
+    release=False,
+    burst_s=0.0,
+    burst_frac=1.0,
+    burst_r=None,
+):
     t_k = temp_c + 273.15
     kt = K_BOLTZ_EV * t_k
     dx = (x_um[1] - x_um[0]) * 1e-4
@@ -85,8 +109,11 @@ def anneal(x_um, c0, temp_c, time_s, rp_cm, dose, r=2.0, ci0=1.0, extrinsic=Fals
     ni = dv.ni_intrinsic(temp_c)
     k1 = TABLE3_PREF * math.exp(E_BI_MINUS_EV / kt)
     k2 = TABLE3_PREF * math.exp(E_B2I0_EV / kt)
-    imm = np.zeros_like(c0); mob = c0.copy(); store = dose
-    ipk = int(np.argmax(c0)); held_pk = 0.0
+    imm = np.zeros_like(c0)
+    mob = c0.copy()
+    store = dose
+    ipk = int(np.argmax(c0))
+    held_pk = 0.0
     if burst_s > 0.0:
         # initial burst: before {311} form, free interstitials ~ burst_frac * the implanted profile ("+1"), no diffusion
         ci_x = burst_frac * c0
@@ -113,7 +140,8 @@ def anneal(x_um, c0, temp_c, time_s, rp_cm, dose, r=2.0, ci0=1.0, extrinsic=Fals
         if diss:
             nu0, ea = DESALVADOR[diss]
             b = b + nu0 * math.exp(-ea / kt)
-        y = imm.copy(); ct = mob + imm
+        y = imm.copy()
+        ct = mob + imm
         for _ in range(40):
             f = y - imm - dt * (3.0 * a * (ct - y) ** 3 - b * y)
             fp = 1.0 + dt * (9.0 * a * (ct - y) ** 2 + b)
@@ -152,20 +180,39 @@ def run_cd(args):
         c0 = cd.start_profile(case["as_impl"])
         rp = rt.range_statistics("boron", float(case["energy_kev"]))[0] * 1e-4
         m = HOFKER_M_TAU[case["temp_c"]] if args.calib == "tau" else 1.0
-        c1, info = anneal(cd.XU, c0, case["temp_c"], float(case["time_s"]), rp, float(case["dose_cm2"]), r=args.r,
-                          ci0=args.ci0, extrinsic=args.extrinsic, m_tau=m, b2i=not args.no_b2i, diss=args.diss, release=args.release,
-                          burst_s=args.burst, burst_frac=args.burst_frac, burst_r=args.burst_r)
+        c1, info = anneal(
+            cd.XU,
+            c0,
+            case["temp_c"],
+            float(case["time_s"]),
+            rp,
+            float(case["dose_cm2"]),
+            r=args.r,
+            ci0=args.ci0,
+            extrinsic=args.extrinsic,
+            m_tau=m,
+            b2i=not args.no_b2i,
+            diss=args.diss,
+            release=args.release,
+            burst_s=args.burst,
+            burst_frac=args.burst_frac,
+            burst_r=args.burst_r,
+        )
         meas = case["annealed"]
         d = {lv: cd.depth_at(c1, v) for lv, v in cd.LEVELS.items()}
         pk = c1.max() / c0.max()
         for lv in ("d1e18", "d1e17"):
             errs.append(d[lv] - meas[lv])
         perr.append(pk - meas["peak"])
-        print(f"{name:6s} 1e18 {d['d1e18']:.3f}/{meas['d1e18']:.3f}  1e17 {d['d1e17']:.3f}/{meas['d1e17']:.3f}  "
-              f"peak {pk:.2f}/{meas['peak']:.2f}  B3I {info['immobile_b3i']:.2f}  B2I {info['b2i_held_last']:.2f}")
+        print(
+            f"{name:6s} 1e18 {d['d1e18']:.3f}/{meas['d1e18']:.3f}  1e17 {d['d1e17']:.3f}/{meas['d1e17']:.3f}  "
+            f"peak {pk:.2f}/{meas['peak']:.2f}  B3I {info['immobile_b3i']:.2f}  B2I {info['b2i_held_last']:.2f}"
+        )
     e, pe = np.array(errs), np.array(perr)
-    print(f"   tail error mean {e.mean():+.3f} rms {np.sqrt((e**2).mean()):.3f} um;  peak error mean {pe.mean():+.2f} "
-          f"rms {np.sqrt((pe**2).mean()):.2f}")
+    print(
+        f"   tail error mean {e.mean():+.3f} rms {np.sqrt((e**2).mean()):.3f} um;  peak error mean {pe.mean():+.2f} "
+        f"rms {np.sqrt((pe**2).mean()):.2f}"
+    )
 
 
 def run_hofker(args):
@@ -180,14 +227,31 @@ def run_hofker(args):
         for temp in (700, 800, 900, 1000):
             meas = feats[fig][temp]
             m = HOFKER_M_TAU[temp] if args.calib == "tau" else 1.0
-            c1, info = anneal(xu, c0, temp, 2100.0, rp, dose, r=args.r, ci0=args.ci0, extrinsic=args.extrinsic,
-                              m_tau=m, b2i=not args.no_b2i, diss=args.diss, release=args.release,
-                          burst_s=args.burst, burst_frac=args.burst_frac, burst_r=args.burst_r)
+            c1, info = anneal(
+                xu,
+                c0,
+                temp,
+                2100.0,
+                rp,
+                dose,
+                r=args.r,
+                ci0=args.ci0,
+                extrinsic=args.extrinsic,
+                m_tau=m,
+                b2i=not args.no_b2i,
+                diss=args.diss,
+                release=args.release,
+                burst_s=args.burst,
+                burst_frac=args.burst_frac,
+                burst_r=args.burst_r,
+            )
             sh = [cd_depth(xu, c1, v) - cd_depth(xu, c0, v) for v in (1e18, 3e17, 1.2e17)]
             ms = [meas[k] - base[k] for k in ("d1e18", "d3e17", "d1_2e17")]
             pk = f" peak {c1.max() / c0.max():.2f}/{meas['peak']:.2f}" if "peak" in meas else ""
-            print(f"{dose:.0e} {temp} 35min shifts {sh[0]:.3f}/{ms[0]:.3f} {sh[1]:.3f}/{ms[1]:.3f} {sh[2]:.3f}/{ms[2]:.3f}"
-                  f"{pk}  B3I {info['immobile_b3i']:.2f} B2I {info['b2i_held_last']:.2f}")
+            print(
+                f"{dose:.0e} {temp} 35min shifts {sh[0]:.3f}/{ms[0]:.3f} {sh[1]:.3f}/{ms[1]:.3f} {sh[2]:.3f}/{ms[2]:.3f}"  # noqa: E501
+                f"{pk}  B3I {info['immobile_b3i']:.2f} B2I {info['b2i_held_last']:.2f}"
+            )
 
 
 def run_long(args):
@@ -198,13 +262,29 @@ def run_long(args):
     c0 = proto.initial_profile(1e15)
     m = HOFKER_M_TAU[800] if args.calib == "tau" else 1.0
     for ts in (2100.0, 75600.0):
-        c1, info = anneal(xu, c0, 800, ts, rp, 1e15, r=args.r, ci0=args.ci0, extrinsic=args.extrinsic, m_tau=m,
-                          b2i=not args.no_b2i, diss=args.diss, release=args.release, n_steps=3000)
+        c1, info = anneal(
+            xu,
+            c0,
+            800,
+            ts,
+            rp,
+            1e15,
+            r=args.r,
+            ci0=args.ci0,
+            extrinsic=args.extrinsic,
+            m_tau=m,
+            b2i=not args.no_b2i,
+            diss=args.diss,
+            release=args.release,
+            n_steps=3000,
+        )
         meas, base = feats[ts], feats["none"]
         sh = [cd_depth(xu, c1, v) - cd_depth(xu, c0, v) for v in (1e18, 3e17, 1.2e17)]
         ms = [meas[k] - base[k] for k in ("d1e18", "d3e17", "d1_2e17")]
-        print(f"1e15 800 {ts/3600:5.2f} h shifts {sh[0]:.3f}/{ms[0]:.3f} {sh[1]:.3f}/{ms[1]:.3f} {sh[2]:.3f}/{ms[2]:.3f}"
-              f" peak {c1.max() / c0.max():.2f}/{meas['peak']:.2f}  B3I {info['immobile_b3i']:.2f}")
+        print(
+            f"1e15 800 {ts / 3600:5.2f} h shifts {sh[0]:.3f}/{ms[0]:.3f} {sh[1]:.3f}/{ms[1]:.3f} {sh[2]:.3f}/{ms[2]:.3f}"  # noqa: E501
+            f" peak {c1.max() / c0.max():.2f}/{meas['peak']:.2f}  B3I {info['immobile_b3i']:.2f}"
+        )
 
 
 def cd_depth(xu, c, level):

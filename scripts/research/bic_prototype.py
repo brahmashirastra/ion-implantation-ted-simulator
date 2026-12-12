@@ -23,7 +23,8 @@ Model pieces and where they come from
 D_eff is extracted the way Hofker did (thesis p.90, eq 6.1): constant-D convolution of the unannealed profile with a
 reflecting surface, D chosen for the best fit to the annealed profile. Fit metric: least squares on log10 C over
 C >= 1e17 (the floor of his plots, Figs 6.1-6.2). Run: python3 -I scripts/research/bic_prototype.py
-"""
+"""  # noqa: E501
+
 import json
 import math
 import sys
@@ -38,10 +39,16 @@ from implant_diffusion import ted  # noqa: E402
 
 K_B = 8.617333e-5
 C_SI = 5e22
-HOFKER = {(1e14, 900): 1.7e-14, (1e14, 1000): 4.8e-14, (1e14, 1100): 1.9e-13,
-          (1e15, 900): 1.4e-14, (1e15, 1000): 5.2e-14, (1e15, 1100): 1.5e-13}
+HOFKER = {
+    (1e14, 900): 1.7e-14,
+    (1e14, 1000): 4.8e-14,
+    (1e14, 1100): 1.9e-13,
+    (1e15, 900): 1.4e-14,
+    (1e15, 1000): 5.2e-14,
+    (1e15, 1100): 1.5e-13,
+}
 T_ANNEAL = 35 * 60.0
-X = np.linspace(0.0, 1.6e-4, 801)          # cm, 2 nm cells
+X = np.linspace(0.0, 1.6e-4, 801)  # cm, 2 nm cells
 DX = X[1] - X[0]
 
 
@@ -57,6 +64,7 @@ def initial_profile(dose):
         c, _ = rt.build_implant_profile(X * 1e4, "boron", 70.0, dose)
     else:
         from implant_diffusion import profiles as pf
+
         xu = X * 1e4
         c, _ = pf.build_profile(xu, 1e15, 0.2330 / 1.04, 0.0680 / 1.04, -1.0, rt.gibbons_beta(-1.0), model="pearson")
         tail = np.where(xu > 0.30, 1e18 * np.exp(-(xu - 0.463) / 0.084), 0.0)
@@ -80,14 +88,17 @@ def cd_constants(temp_c, ci_scale=1.0):
 
 class diffusion_matrix:
     """Backward Euler, reflecting at x = 0 and at the far end; Thomas algorithm (numpy only)."""
+
     def __init__(self, d, dt):
         n = X.size
-        r = d * dt / DX ** 2
+        r = d * dt / DX**2
         self.b = np.full(n, 1 + 2 * r)
         self.b[0] = self.b[-1] = 1 + r
         self.a = -r
-        cp = np.zeros(n); den = np.zeros(n)
-        den[0] = self.b[0]; cp[0] = self.a / den[0]
+        cp = np.zeros(n)
+        den = np.zeros(n)
+        den[0] = self.b[0]
+        cp[0] = self.a / den[0]
         for i in range(1, n):
             den[i] = self.b[i] - self.a * cp[i - 1]
             cp[i] = self.a / den[i]
@@ -95,10 +106,12 @@ class diffusion_matrix:
 
     def solve(self, rhs):
         n = rhs.size
-        dp = np.empty(n); dp[0] = rhs[0] / self.den[0]
+        dp = np.empty(n)
+        dp[0] = rhs[0] / self.den[0]
         for i in range(1, n):
             dp[i] = (rhs[i] - self.a * dp[i - 1]) / self.den[i]
-        x = np.empty(n); x[-1] = dp[-1]
+        x = np.empty(n)
+        x[-1] = dp[-1]
         for i in range(n - 2, -1, -1):
             x[i] = dp[i] - self.cp[i] * x[i + 1]
         return x
@@ -114,12 +127,18 @@ def anneal(dose, temp_c, model="none", c_cap=None, r_trap=1 / 3, ci_scale=1.0, a
         mob, imm = np.minimum(c0, c_cap), np.maximum(c0 - c_cap, 0.0)
     else:
         mob, imm = c0.copy(), np.zeros_like(c0)
-    ncl = np.zeros_like(c0)                     # cluster number density (stolk variant)
-    q311, drain = dose, dose / tau0             # box store and its escape rate
+    ncl = np.zeros_like(c0)  # cluster number density (stolk variant)
+    q311, drain = dose, dose / tau0  # box store and its escape rate
     k = cd_constants(temp_c, ci_scale)
     # time grid: fine during the transient, geometric after
-    t_edges = np.unique(np.concatenate([np.linspace(0, min(3 * tau0, T_ANNEAL), n_steps // 2),
-                                        np.geomspace(min(3 * tau0, T_ANNEAL) + 1e-3, T_ANNEAL, n_steps // 2)]))
+    t_edges = np.unique(
+        np.concatenate(
+            [
+                np.linspace(0, min(3 * tau0, T_ANNEAL), n_steps // 2),
+                np.geomspace(min(3 * tau0, T_ANNEAL) + 1e-3, T_ANNEAL, n_steps // 2),
+            ]
+        )
+    )
     t_edges[-1] = T_ANNEAL
     lu_cache = {}
     tau_eff = None
@@ -136,12 +155,12 @@ def anneal(dose, temp_c, model="none", c_cap=None, r_trap=1 / 3, ci_scale=1.0, a
         if model == "cd":
             c_i = s * k["ci_star"]
             keff = k["k1f"] / (1 + k["k1f"] / (k["k2r"] * k["k_b3i"]))
-            a = keff * k["k_b2i"] * k["k_bi"] ** 2 * c_i ** 2      # C_B2I C_Bi = a/keff C_B^3
-            b = keff * c_i / k["k_b3i"]                             # per B3I
+            a = keff * k["k_b2i"] * k["k_bi"] ** 2 * c_i**2  # C_B2I C_Bi = a/keff C_B^3
+            b = keff * c_i / k["k_b3i"]  # per B3I
             # local ODE for clustered boron atoms y = 3 C_B3I, total ct = mob + imm fixed: dy/dt = 3a(ct-y)^3 - b y
             ct = mob + imm
             y = imm.copy()
-            for _ in range(30):                                     # backward Euler, Newton
+            for _ in range(30):  # backward Euler, Newton
                 f = y - imm - dt * (3 * a * (ct - y) ** 3 - b * y)
                 fp = 1 + dt * (9 * a * (ct - y) ** 2 + b)
                 y_new = np.clip(y - f / fp, 0.0, ct)
@@ -152,8 +171,8 @@ def anneal(dose, temp_c, model="none", c_cap=None, r_trap=1 / 3, ci_scale=1.0, a
             imm, mob = y, ct - y
         elif model == "stolk":
             dbs = d_b * s
-            nuc = 4 * math.pi * a_c * dbs * mob ** 2 * dt          # new clusters, each 2 B
-            grow = 4 * math.pi * a_c * dbs * mob * ncl * dt        # B joining clusters
+            nuc = 4 * math.pi * a_c * dbs * mob**2 * dt  # new clusters, each 2 B
+            grow = 4 * math.pi * a_c * dbs * mob * ncl * dt  # B joining clusters
             take = np.minimum(2 * nuc + grow, mob)
             frac = np.divide(take, 2 * nuc + grow, out=np.zeros_like(take), where=(2 * nuc + grow) > 0)
             ncl += nuc * frac
@@ -163,23 +182,33 @@ def anneal(dose, temp_c, model="none", c_cap=None, r_trap=1 / 3, ci_scale=1.0, a
         if s > 1:
             q311 -= drain * dt + locked
     total = mob + imm
-    return dict(c0=c0, c=total, imm=imm, tau0=tau0, tau_eff=tau_eff if tau_eff is not None else float("nan"),
-                imm_fraction=float(np.sum(imm) / np.sum(total)))
+    return dict(
+        c0=c0,
+        c=total,
+        imm=imm,
+        tau0=tau0,
+        tau_eff=tau_eff if tau_eff is not None else float("nan"),
+        imm_fraction=float(np.sum(imm) / np.sum(total)),
+    )
 
 
 def hofker_fit(c0, c1, floor=1e17):
     """Thesis eq 6.1: reflecting-surface Gaussian convolution of the unannealed profile, best D by log least squares."""
     xi = X
+
     def conv(d):
         L = math.sqrt(4 * d * T_ANNEAL)
-        k = np.exp(-((X[:, None] - xi[None, :]) / L) ** 2) + np.exp(-((X[:, None] + xi[None, :]) / L) ** 2)
+        k = np.exp(-(((X[:, None] - xi[None, :]) / L) ** 2)) + np.exp(-(((X[:, None] + xi[None, :]) / L) ** 2))
         return (k @ c0) * DX / (math.sqrt(math.pi) * L)
+
     mask = c1 >= floor
+
     def err(logd):
-        cc = conv(10 ** logd)
+        cc = conv(10**logd)
         m = mask & (cc > 0)
         return np.mean((np.log10(c1[m]) - np.log10(cc[m])) ** 2) + (0 if m.sum() > 10 else 1e3)
-    lo, hi, g = -17.5, -11.0, (math.sqrt(5) - 1) / 2         # coarse scan, then golden section
+
+    lo, hi, g = -17.5, -11.0, (math.sqrt(5) - 1) / 2  # coarse scan, then golden section
     grid = np.linspace(lo, hi, 27)
     i = int(np.argmin([err(v) for v in grid]))
     lo, hi = grid[max(i - 1, 0)], grid[min(i + 1, grid.size - 1)]
@@ -190,7 +219,7 @@ def hofker_fit(c0, c1, floor=1e17):
         else:
             lo = m1
     x = (lo + hi) / 2
-    return 10 ** x, math.sqrt(err(x))
+    return 10**x, math.sqrt(err(x))
 
 
 def table(model, **kw):
@@ -198,14 +227,25 @@ def table(model, **kw):
     for (dose, temp), meas in HOFKER.items():
         out = anneal(dose, temp, model=model, **kw)
         d_fit, rms = hofker_fit(out["c0"], out["c"])
-        rows.append(dict(dose=dose, T=temp, D_fit=d_fit, measured=meas, ratio=d_fit / meas,
-                         imm_frac=round(out["imm_fraction"], 3), tau0=round(out["tau0"], 2),
-                         tau_eff=out["tau_eff"], rms_log=round(rms, 3)))
+        rows.append(
+            dict(
+                dose=dose,
+                T=temp,
+                D_fit=d_fit,
+                measured=meas,
+                ratio=d_fit / meas,
+                imm_frac=round(out["imm_fraction"], 3),
+                tau0=round(out["tau0"], 2),
+                tau_eff=out["tau_eff"],
+                rms_log=round(rms, 3),
+            )
+        )
     return rows
 
 
 if __name__ == "__main__":
     import argparse
+
     p = argparse.ArgumentParser()
     p.add_argument("model", choices=["none", "cap", "cd", "stolk"])
     p.add_argument("--c_cap", type=float)
@@ -221,5 +261,7 @@ if __name__ == "__main__":
         print(json.dumps(rows))
     else:
         for r in rows:
-            print(f"{r['dose']:.0e} {r['T']} D_fit {r['D_fit']:.2e} meas {r['measured']:.1e} ratio {r['ratio']:6.2f} "
-                  f"imm {r['imm_frac']:.2f} tau0 {r['tau0']} tau_eff {r['tau_eff']:.3g} rms {r['rms_log']}")
+            print(
+                f"{r['dose']:.0e} {r['T']} D_fit {r['D_fit']:.2e} meas {r['measured']:.1e} ratio {r['ratio']:6.2f} "
+                f"imm {r['imm_frac']:.2f} tau0 {r['tau0']} tau_eff {r['tau_eff']:.3g} rms {r['rms_log']}"
+            )

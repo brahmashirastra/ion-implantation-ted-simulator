@@ -6424,6 +6424,16 @@ records:
     from: um
     to: cm
   uncertainty: *id002
+- site: clusters.py#ClusterOptions.n_steps
+  quantity: time steps of the cluster anneal (numerical setting, not a physical value)
+  code_units: dimensionless
+  status: design choice
+  decision: D-44
+  uncertainty:
+    status: design choice
+  notes: Numerical setting of the opt-in cluster model. Convergence checked 2026-12-12 (resume-check run) on B 70 keV
+    1e15, 900 C 35 min, 1 nm grid; 1e17 depth 0.705 / 0.702 / 0.702 um and peak 4.125e19 / 4.110e19 / 4.106e19 cm^-3 at
+    1000 / 4000 / 16000 steps, so 4000 is within 0.1 % of the 16000-step answer.
 - site: clusters.py#CD2001_C_SI_CM3
   quantity: lattice sites per cm^3 in K_eq (eq 2)
   code_units: cm^-3

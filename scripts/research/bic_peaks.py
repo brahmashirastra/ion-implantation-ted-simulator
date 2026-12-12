@@ -18,6 +18,7 @@ Cases: the 8 C&D replotted SIMS cases (tails at 1e18 and 1e17, peak) and Hofker 
 Base TED calibrated on Hofker 1e14 (tau multiplier), as in the module report.
 Run: python3 -I scripts/research/bic_peaks.py --cth 3e18 [--ric 2] [--ic-diss slow] [--no-b3i] [--no-b2i]
 """
+
 import argparse
 import math
 import sys
@@ -28,15 +29,15 @@ import numpy as np
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE.parents[1] / "src"))
 sys.path.insert(0, str(HERE))
-from implant_diffusion import clusters as cl  # noqa: E402
-from implant_diffusion import diffusivity as dv  # noqa: E402
-from implant_diffusion import range_tables as rt  # noqa: E402
-from implant_diffusion import ted  # noqa: E402
 import bic_cd2001_check as cd  # noqa: E402
 import bic_charged_b2i as cb  # noqa: E402
 import bic_prototype as proto  # noqa: E402
 import yaml  # noqa: E402
 
+from implant_diffusion import clusters as cl  # noqa: E402
+from implant_diffusion import diffusivity as dv  # noqa: E402
+from implant_diffusion import range_tables as rt  # noqa: E402
+from implant_diffusion import ted  # noqa: E402
 
 # Boron solid solubility, cm^-3. 800, 900 C: tcad-plan constants.csv imp.sol.athena.B.800C / .900C (VERIFIED, Athena
 # default table, tool default not a primary measurement); 1000 C: log-Arrhenius interpolation between the 900 and 1100 C
@@ -45,8 +46,29 @@ import yaml  # noqa: E402
 B_SOL = {700: 1.5e19, 800: 3.45e19, 900: 6.76e19, 1000: 1.19e20}
 
 
-def anneal(x_um, c0, temp_c, time_s, rp_cm, dose, r=2.0, m_tau=1.0, b2i=True, b3i=True, diss="slow", n_steps=2000,
-           cth=None, ic_frac=1.0, r_ic=2.0, ic_diss=None, ic_release=False, ic_loga=None, ic_ea=None, r_rel=0.0, split=False):
+def anneal(
+    x_um,
+    c0,
+    temp_c,
+    time_s,
+    rp_cm,
+    dose,
+    r=2.0,
+    m_tau=1.0,
+    b2i=True,
+    b3i=True,
+    diss="slow",
+    n_steps=2000,
+    cth=None,
+    ic_frac=1.0,
+    r_ic=2.0,
+    ic_diss=None,
+    ic_release=False,
+    ic_loga=None,
+    ic_ea=None,
+    r_rel=0.0,
+    split=False,
+):
     t_k = temp_c + 273.15
     kt = cb.K_BOLTZ_EV * t_k
     dx = (x_um[1] - x_um[0]) * 1e-4
@@ -57,7 +79,8 @@ def anneal(x_um, c0, temp_c, time_s, rp_cm, dose, r=2.0, m_tau=1.0, b2i=True, b3
     ni = dv.ni_intrinsic(temp_c)
     k1 = cb.TABLE3_PREF * math.exp(cb.E_BI_MINUS_EV / kt)
     k2 = cb.TABLE3_PREF * math.exp(cb.E_B2I0_EV / kt)
-    imm = np.zeros_like(c0); store = dose
+    imm = np.zeros_like(c0)
+    store = dose
     pool = np.zeros_like(c0)
     if cth is not None:
         pool = np.maximum(c0 - cth, 0.0) * ic_frac
@@ -77,7 +100,7 @@ def anneal(x_um, c0, temp_c, time_s, rp_cm, dose, r=2.0, m_tau=1.0, b2i=True, b3
     if ic_diss:
         nu0, ea = cb.DESALVADOR[ic_diss]
         if ic_loga is not None:
-            nu0 = 10.0 ** ic_loga
+            nu0 = 10.0**ic_loga
         if ic_ea is not None:
             ea = ic_ea
         k_ic = nu0 * math.exp(-ea / kt)
@@ -117,7 +140,8 @@ def anneal(x_um, c0, temp_c, time_s, rp_cm, dose, r=2.0, m_tau=1.0, b2i=True, b3
             if diss:
                 nu0, ea = cb.DESALVADOR[diss]
                 b = b + nu0 * math.exp(-ea / kt)
-            y = imm.copy(); ct = mob + imm
+            y = imm.copy()
+            ct = mob + imm
             for _ in range(40):
                 f = y - imm - dt * (3.0 * a * (ct - y) ** 3 - b * y)
                 fp = 1.0 + dt * (9.0 * a * (ct - y) ** 2 + b)
@@ -147,14 +171,31 @@ def anneal(x_um, c0, temp_c, time_s, rp_cm, dose, r=2.0, m_tau=1.0, b2i=True, b3
     c1 = mob + imm + pool
     tw = sum(d for d, _ in s_rel_log)
     s_avg = (sum(d * v for d, v in s_rel_log) / tw) if tw else 1.0
-    return c1, {"b3i": float(imm.sum() / c1.sum()), "pool": float(pool.sum() / c1.sum()), "store_left": store / dose,
-                "s_rel_avg": s_avg, "s_rel_max": max([v for _, v in s_rel_log], default=1.0)}
+    return c1, {
+        "b3i": float(imm.sum() / c1.sum()),
+        "pool": float(pool.sum() / c1.sum()),
+        "store_left": store / dose,
+        "s_rel_avg": s_avg,
+        "s_rel_max": max([v for _, v in s_rel_log], default=1.0),
+    }
 
 
 def kw_from(args):
-    return dict(r=args.r, b2i=not args.no_b2i, b3i=not args.no_b3i, diss=args.diss, cth=args.cth,
-                ic_frac=args.ic_frac, r_ic=args.ric, ic_diss=args.ic_diss, ic_release=args.ic_release,
-                ic_loga=args.ic_loga, ic_ea=args.ic_ea, r_rel=args.rrel, split=args.split)
+    return dict(
+        r=args.r,
+        b2i=not args.no_b2i,
+        b3i=not args.no_b3i,
+        diss=args.diss,
+        cth=args.cth,
+        ic_frac=args.ic_frac,
+        r_ic=args.ric,
+        ic_diss=args.ic_diss,
+        ic_release=args.ic_release,
+        ic_loga=args.ic_loga,
+        ic_ea=args.ic_ea,
+        r_rel=args.rrel,
+        split=args.split,
+    )
 
 
 M_TAU = dict(cb.HOFKER_M_TAU)
@@ -174,14 +215,15 @@ def refit_m(args):
         target = np.mean([feats[temp][k] - feats["none"][k] for k in ("d1e18", "d3e17", "d1_2e17")])
 
         def g(logm):
-            c1, _ = anneal(xu, c0, temp, 2100.0, rp, 1e14, m_tau=10 ** logm, n_steps=1500, **kw_from(args))
+            c1, _ = anneal(xu, c0, temp, 2100.0, rp, 1e14, m_tau=10**logm, n_steps=1500, **kw_from(args))
             return np.mean([cb.cd_depth(xu, c1, v) - d for v, d in zip((1e18, 3e17, 1.2e17), d0)]) - target
+
         lo, hi = -3.0, 2.0
         if g(hi) < 0:
-            M_TAU[temp] = 10 ** hi
+            M_TAU[temp] = 10**hi
             continue
         if g(lo) > 0:
-            M_TAU[temp] = 10 ** lo
+            M_TAU[temp] = 10**lo
             continue
         for _ in range(14):
             mid = 0.5 * (lo + hi)
@@ -196,24 +238,29 @@ def run_cd(args, quiet=False):
         c0 = cd.start_profile(case["as_impl"])
         rp = rt.range_statistics("boron", float(case["energy_kev"]))[0] * 1e-4
         m = M_TAU[case["temp_c"]]
-        c1, info = anneal(cd.XU, c0, case["temp_c"], float(case["time_s"]), rp, float(case["dose_cm2"]), m_tau=m,
-                          **kw_from(args))
+        c1, info = anneal(
+            cd.XU, c0, case["temp_c"], float(case["time_s"]), rp, float(case["dose_cm2"]), m_tau=m, **kw_from(args)
+        )
         meas = case["annealed"]
         d = {lv: cd.depth_at(c1, v) for lv, v in cd.LEVELS.items()}
         pk = c1.max() / c0.max()
         for lv in ("d1e18", "d1e17"):
             errs.append(d[lv] - meas[lv])
         perr.append(pk - meas["peak"])
-        rows.append(f"{name:6s} 1e18 {d['d1e18']:.3f}/{meas['d1e18']:.3f}  1e17 {d['d1e17']:.3f}/{meas['d1e17']:.3f}  "
-                    f"peak {pk:.2f}/{meas.get('peak', float('nan')):.2f}  B3I {info['b3i']:.2f} pool {info['pool']:.2f} "
-                    f"store {info['store_left']:.2f} S_rel max {info['s_rel_max']:.3g}")
+        rows.append(
+            f"{name:6s} 1e18 {d['d1e18']:.3f}/{meas['d1e18']:.3f}  1e17 {d['d1e17']:.3f}/{meas['d1e17']:.3f}  "
+            f"peak {pk:.2f}/{meas.get('peak', float('nan')):.2f}  B3I {info['b3i']:.2f} pool {info['pool']:.2f} "
+            f"store {info['store_left']:.2f} S_rel max {info['s_rel_max']:.3g}"
+        )
     e, pe = np.array(errs), np.array(perr)
-    summ = (f"C&D 8 cases: tail mean {e.mean():+.3f} rms {np.sqrt((e**2).mean()):.3f} um; peak mean {pe.mean():+.2f} "
-            f"rms {np.sqrt((pe**2).mean()):.2f}")
+    summ = (
+        f"C&D 8 cases: tail mean {e.mean():+.3f} rms {np.sqrt((e**2).mean()):.3f} um; peak mean {pe.mean():+.2f} "
+        f"rms {np.sqrt((pe**2).mean()):.2f}"
+    )
     if not quiet:
         print("\n".join(rows))
     print(summ)
-    return float(np.sqrt((e ** 2).mean())), float(np.sqrt((pe ** 2).mean()))
+    return float(np.sqrt((e**2).mean())), float(np.sqrt((pe**2).mean()))
 
 
 def run_hofker(args, quiet=False):
@@ -223,11 +270,17 @@ def run_hofker(args, quiet=False):
     rp = rt.range_statistics("boron", 70.0)[0] * 1e-4
     out = []
     c0s = {1e14: proto.initial_profile(1e14), 1e15: proto.initial_profile(1e15)}
-    for temp, ts, fig, key in ((700, 2100.0, "fig6_1_dose_1e14", 700), (800, 2100.0, "fig6_1_dose_1e14", 800),
-                               (900, 2100.0, "fig6_1_dose_1e14", 900), (1000, 2100.0, "fig6_1_dose_1e14", 1000),
-                               (700, 2100.0, "fig6_2_dose_1e15", 700), (800, 2100.0, "fig6_2_dose_1e15", 800),
-                               (900, 2100.0, "fig6_2_dose_1e15", 900), (1000, 2100.0, "fig6_2_dose_1e15", 1000),
-                               (800, 75600.0, "fig6_8_dose_1e15_800C", 75600)):
+    for temp, ts, fig, key in (
+        (700, 2100.0, "fig6_1_dose_1e14", 700),
+        (800, 2100.0, "fig6_1_dose_1e14", 800),
+        (900, 2100.0, "fig6_1_dose_1e14", 900),
+        (1000, 2100.0, "fig6_1_dose_1e14", 1000),
+        (700, 2100.0, "fig6_2_dose_1e15", 700),
+        (800, 2100.0, "fig6_2_dose_1e15", 800),
+        (900, 2100.0, "fig6_2_dose_1e15", 900),
+        (1000, 2100.0, "fig6_2_dose_1e15", 1000),
+        (800, 75600.0, "fig6_8_dose_1e15_800C", 75600),
+    ):
         meas, base = feats[fig][key], feats[fig]["none"]
         dose = 1e14 if "1e14" in fig else 1e15
         c0 = c0s[dose]
@@ -235,11 +288,13 @@ def run_hofker(args, quiet=False):
         sh = [cb.cd_depth(xu, c1, v) - cb.cd_depth(xu, c0, v) for v in (1e18, 3e17, 1.2e17)]
         ms = [meas[kk] - base[kk] for kk in ("d1e18", "d3e17", "d1_2e17")]
         pk = c1.max() / c0.max()
-        tag = f"{dose:.0e} {temp} {ts/3600:5.2f} h"
+        tag = f"{dose:.0e} {temp} {ts / 3600:5.2f} h"
         out.append((tag, sh, ms, pk, meas.get("peak")))
         if not quiet:
-            print(f"Hofker {tag}: shifts {sh[0]:.3f}/{ms[0]:.3f} {sh[1]:.3f}/{ms[1]:.3f} {sh[2]:.3f}/{ms[2]:.3f} "
-                  f"peak {pk:.2f}/{meas.get('peak', float('nan')):.2f}  B3I {info['b3i']:.2f} pool {info['pool']:.2f} S_rel avg {info['s_rel_avg']:.3g} max {info['s_rel_max']:.3g}")
+            print(
+                f"Hofker {tag}: shifts {sh[0]:.3f}/{ms[0]:.3f} {sh[1]:.3f}/{ms[1]:.3f} {sh[2]:.3f}/{ms[2]:.3f} "
+                f"peak {pk:.2f}/{meas.get('peak', float('nan')):.2f}  B3I {info['b3i']:.2f} pool {info['pool']:.2f} S_rel avg {info['s_rel_avg']:.3g} max {info['s_rel_max']:.3g}"  # noqa: E501
+            )
     return out
 
 
@@ -256,7 +311,9 @@ def parser():
     ap.add_argument("--ic-release", action="store_true")
     ap.add_argument("--ic-loga", type=float, help="log10 prefactor (s^-1) of pool dissolution, overrides the path's")
     ap.add_argument("--ic-ea", type=float, help="activation energy (eV) of pool dissolution, overrides the path's")
-    ap.add_argument("--rrel", type=float, default=0.0, help="interstitials per dissolved pool boron, steady-state carrier")
+    ap.add_argument(
+        "--rrel", type=float, default=0.0, help="interstitials per dissolved pool boron, steady-state carrier"
+    )
     ap.add_argument("--split", action="store_true", help="pool above solubility slow, below it fast (De Salvador)")
     ap.add_argument("--refit", action="store_true", help="recalibrate the base TED multiplier with this variant on")
     ap.add_argument("--quiet", action="store_true")
