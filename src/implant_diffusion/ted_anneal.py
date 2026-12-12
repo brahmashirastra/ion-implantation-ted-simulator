@@ -325,7 +325,7 @@ def anneal_with_ted(x_um, c0_cm3, species, temp_c, time_s, rp_cm,
                     dose_cm2, depth_cm=None, depth_dependent=False,
                     concentration_dependent=False, ni_cm3=None,
                     vacancy_model="frozen", supersaturation_override=None,
-                    supersaturation=None):
+                    supersaturation=None, clusters=None):
     """
     Anneal an implanted profile through the transient.
 
@@ -373,12 +373,26 @@ def anneal_with_ted(x_um, c0_cm3, species, temp_c, time_s, rp_cm,
     mode tau and the two-phase budgets do not exist and are None; info
     carries S_min, S_max, enhancement_max and provenance instead.
 
+    clusters (boron only, default None = off): a clusters.ClusterOptions, or True for its defaults, runs the
+    opt-in boron-interstitial cluster model of clusters.py on the box model instead and returns its (profile, info).
+
     Returns (profile, info). info carries supersaturation, tau, time
     spent enhanced, and both diffusion budgets. The enhanced budget is
     quoted at S_max in either case, so it describes the deepest part of
     the layer when the profile is used.
     """
     sp = species.lower()
+    if clusters is not None:
+        # Opt-in boron-interstitial clusters (clusters.py; off by default, adoption open). Box model only.
+        from .clusters import ClusterOptions, anneal_with_clusters
+        if sp != "boron":
+            raise ValueError("clusters apply to boron only (boron-interstitial clusters)")
+        if (depth_dependent or concentration_dependent or supersaturation_override is not None
+                or supersaturation is not None or vacancy_model != "frozen"):
+            raise ValueError("clusters run on the plain box model; they cannot be combined with depth_dependent, "
+                             "concentration_dependent, a supersaturation override or hook, or another vacancy model")
+        opts = ClusterOptions() if clusters is True else clusters
+        return anneal_with_clusters(x_um, c0_cm3, temp_c, time_s, rp_cm, dose_cm2, depth_cm=depth_cm, options=opts)
     if sp not in F_I_TABLE_7_4:
         raise ValueError(
             f"{species}: no Table 7.4 interstitial fraction, so eq 7.52 "
