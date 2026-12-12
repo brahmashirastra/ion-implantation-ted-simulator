@@ -49,7 +49,7 @@ if __name__ == "__main__":
     p.add_argument("--release", action="store_true")
     p.add_argument("--off", action="store_true")
     p.add_argument("--json", action="store_true")
-    p.add_argument("--cdd", action="store_true", help="concentration-dependent diffusion of mobile boron (D-51)")
+    p.add_argument("--cdd", action="store_true", help="concentration-dependent diffusion of mobile boron (D-52)")
     p.add_argument("--no-field", action="store_true")
     p.add_argument("--ted-set", default="icf", choices=["icf", "cowern1999"])
     a = p.parse_args()

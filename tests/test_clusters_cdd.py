@@ -1,4 +1,4 @@
-"""Opt-in concentration-dependent diffusion of the mobile boron in the cluster model (clusters.py, D-51, proposed).
+"""Opt-in concentration-dependent diffusion of the mobile boron in the cluster model (clusters.py, D-52, proposed).
 
 Expectations come from the printed equations, not from the code's earlier output: Fahey, Griffin and Plummer,
 Rev. Mod. Phys. 61, 289 (1989), p.316 eqs 10.18-10.19 (acceptor form D* = h [D0 + D+ p/ni]) and p.338 eq 13.6

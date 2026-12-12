@@ -363,7 +363,8 @@ Register: C-55 (tcad-plan).
   apart from TED_SETS because its duration is not of the eq 8.47 form (D-21: sets are never combined); the
   icf-S + Cowern-D_I C_I* mix that scored best on Hofker is therefore not offered.
 
-## D-51 implant: opt-in concentration-dependent diffusion of mobile boron in the cluster model (proposed)
+## D-52 implant: opt-in concentration-dependent diffusion of mobile boron in the cluster model (proposed)
+- Numbering: D-51 is taken by the charged-interstitial TED correction on branch claude/project-thread-8uwf4a.
 - Choice: `ClusterOptions(concentration_dependent=True)` multiplies the cluster model's TED diffusivity by Fahey,
   Griffin and Plummer 1989 eqs 10.18-10.19 (p.316, page image read 2026-12-12): D* = h [D0 + D+ p/ni], with ICF
   Table 7.3 boron D0, D+ and carriers from mobile boron only (exact neutrality). Non-equilibrium per eq 13.6 (p.338,

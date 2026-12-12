@@ -1,4 +1,4 @@
-"""Double-count check (D-51 vs D-50): how much Fermi-level enhancement sits inside Cowern 1999's measured S.
+"""Double-count check (D-52 vs D-50): how much Fermi-level enhancement sits inside Cowern 1999's measured S.
 
 Cowern et al., PRL 82, 4460 (1999): p.1 "thin, lightly B-doped marker layers" in intrinsic Si; p.2 Fig. 1 (page image
 read Dec 12) shows the as-grown marker peaks just under 1e18 cm^-3. S = D_B / D_B^eq with D_B^eq Fair's intrinsic

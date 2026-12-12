@@ -1,4 +1,4 @@
-"""Cluster model with and without concentration-dependent diffusion (D-51) on every Hofker 1975 boron curve held.
+"""Cluster model with and without concentration-dependent diffusion (D-52) on every Hofker 1975 boron curve held.
 
 Research script (Dec 12, thread wyr1ec). Data: the two blind reads of Hofker's thesis Figs 6.1-6.8 and 6.12-6.13
 (tcad-plan branch claude/measured-data-1211, research/1212/hofker/hofker{A,B}-r{1,2}.csv), merged in log space
