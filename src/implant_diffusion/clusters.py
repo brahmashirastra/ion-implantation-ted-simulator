@@ -27,8 +27,24 @@ The supersaturation S and the store's drain rate are the ICF box model's (ted.su
 both interstitial sets; only D_I and C_I* inside the cluster rates change with `interstitial_set`. Choosing "cd2001"
 therefore mixes sources (ICF S and tau with C&D D_I and C_I*); it is a sensitivity set, stated as such.
 
+- concentration_dependent (option, default False): the mobile boron diffuses with the equilibrium extrinsic
+  diffusivity of Fahey, Griffin and Plummer, Rev. Mod. Phys. 61, 289 (1989), p.316 eqs 10.17-10.19 (page image read
+  2026-12-12), acceptor form D* = h [D0 + D+ (p/ni)], h = 1 + (C/2ni) [(C/2ni)^2 + 1]^(-1/2) (the same h as ICF eq
+  7.41), with the icf Table 7.3 terms D0 and D+ (ICF eq 7.44). Carriers come from the mobile boron only, by exact
+  charge neutrality p = C/2 + sqrt(C^2/4 + ni^2) (diffusivity.carrier_concentration, Athena eq 3-6); clustered boron
+  is inactive, and the eq 10.19 assumption (Fermi level set by the ionized dopant) is the one Fahey states on p.316.
+  Under TED the whole of D* is multiplied by S: eq 13.6 (p.338, page image read) with f_I = 1 for boron gives
+  D/D* = C_I/C_I*. Joining eq 10.18 (equilibrium, extrinsic) with eq 13.6 (dilute, non-equilibrium) assumes every
+  charge state of the interstitial carries the same supersaturation; that is a model assumption, not printed.
+  With field=False the h factor is left out (a sensitivity switch; eq 10.17 includes it). Far below ni, D* -> D0 + D+,
+  the intrinsic value used without this option.
+- ted_set (option, default "icf"): "cowern1999" takes the box S and tau from ted.cowern1999_supersaturation and
+  ted.cowern1999_tau_s (D-50) instead of eqs 8.43 / 8.47. The cluster rates keep the interstitial set's D_I and C_I*.
+
 Numerics: uniform grid, reflecting (zero-flux) at both ends, backward Euler for diffusion (Thomas algorithm, numpy
-only), backward-Euler Newton per node for the cluster reaction, operator split. Within a step the enhanced time is
+only; with concentration_dependent, a tridiagonal solve with face D = mean of the two node values, as in
+extrinsic.py, D taken from a predictor step and re-solved once from the start-of-step profile), backward-Euler Newton
+per node for the cluster reaction, operator split. Within a step the enhanced time is
 min(dt, store / drain), so the transient ends inside a step instead of at its edge.
 
 Units: depth in um at the interface, cm inside; time in s; C in cm^-3; dose in cm^-2.
@@ -43,7 +59,7 @@ import numpy as np
 
 from . import ted
 from .adapters import kt_ev
-from .diffusivity import intrinsic_diffusivity
+from .diffusivity import DEFAULT_DIFFUSIVITY_SET, _component, intrinsic_diffusivity, ni_intrinsic
 from .refusals import check_nonnegative, check_positive, check_temperature
 
 # Chakravarthi & Dunham, JAP 89, 3650 (2001), author copy, page images (Table I p.3651, Table II p.3651, p.3650 eq 2).
@@ -75,6 +91,9 @@ class ClusterOptions:
     r_trap: float = R_TRAP_FIT
     release: bool = False
     n_steps: int = 4000
+    concentration_dependent: bool = False
+    field: bool = True
+    ted_set: str = "icf"
 
     def __post_init__(self):
         if self.interstitial_set not in INTERSTITIAL_SETS:
@@ -84,6 +103,11 @@ class ClusterOptions:
             raise ClusterError(f"r_trap (interstitials per clustered boron) must be finite and not negative; got {r!r}")
         if int(self.n_steps) < 10:
             raise ClusterError("n_steps must be at least 10")
+        if self.ted_set not in ted.BOX_TED_SETS:
+            raise ClusterError(f"ted_set must be one of {ted.BOX_TED_SETS}; got {self.ted_set!r}")
+        for name in ("release", "concentration_dependent", "field"):
+            if not isinstance(getattr(self, name), bool):
+                raise ClusterError(f"{name} must be True or False")
 
 
 @dataclass
@@ -143,6 +167,41 @@ def equilibrium_clustered(c_total, temp_c, supersaturation=1.0, interstitial_set
         up = 3.0 * a * (ct - mid) ** 3 > b * mid
         lo, hi = np.where(up, mid, lo), np.where(up, hi, mid)
     return 0.5 * (lo + hi)
+
+
+def mobile_boron_diffusivity(c_mobile_cm3, temp_c, field=True):
+    """
+    Equilibrium extrinsic boron diffusivity D*(C) per node, cm^2/s (Fahey et al. 1989 eqs 10.18-10.19, acceptor form,
+    icf Table 7.3 terms): D* = h [D0 + D+ p/ni], p by exact neutrality from the mobile boron. Multiply by S for TED.
+    """
+    t = check_temperature(temp_c)
+    c = np.asarray(c_mobile_cm3, dtype=float)
+    if not np.all(np.isfinite(c)) or np.any(c < 0.0):
+        raise ClusterError("concentrations must be finite and not negative")
+    ni = ni_intrinsic(t)
+    d0 = _component("boron", "D0", t, DEFAULT_DIFFUSIVITY_SET)
+    dp = _component("boron", "Dp", t, DEFAULT_DIFFUSIVITY_SET)
+    p = 0.5 * c + np.sqrt((0.5 * c) ** 2 + ni * ni)       # carrier_concentration, vectorized
+    d = d0 + dp * p / ni
+    if field:
+        d = d * (1.0 + c / np.sqrt(c * c + 4.0 * ni * ni))
+    return d
+
+
+def _variable_implicit(c, d_node, dt, dx):
+    """One backward-Euler step of dC/dt = d/dx (D dC/dx), D at faces = mean of the node values, zero flux at both
+    ends (the same face rule as extrinsic.py). Tridiagonal, solved with scipy's banded solver."""
+    from scipy.linalg import solve_banded
+
+    n = c.size
+    df = 0.5 * (d_node[1:] + d_node[:-1]) * dt / dx ** 2
+    ab = np.zeros((3, n))
+    ab[1] = 1.0
+    ab[1, :-1] += df
+    ab[1, 1:] += df
+    ab[0, 1:] = -df
+    ab[2, :-1] = -df
+    return solve_banded((1, 1), ab, c)
 
 
 class _Implicit:
@@ -216,8 +275,12 @@ def anneal_with_clusters(x_um, c0_cm3, temp_c, time_s, rp_cm, dose_cm2, depth_cm
         raise ClusterError("concentrations must be finite and not negative")
     dx = dx_um * 1e-4
 
-    s_box = ted.supersaturation(t)
-    tau0 = ted.tau_enhanced_s(t, rp, dose, depth_cm)
+    if opt.ted_set == "cowern1999":
+        s_box = ted.cowern1999_supersaturation(t)
+        tau0 = ted.cowern1999_tau_s(t, rp, dose, depth_cm)
+    else:
+        s_box = ted.supersaturation(t)
+        tau0 = ted.tau_enhanced_s(t, rp, dose, depth_cm)
     drain = dose / tau0 if tau0 > 0 else 0.0
     k = cluster_constants(t, opt.interstitial_set)
     d_b = k["d_b"]
@@ -231,6 +294,13 @@ def anneal_with_clusters(x_um, c0_cm3, temp_c, time_s, rp_cm, dose_cm2, depth_cm
     solvers = {}
 
     def diffuse(c, d, dt):
+        if opt.concentration_dependent:
+            # predictor with D*(C) of the start-of-step profile, then one re-solve with D* of the predicted profile;
+            # d / d_b is the TED multiplier (S or 1)
+            scale = d / d_b
+            pred = _variable_implicit(c, scale * mobile_boron_diffusivity(c, t, opt.field), dt, dx)
+            mid = np.maximum(0.5 * (c + pred), 0.0)
+            return _variable_implicit(c, scale * mobile_boron_diffusivity(mid, t, opt.field), dt, dx)
         key = (round(d * dt / dx ** 2, 12))
         if key not in solvers:
             if len(solvers) > 64:
@@ -260,6 +330,13 @@ def anneal_with_clusters(x_um, c0_cm3, temp_c, time_s, rp_cm, dose_cm2, depth_cm
                 break
             y = y_new
         d_cl = float(np.sum(y - imm)) * dx               # clustered boron gained this step, cm^-2
+        if on and not opt.release and r > 0.0 and d_cl > 0.0 and r * d_cl > store:
+            # the store cannot give more interstitials than it holds: growth in this step stops when it is empty
+            # (without this cap the first step of a 1e16 anneal traps up to 1.2x the dose and the clustered amount
+            # depends on the step size)
+            grow = np.maximum(y - imm, 0.0) * (store / (r * d_cl))
+            y = imm + grow + np.minimum(y - imm, 0.0)
+            d_cl = float(np.sum(y - imm)) * dx
         imm, mob = y, ct - y
         if on or opt.release:
             store -= r * d_cl
@@ -284,8 +361,11 @@ def anneal_with_clusters(x_um, c0_cm3, temp_c, time_s, rp_cm, dose_cm2, depth_cm
     c_out = mob + imm
     total = float(np.sum(c_out))
     info = {
-        "model": "box TED + C&D 2001 simple B3I clusters + interstitial trapping",
-        "interstitial_set": opt.interstitial_set, "r_trap": r, "release": bool(opt.release),
+        "model": "box TED + C&D 2001 simple B3I clusters + interstitial trapping"
+        + (" + extrinsic D*(C) of mobile boron (Fahey 1989 eqs 10.18-10.19)" if opt.concentration_dependent else ""),
+        "interstitial_set": opt.interstitial_set, "ted_set": opt.ted_set,
+        "concentration_dependent": opt.concentration_dependent,
+        "field": opt.field if opt.concentration_dependent else None, "r_trap": r, "release": bool(opt.release),
         "S": s_box, "tau0_s": tau0, "tau_eff_s": tau_eff, "dt_enhanced_s": t_enh,
         "clustered_cm3": imm, "immobile_fraction": float(np.sum(imm) / total) if total > 0 else 0.0,
         "trapped_cm2": trapped, "store_left_cm2": store,

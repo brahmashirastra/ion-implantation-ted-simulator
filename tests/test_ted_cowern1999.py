@@ -73,7 +73,5 @@ def test_refusals():
     with pytest.raises(ted.TedSetError):
         anneal_with_ted(X, C0, "boron", 800.0, 60.0, RP, 1e14, ted_set=ted.TED_SETS["icf"])
     with pytest.raises(ValueError, match="box model only"):
-        anneal_with_ted(X, C0, "boron", 800.0, 60.0, RP, 1e14, ted_set="cowern1999", clusters=True)
-    with pytest.raises(ValueError, match="box model only"):
         anneal_with_ted(X, C0, "boron", 800.0, 60.0, RP, 1e14, ted_set="cowern1999",
                         ramp={"rate_c_per_min": 100.0})

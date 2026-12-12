@@ -73,6 +73,7 @@ cm^-2, temperature Celsius, time seconds.
 
 from __future__ import annotations
 
+import dataclasses
 import hashlib
 import json
 import warnings
@@ -503,8 +504,8 @@ def anneal_with_ted(x_um, c0_cm3, species, temp_c, time_s, rp_cm,
 
     ted_set (opt-in, default None: the icf eqs 8.43 / 8.47, unchanged): "cowern1999" runs the same box with
     Cowern 1999's S = S0 exp(0.8 eV/kT) and tau = Q L / (D_I C_I* (S - 1)), D_I C_I* = A exp(-4.52 eV/kT), both
-    prefactors fitted (ted.py, D-50). It works with depth_dependent and concentration_dependent and is refused
-    with ramp, clusters, the hook and the override, which carry the icf set in this version.
+    prefactors fitted (ted.py, D-50). It works with depth_dependent, concentration_dependent and clusters (passed on
+    as ClusterOptions.ted_set) and is refused with ramp, the hook and the override, which carry the icf set.
 
     Returns (profile, info). info carries supersaturation, tau, time
     spent enhanced, and both diffusion budgets. With an override, "S" is
@@ -518,7 +519,7 @@ def anneal_with_ted(x_um, c0_cm3, species, temp_c, time_s, rp_cm,
         if not isinstance(ted_set, str) or ted_set not in BOX_TED_SETS:
             raise TedSetError(f"ted_set must be one of {BOX_TED_SETS} (a registered name), got {ted_set!r}")
         if ted_set != DEFAULT_TED_SET:
-            clash = [n for n, v in (("ramp", ramp), ("clusters", clusters), ("supersaturation", supersaturation),
+            clash = [n for n, v in (("ramp", ramp), ("supersaturation", supersaturation),
                                     ("supersaturation_override", supersaturation_override)) if v is not None]
             if clash:
                 raise ValueError(f"ted_set {ted_set!r} runs on the box model only in this version; refused with "
@@ -533,6 +534,10 @@ def anneal_with_ted(x_um, c0_cm3, species, temp_c, time_s, rp_cm,
             raise ValueError("clusters run on the plain box model; they cannot be combined with depth_dependent, "
                              "concentration_dependent, a supersaturation override or hook, or another vacancy model")
         opts = ClusterOptions() if clusters is True else clusters
+        if ted_set is not None and isinstance(opts, ClusterOptions) and ted_set != opts.ted_set:
+            if opts.ted_set != DEFAULT_TED_SET:
+                raise ValueError(f"ted_set {ted_set!r} disagrees with the cluster options' ted_set {opts.ted_set!r}")
+            opts = dataclasses.replace(opts, ted_set=ted_set)
         return anneal_with_clusters(x_um, c0_cm3, temp_c, time_s, rp_cm, dose_cm2, depth_cm=depth_cm, options=opts)
     if sp not in F_I_TABLE_7_4:
         raise ValueError(
