@@ -316,3 +316,10 @@ Chosen: the Track default (item 3): eq 8.34 stays as printed and is labelled a l
 Consequence: boron between 1.6e15 and 1e17 no longer warns; `amorphization_dose_cm2` in the info is 1e17 for boron; the live TED panel title follows. Figure 8 caption corrected. No computed profile changes.
 Decided by: the assistant on the Track default; the maintainer decides.
 Register: IM-11 (tcad-plan).
+
+## D-47 implant: screen oxide takes one oxide loss and one stopping model (proposed)
+Context: referee audit 2026-12-12, findings 2 and 3, in `screen_oxide_profile`, which no README figure, script or interactive path calls. The dose was cut by eq 8.19 and then placed in an unnormalised Gaussian whose x < 0 part (the oxide again) was dropped; t_eq divided the ICF Table 8.1 silicon range by the Gibbons oxide range.
+Chosen: the Track default (item 1): normalise the shifted Gaussian on x >= 0 to the eq 8.19 dose (analytic fraction, grid independent); t_eq = t_ox Rp_Si,Gibbons / Rp_SiO2,Gibbons, subtracted from the silicon range in use.
+Consequence, 1e15 through 20 nm, NB 1e17 (research/1212/implant-fixes/screen_before.txt, screen_after.txt): As 50 keV dose in Si 5.39e14 -> 7.60e14, Rs 156 -> 111 ohm/sq, x_j 67.6 -> 71.7 nm; P 30 keV 6.22e14 -> 7.80e14, Rs 135 -> 108, x_j 84.0 -> 91.8 nm; Sb 100 keV t_eq 41.0 -> 24.2 nm, x_j 142.7 -> 159.7 nm; B 30 keV x_j 266.9 -> 270.5 nm. Self-test 8 now compares the zero-thickness limit with the bare shape scaled to the eq 8.19 dose.
+Decided by: the assistant on the Track default; the maintainer decides.
+Register: none.

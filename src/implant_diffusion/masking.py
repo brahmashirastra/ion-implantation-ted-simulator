@@ -105,7 +105,12 @@ def silicon_equivalent_thickness_um(t_ox_um, species, energy_kev):
         t_eq = t_ox Rp_Si / Rp_ox
 
     Both ranges come from Gibbons, the silicon one from the silicon sheets
-    and the oxide one from the dioxide sheets, at the same energy.
+    and the oxide one from the dioxide sheets, at the same energy, so the
+    ratio is taken within one stopping model. (Before Dec 12 the code
+    divided the ICF Table 8.1 silicon range by the Gibbons oxide range,
+    which made t_eq 12-69 % too large, most for antimony; referee audit
+    finding 3.) The caller subtracts t_eq from whichever silicon range
+    it uses.
 
     This is a stated construction rather than a printed model. No source here
     gives a two-layer implant treatment; what is sourced is the pair of
@@ -114,7 +119,7 @@ def silicon_equivalent_thickness_um(t_ox_um, species, energy_kev):
     makes eq 8.16 work, and it ignores the extra straggle a layer boundary
     adds.
     """
-    rp_si, _ = range_statistics(species, energy_kev)
+    rp_si = gibbons_moments(species, energy_kev)[0]
     rp_ox, _ = sio2_range_statistics(species, energy_kev)
     return float(t_ox_um) * rp_si / rp_ox
 
@@ -127,7 +132,11 @@ def screen_oxide_profile(x_um, species, energy_kev, dose_cm2, t_ox_um):
     The peak sits shallower than a bare implant by the equivalent thickness,
     since that much range was spent getting through the oxide, and the dose
     reaching the silicon is the part of the oxide profile that gets past
-    t_ox, by eq 8.19.
+    t_ox, by eq 8.19. That dose is the oxide's whole loss, so the shifted
+    Gaussian is normalised to it on x >= 0; the part of the shifted shape
+    that would sit at x < 0 is the oxide again and is not taken a second
+    time. (Before Dec 12 it was, cutting As 50 keV through 20 nm by a
+    further 29 %; referee audit finding 2.)
 
     Returns (concentration array, info). info carries the equivalent
     thickness, the shifted range, and the transmitted dose, so the cost of
@@ -151,14 +160,18 @@ def screen_oxide_profile(x_um, species, energy_kev, dose_cm2, t_ox_um):
             f"which exceeds the {rp_si:g} um range of {species} at "
             f"{energy_kev:g} keV. The oxide is a mask at this energy, not a "
             f"screen; use mask_thickness_um and transmitted_dose_cm2.")
-    return gaussian_profile(x_um, q_through, rp_shift, drp_si), info
+    # Fraction of the shifted Gaussian on x >= 0, analytic so the result
+    # does not depend on the grid passed.
+    inside = 0.5 * math.erfc(-rp_shift / (math.sqrt(2.0) * float(drp_si)))
+    info["shape_fraction_in_si"] = inside
+    return gaussian_profile(x_um, q_through / inside, rp_shift, drp_si), info
 
 
 # Self-tests. Targets are the two printed answers of the gate-masking
 # example, the eq 8.15 round trip, and the eq 8.17 tail integral that
 # eq 8.19 stands for.
 from .profiles import gaussian_profile
-from .range_tables import range_statistics, sio2_range_statistics
+from .range_tables import gibbons_moments, range_statistics, sio2_range_statistics
 
 
 def _selftest(check=lambda label: None):
@@ -276,13 +289,19 @@ def _selftest(check=lambda label: None):
     expected = 0.5 * math.erfc(rp_ox0 / (math.sqrt(2.0) * drp_ox0))
     assert abs(i_thin["Rp_shifted_um"] - rp_bare) / rp_bare < 1e-6
     assert abs(above_surface - expected) < 1e-9
-    worst = float(np.max(np.abs(
-        c_thin - gaussian_profile(xs, i_thin["dose_transmitted_cm2"],
-                                  rp_bare, drp_bare))))
+    # Since Dec 12 the profile in the silicon carries the eq 8.19 dose
+    # (normalised on x >= 0, one oxide loss), so the shape is the bare one
+    # scaled to that dose.
+    bare = gaussian_profile(xs, 1.0, rp_bare, drp_bare)
+    bare *= i_thin["dose_transmitted_cm2"] / (np.trapezoid(bare, xs) * 1e-4)
+    worst = float(np.max(np.abs(c_thin - bare)))
+    q_si = np.trapezoid(c_thin, xs) * 1e-4
+    assert abs(q_si / i_thin["dose_transmitted_cm2"] - 1.0) < 1e-6
     print(f"(8) a zero-thickness screen returns the bare implant: range to "
           f"1e-6, dose short by {above_surface:.2%}, which is exactly the "
-          f"Gaussian tail sitting above the surface, and the profile to "
-          f"{worst / c_thin.max():.1e} of peak")
+          f"Gaussian tail sitting above the surface in eq 8.19, the silicon "
+          f"holding that dose to {abs(q_si / i_thin['dose_transmitted_cm2'] - 1):.0e}, "
+          f"and the profile to {worst / c_thin.max():.1e} of peak")
     # The residual is the test thickness itself: 1e-9 um of oxide is about
     # 1.3e-9 um of silicon equivalent against a 0.127 um range, so the peak
     # moves by a part in 1e8 and the profile follows.
