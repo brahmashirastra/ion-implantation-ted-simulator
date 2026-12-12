@@ -343,3 +343,9 @@ Not chosen: a default ramp rate. No source held here gives the heat-up of the me
 result depends on them and on the diffusivity set.
 Decided by: the assistant (opt-in feature, Adé asked for it off by default); the maintainer decides.
 Register: proposed new conflict entry, isothermal vs heat-up ramp (tcad-plan, Adé files).
+
+## D-44 implant: opt-in boron-interstitial cluster model, off by default (proposed)
+Context: the +1 box model is about 12 times high for 1e15 cm^-2 boron at 900 C (Hofker 1975 Table 6-I). A research run (tcad-plan research/1211, research/1212) found that clusters which also trap interstitials remove most of the gap.
+Chosen: `clusters.py`, the Chakravarthi-Dunham 2001 simple neutral B3I model (constants from its page images) on the box model, plus interstitial trapping with r = 2 interstitials per clustered boron. r is FITTED to Table 6-I at 900 C; with the ICF interstitial set any r from about 1.8 to 3.6 keeps all six rows in band, the C&D set keeps none. It is reached only through `anneal_with_ted(..., clusters=...)`; the default anneal is unchanged. Out of the fit it fails at 700 C, at 21 h / 800 C and on the peak-height trend (research/1212 report), so it is not made the default.
+Decided by: proposed by the assistant, 2026-12-12; adopting it is the maintainer's choice (Track tcad-defer-1211-bic-adopt).
+Register: C-55 (tcad-plan).

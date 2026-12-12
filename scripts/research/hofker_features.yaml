@@ -1,0 +1,21 @@
+# Profile features read from Hofker 1975 (Philips Res. Repts Suppl. 8) page images rendered at 250 dpi (tcad-plan
+# sources, PDF pages 79 and 83), on a drawn grid (0.02 um, 1-2-3-5-7 decades), Dec 12 2026, this thread.
+# Read accuracy: about +-0.01 um in depth, +-5 % in concentration (two independent curves of the same 800 C anneal,
+# Fig 6.2 and Fig 6.8, agree within 0.005 um). Depths in um where the curve crosses the level going deeper.
+# 70 keV boron, 35 min anneals unless stated.
+fig6_1_dose_1e14:   # PDF p.79 top
+  none:  {d1e18: 0.364, d3e17: 0.446, d1_2e17: 0.488}
+  700:   {d1e18: 0.376, d3e17: 0.476, d1_2e17: 0.545}
+  800:   {d1e18: 0.441, d3e17: 0.531, d1_2e17: 0.601}
+  900:   {d1e18: 0.429, d3e17: 0.509, d1_2e17: 0.565}
+  1000:  {d1e18: 0.485, d3e17: 0.593, d1_2e17: 0.687}
+fig6_2_dose_1e15:   # PDF p.79 bottom; peak = annealed peak / unannealed peak (unannealed ~7e19)
+  none:  {d1e18: 0.485, d3e17: 0.576, d1_2e17: 0.643}
+  700:   {d1e18: 0.509, d3e17: 0.632, d1_2e17: 0.732, peak: 1.0}
+  800:   {d1e18: 0.551, d3e17: 0.640, d1_2e17: 0.717, peak: 1.0}
+  900:   {d1e18: 0.566, d3e17: 0.655, d1_2e17: 0.745, peak: 0.70}
+  1000:  {d1e18: 0.648, d3e17: 0.704, d1_2e17: 0.766, peak: 0.38}
+fig6_8_dose_1e15_800C:   # PDF p.83; time in s
+  none:   {d1e18: 0.483, d3e17: 0.579, d1_2e17: 0.640}
+  2100:   {d1e18: 0.545, d3e17: 0.644, d1_2e17: 0.712, peak: 1.0}
+  75600:  {d1e18: 0.598, d3e17: 0.699, d1_2e17: 0.776, peak: 0.87}

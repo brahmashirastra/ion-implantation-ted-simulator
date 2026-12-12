@@ -6424,3 +6424,229 @@ records:
     from: um
     to: cm
   uncertainty: *id002
+- site: clusters.py#CD2001_C_SI_CM3
+  quantity: lattice sites per cm^3 in K_eq (eq 2)
+  code_units: cm^-3
+  printed:
+    text: 5e22
+    units: cm^-3
+    transcribed_from: chakravarthi2001 author copy, p.3650 text under eq 2 ('~5 x 10^22 cm^-3'), page image read 2026-12-12
+      (boron cluster module run)
+  uncertainty:
+    status: not_stated
+    checked: 'chakravarthi2001 p.3650 text under eq 2 (''~5 x 10^22 cm^-3''): no uncertainty printed'
+  source:
+    key: chakravarthi2001
+    citation: Chakravarthi, S.; Dunham, S. T., A simple continuum model for boron clustering based on atomistic calculations,
+      J. Appl. Phys. 89, 3650 (2001)
+    doi: 10.1063/1.1352576
+    page_pdf: 1
+    locator: JAP 89 p.3650 text under eq 2 ('~5 x 10^22 cm^-3')
+  status: verified in print
+  verified_by:
+    ref: research/1212 boron-cluster-module-report
+    method: page image of the author copy (dunham.ece.uw.edu), cloud browser, 2026-12-12
+- site: clusters.py#CD2001_R_CAP_CM
+  quantity: capture radius r_cap
+  code_units: cm
+  printed:
+    text: '0.27'
+    units: nm
+    transcribed_from: chakravarthi2001 author copy, p.3651 Table II, r_cap, page image read 2026-12-12 (boron cluster module
+      run)
+  uncertainty:
+    status: not_stated
+    checked: 'chakravarthi2001 p.3651 Table II, r_cap: no uncertainty printed'
+  source:
+    key: chakravarthi2001
+    citation: Chakravarthi, S.; Dunham, S. T., A simple continuum model for boron clustering based on atomistic calculations,
+      J. Appl. Phys. 89, 3650 (2001)
+    doi: 10.1063/1.1352576
+    page_pdf: 2
+    locator: JAP 89 p.3651 Table II, r_cap
+  status: verified in print
+  verified_by:
+    ref: research/1212 boron-cluster-module-report
+    method: page image of the author copy (dunham.ece.uw.edu), cloud browser, 2026-12-12
+- site: clusters.py#CD2001_EB_B_I_TO_BI_EV
+  quantity: binding energy B + I -> Bi
+  code_units: eV
+  printed:
+    text: '0.7'
+    units: eV
+    transcribed_from: chakravarthi2001 author copy, p.3651 Table I, page image read 2026-12-12 (boron cluster module run)
+  uncertainty:
+    status: not_stated
+    checked: 'chakravarthi2001 p.3651 Table I: no uncertainty printed'
+  source:
+    key: chakravarthi2001
+    citation: Chakravarthi, S.; Dunham, S. T., A simple continuum model for boron clustering based on atomistic calculations,
+      J. Appl. Phys. 89, 3650 (2001)
+    doi: 10.1063/1.1352576
+    page_pdf: 2
+    locator: JAP 89 p.3651 Table I
+  status: verified in print
+  verified_by:
+    ref: research/1212 boron-cluster-module-report
+    method: page image of the author copy (dunham.ece.uw.edu), cloud browser, 2026-12-12
+- site: clusters.py#CD2001_EB_BI_B_TO_B2I_EV
+  quantity: binding energy BiB -> B2I
+  code_units: eV
+  printed:
+    text: '1.3'
+    units: eV
+    transcribed_from: chakravarthi2001 author copy, p.3651 Table I, page image read 2026-12-12 (boron cluster module run)
+  uncertainty:
+    status: not_stated
+    checked: 'chakravarthi2001 p.3651 Table I: no uncertainty printed'
+  source:
+    key: chakravarthi2001
+    citation: Chakravarthi, S.; Dunham, S. T., A simple continuum model for boron clustering based on atomistic calculations,
+      J. Appl. Phys. 89, 3650 (2001)
+    doi: 10.1063/1.1352576
+    page_pdf: 2
+    locator: JAP 89 p.3651 Table I
+  status: verified in print
+  verified_by:
+    ref: research/1212 boron-cluster-module-report
+    method: page image of the author copy (dunham.ece.uw.edu), cloud browser, 2026-12-12
+- site: clusters.py#CD2001_EB_B2I_BI_TO_B3I2_EV
+  quantity: binding energy B2I + Bi -> B3I2
+  code_units: eV
+  printed:
+    text: '-0.1'
+    units: eV
+    transcribed_from: chakravarthi2001 author copy, p.3651 Table I; p.3652 eq 10, page image read 2026-12-12 (boron cluster
+      module run)
+  uncertainty:
+    status: not_stated
+    checked: 'chakravarthi2001 p.3651 Table I; p.3652 eq 10: no uncertainty printed'
+  source:
+    key: chakravarthi2001
+    citation: Chakravarthi, S.; Dunham, S. T., A simple continuum model for boron clustering based on atomistic calculations,
+      J. Appl. Phys. 89, 3650 (2001)
+    doi: 10.1063/1.1352576
+    page_pdf: 2
+    locator: JAP 89 p.3651 Table I; p.3652 eq 10
+  status: verified in print
+  verified_by:
+    ref: research/1212 boron-cluster-module-report
+    method: page image of the author copy (dunham.ece.uw.edu), cloud browser, 2026-12-12
+- site: clusters.py#CD2001_EB_B3I_I_TO_B3I2_EV
+  quantity: binding energy B3I + I -> B3I2
+  code_units: eV
+  printed:
+    text: '-1.3'
+    units: eV
+    transcribed_from: chakravarthi2001 author copy, p.3651 Table I; p.3652 eq 10, page image read 2026-12-12 (boron cluster
+      module run)
+  uncertainty:
+    status: not_stated
+    checked: 'chakravarthi2001 p.3651 Table I; p.3652 eq 10: no uncertainty printed'
+  source:
+    key: chakravarthi2001
+    citation: Chakravarthi, S.; Dunham, S. T., A simple continuum model for boron clustering based on atomistic calculations,
+      J. Appl. Phys. 89, 3650 (2001)
+    doi: 10.1063/1.1352576
+    page_pdf: 2
+    locator: JAP 89 p.3651 Table I; p.3652 eq 10
+  status: verified in print
+  verified_by:
+    ref: research/1212 boron-cluster-module-report
+    method: page image of the author copy (dunham.ece.uw.edu), cloud browser, 2026-12-12
+- site: clusters.py#CD2001_DI_PREFACTOR_CM2S
+  quantity: interstitial diffusivity prefactor
+  code_units: cm^2/s
+  printed:
+    text: '0.158'
+    units: cm^2/s
+    transcribed_from: chakravarthi2001 author copy, p.3651 Table II, D_I, page image read 2026-12-12 (boron cluster module
+      run)
+  uncertainty:
+    status: not_stated
+    checked: 'chakravarthi2001 p.3651 Table II, D_I: no uncertainty printed'
+  source:
+    key: chakravarthi2001
+    citation: Chakravarthi, S.; Dunham, S. T., A simple continuum model for boron clustering based on atomistic calculations,
+      J. Appl. Phys. 89, 3650 (2001)
+    doi: 10.1063/1.1352576
+    page_pdf: 2
+    locator: JAP 89 p.3651 Table II, D_I
+  status: verified in print
+  verified_by:
+    ref: research/1212 boron-cluster-module-report
+    method: page image of the author copy (dunham.ece.uw.edu), cloud browser, 2026-12-12
+- site: clusters.py#CD2001_DI_ENERGY_EV
+  quantity: interstitial diffusivity energy
+  code_units: eV
+  printed:
+    text: '1.37'
+    units: eV
+    transcribed_from: chakravarthi2001 author copy, p.3651 Table II, D_I, page image read 2026-12-12 (boron cluster module
+      run)
+  uncertainty:
+    status: not_stated
+    checked: 'chakravarthi2001 p.3651 Table II, D_I: no uncertainty printed'
+  source:
+    key: chakravarthi2001
+    citation: Chakravarthi, S.; Dunham, S. T., A simple continuum model for boron clustering based on atomistic calculations,
+      J. Appl. Phys. 89, 3650 (2001)
+    doi: 10.1063/1.1352576
+    page_pdf: 2
+    locator: JAP 89 p.3651 Table II, D_I
+  status: verified in print
+  verified_by:
+    ref: research/1212 boron-cluster-module-report
+    method: page image of the author copy (dunham.ece.uw.edu), cloud browser, 2026-12-12
+- site: clusters.py#CD2001_DICI_PREFACTOR
+  quantity: D_I C_I* prefactor
+  code_units: 1/cm/s
+  printed:
+    text: 1.5e26
+    units: 1/cm/s
+    transcribed_from: chakravarthi2001 author copy, p.3651 Table II, D_I C_I*, page image read 2026-12-12 (boron cluster module
+      run)
+  uncertainty:
+    status: not_stated
+    checked: 'chakravarthi2001 p.3651 Table II, D_I C_I*: no uncertainty printed'
+  source:
+    key: chakravarthi2001
+    citation: Chakravarthi, S.; Dunham, S. T., A simple continuum model for boron clustering based on atomistic calculations,
+      J. Appl. Phys. 89, 3650 (2001)
+    doi: 10.1063/1.1352576
+    page_pdf: 2
+    locator: JAP 89 p.3651 Table II, D_I C_I*
+  status: verified in print
+  verified_by:
+    ref: research/1212 boron-cluster-module-report
+    method: page image of the author copy (dunham.ece.uw.edu), cloud browser, 2026-12-12
+- site: clusters.py#CD2001_DICI_ENERGY_EV
+  quantity: D_I C_I* energy
+  code_units: eV
+  printed:
+    text: '4.95'
+    units: eV
+    transcribed_from: chakravarthi2001 author copy, p.3651 Table II, D_I C_I*, page image read 2026-12-12 (boron cluster module
+      run)
+  uncertainty:
+    status: not_stated
+    checked: 'chakravarthi2001 p.3651 Table II, D_I C_I*: no uncertainty printed'
+  source:
+    key: chakravarthi2001
+    citation: Chakravarthi, S.; Dunham, S. T., A simple continuum model for boron clustering based on atomistic calculations,
+      J. Appl. Phys. 89, 3650 (2001)
+    doi: 10.1063/1.1352576
+    page_pdf: 2
+    locator: JAP 89 p.3651 Table II, D_I C_I*
+  status: verified in print
+  verified_by:
+    ref: research/1212 boron-cluster-module-report
+    method: page image of the author copy (dunham.ece.uw.edu), cloud browser, 2026-12-12
+- site: clusters.py#R_TRAP_FIT
+  quantity: interstitials removed from the {311} store per clustered boron (fitted)
+  code_units: dimensionless
+  status: design choice
+  decision: D-44
+  printed:
+    text: '2.0'
+    units: dimensionless
