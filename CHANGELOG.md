@@ -4,6 +4,9 @@ All notable changes to this project, in the [Keep a Changelog](https://keepachan
 
 ## [Unreleased]
 
+### Added (2026-12-12)
+- `anneal_with_ted(..., ramp=...)`: opt-in heat-up and cool-down ramps for the box TED anneal (`ted_ramp.py`, D-49); off by default and unchanged when off.
+
 ### Fixed (referee audit, 2026-12-12)
 - `anneal_with_ted` applies an external supersaturation (`supersaturation_override`) for the time given in the new, required `supersaturation_duration_s`, as its own phase beside the implant transient. Before, it lasted only tau (under a second at 1000 C), so the OED route gave no oxidation-enhanced diffusion: boron 1e14 30 keV, dry 1000 C 60 min at S 9.27, x_j 565 nm, now 1295 nm. D-45.
 - `screen_oxide_profile` takes the oxide loss once (profile normalised on x >= 0 to the eq 8.19 dose) and builds the silicon-equivalent thickness from Gibbons silicon and dioxide ranges alike: As 50 keV through 20 nm, dose in Si 5.39e14 -> 7.60e14 cm^-2, Rs 156 -> 111 ohm/sq. D-47.
