@@ -124,7 +124,7 @@ series, and local TRIM runs cover energies below 10 keV.
 | Table 8.1 (`build_implant_profile`) | ICF Table 8.1 | B, P, As, Sb, 10-200 keV | yes |
 | Gibbons moments (`build_implant_profile_gibbons`, `_joined`, `_edgeworth`) | Gibbons, Johnson and Mylroie | 10-1000 keV; skewness to 1.20 | |
 | Pearson by type (`build_profile`) | Ashworth, Oven and Mundin 1990 | bell-shaped region only | |
-| local TRIM runs (`trim_range_statistics`) | local SRIM-2008 runs | 0.5-100 keV, B, P, As | |
+| local TRIM runs (`trim_range_statistics`) | local SRIM-2008 runs | B 0.5-5 keV, P and As 1-10 keV; refused above 10 keV | |
 
 ![Four species at 100 keV](docs/figures/fig01_implant_profiles.png)
 

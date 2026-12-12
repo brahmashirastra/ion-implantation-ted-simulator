@@ -323,3 +323,9 @@ Chosen: the Track default (item 1): normalise the shifted Gaussian on x >= 0 to 
 Consequence, 1e15 through 20 nm, NB 1e17 (research/1212/implant-fixes/screen_before.txt, screen_after.txt): As 50 keV dose in Si 5.39e14 -> 7.60e14, Rs 156 -> 111 ohm/sq, x_j 67.6 -> 71.7 nm; P 30 keV 6.22e14 -> 7.80e14, Rs 135 -> 108, x_j 84.0 -> 91.8 nm; Sb 100 keV t_eq 41.0 -> 24.2 nm, x_j 142.7 -> 159.7 nm; B 30 keV x_j 266.9 -> 270.5 nm. Self-test 8 now compares the zero-thickness limit with the bare shape scaled to the eq 8.19 dose.
 Decided by: the assistant on the Track default; the maintainer decides.
 Register: none.
+
+## D-48 implant: claims corrected (bell-shape floor for every type, Furukawa boron row, docs) (proposed)
+Context: referee audit 2026-12-12, findings 6 and 7, plus two text rows it found wrong.
+Chosen: `build_profile` refuses every Pearson type below the Ashworth eq 10 bell-shape floor, not only type II, as README and the live panel's docstring already said (a type I at gamma -1, beta 2.2 had returned Rp 0.946 for 1.0; no shipped path reaches the floor). `furukawa1972` boron uses Table I(a)'s B* row, 857 A at 100 keV (Eisen electronic stopping; Furukawa's footnote says it fits the measured boron range; page image read 2026-12-12), Track default item 4; the LSS row, 1267 A, is kept labelled and unused. Boron lateral sigma from this source falls 48 % (now 0.7 % from Gibbons dR_perp/sqrt(2) = 851 A). README's TRIM row says B 0.5-5 keV, P and As 1-10 keV (it said 0.5-100 keV). docs/models.md no longer says solubility is "not currently binding": the Hofker comparison runs to 1e15 cm-2, a third of the boron solubility dose at 30 keV.
+Decided by: the assistant on the Track default; the maintainer decides.
+Register: C-13, C-41 (tcad-plan; new registry row imp.furukawa.dX.Bstar.100keV).

@@ -41,11 +41,16 @@ SQRT2 = math.sqrt(2.0)
 
 # Furukawa, Matsumura, Ishiwara 1972, Table I(a) (JJAP 11 p.138): Cartesian <dX> in Angstrom, ions in Si.
 # Registry imp.furukawa.dX.* (VERIFIED VR#27). Only these five entries are transcribed.
+# Boron has two rows on that page: B, with LSS electronic stopping (1267 A at 100 keV), and B*, with Eisen's
+# experimental electronic stopping (857 A), which the footnote says fits the measured boron range. The B* row is
+# used (Track default, referee audit Dec 12 finding 7; page image read Dec 12): it also matches Gibbons
+# dR_perp/sqrt(2) = 851 A, where the B row was 48 % high. The B row is kept below, labelled, unused.
 FURUKAWA_DX_ANGSTROM = {
     "phosphorus": {40.0: 175.0, 60.0: 249.0, 100.0: 393.0},
     "arsenic": {100.0: 146.0},
-    "boron": {100.0: 1267.0},
+    "boron": {100.0: 857.0},          # B* row (Eisen S_e), registry imp.furukawa.dX.Bstar.100keV
 }
+FURUKAWA_DX_BORON_LSS_ANGSTROM = {100.0: 1267.0}  # B row (LSS S_e), registry imp.furukawa.dX.B.100keV
 ANGSTROM_PER_UM = 1e4
 
 # Gibbons, Johnson, Mylroie 1975, LSS sheets for ions in Si, column "lateral standard deviation" in um,
