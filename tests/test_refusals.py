@@ -48,13 +48,26 @@ def _anneal(dose, **kw):
 
 
 def test_amorphizing_dose_warns_and_reports_threshold():
+    """Boron at room temperature: Hofker 1975 p.11 (PDF p.19), a continuous amorphous layer needs > 1e17 cm^-2;
+    eq 8.34's 1.6e15 is Hofker's 77 K value, so 3e15 must not warn (referee audit Dec 12, finding 5)."""
     with pytest.warns(AmorphizingDoseWarning):
-        info = _anneal(3e15)
-    assert info["amorphization_dose_cm2"] == pytest.approx(
-        damage.amorphization_dose_cm2(damage.NSN_B_100KEV_GIBBONS))
+        info = _anneal(1e17)
+    assert info["amorphization_dose_cm2"] == 1e17
+    with warnings.catch_warnings():
+        warnings.simplefilter("error", AmorphizingDoseWarning)
+        _anneal(3e15)
+    assert 1e15 < damage.amorphization_dose_cm2(damage.NSN_B_100KEV_GIBBONS) < 2e15  # ICF text: "> 1e15"
 
 
-@pytest.mark.parametrize("dose,kw", [(5e13, {}), (3e15, {"depth_cm": 5e-6}), (3e15, {"supersaturation_override": 9.0})])
+def test_phosphorus_still_uses_eq_8_34():
+    c0, info = build_implant_profile(X, "phosphorus", 30.0, 3e14)
+    with pytest.warns(AmorphizingDoseWarning):
+        out = anneal_with_ted(X, c0, "phosphorus", 800.0, 1.0, info["Rp_um"] * 1e-4, 3e14)[1]
+    assert out["amorphization_dose_cm2"] == pytest.approx(
+        damage.amorphization_dose_cm2(damage.NSN_P_100KEV_GIBBONS))
+
+
+@pytest.mark.parametrize("dose,kw", [(5e13, {}), (3e15, {"depth_cm": 5e-6}), (3e15, {"supersaturation_override": 9.0, "supersaturation_duration_s": 1.0})])
 def test_no_warning_below_threshold_or_outside_the_closed_form(dose, kw):
     with warnings.catch_warnings():
         warnings.simplefilter("error", AmorphizingDoseWarning)

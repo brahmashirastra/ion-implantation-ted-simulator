@@ -301,3 +301,18 @@ Context: a research run on 2026-12-08 transcribed Hofker 1975 Tables 4-II and 6-
 Chosen: range moments against the accuracy the Gibbons tabulation states (Rp 10 %, straggle and skewness 20 %), because Hofker's own 1-10 % tolerance covers only the measurement; TED within a factor of 2.5; intrinsic diffusivity within 14 %, not widened to let the default pass. The default diffusivity stays `icf`. For the oxidation-enhanced-diffusion handoff no coefficient is calibrated to the AM82 data, because that data would then not test the model; the handoff stays an unvalidated number the caller supplies.
 Decided by: the assistant under the maintainer's delegation, 2026-12-08.
 Register: C-49, C-55 (tcad-plan).
+
+## D-45 implant: an external supersaturation lasts the time it is given (proposed)
+Context: the referee audit of 2026-12-12 (finding 1) ran the OED route, `anneal_with_ted(..., supersaturation_override=S)`, and found the override replaced the eq 8.43 value and so lasted only the implant's tau (0.75 s for boron 1e14 cm^-2, 30 keV at 1000 C). Dry 1000 C 60 min at S 9.27 gave x_j 565 nm against 564 nm inert, with S held for the whole step giving 1288 nm and AM82's measured 3.14x 836 nm.
+Options: A keep, document that the override is a transient value; B a duration argument, the external S as its own phase beside the transient; C read the oxidation repo's S(t) through the hook only.
+Chosen: B, the default on Track (tcad-defer-1212-implantchoices, item 5). `supersaturation_duration_s` is required with the override and may not exceed the anneal. Where the external phase overlaps the eq 8.43 transient the excesses add, S = 1 + (S_ted - 1) + (S_ext - 1): a stated assumption (independent sources, no recombination term), not a printed equation. The amorphization check now runs on this path too, since the implant transient still runs. The f_I convention for an AM82-convention S stays the maintainer's P-03 call.
+Consequence: the same case gives 1295 nm (9.27x applied to boron with f_I 1) or 849 nm at 3.14x; `tests/test_oed_duration.py` checks the budget against the derivation Dt = D* [T + (S_ted - 1) tau + (S_ext - 1) t_ext] to 1e-6. No README figure called the override, so none moves. specs/I7_ted.md (tcad-plan owned) should add the argument.
+Decided by: the assistant on the Track default; the maintainer decides.
+Register: IM-02 (tcad-plan), P-03.
+
+## D-46 implant: boron's amorphization dose at room temperature is Hofker's bound (proposed)
+Context: Figure 8 and the TED warning used eq 8.34's 1.6e15 cm^-2 for boron. Hofker 1975 p.11 (PDF p.19, read 2026-12-12) prints a continuous amorphous layer at 77 K at 1e15, but "> 1e17 ions cm^-2" at room temperature, from dynamic annealing of light-ion damage. Eq 8.34 has no dynamic annealing.
+Chosen: the Track default (item 3): eq 8.34 stays as printed and is labelled a low-temperature limit; the room-temperature warning for boron uses 1e17 (`damage.BORON_AMORPHIZATION_RT_CM2`, a lower bound), phosphorus and arsenic keep eq 8.34 (no room-temperature value in print here).
+Consequence: boron between 1.6e15 and 1e17 no longer warns; `amorphization_dose_cm2` in the info is 1e17 for boron; the live TED panel title follows. Figure 8 caption corrected. No computed profile changes.
+Decided by: the assistant on the Track default; the maintainer decides.
+Register: IM-11 (tcad-plan).

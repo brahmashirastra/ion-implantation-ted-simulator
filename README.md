@@ -206,8 +206,9 @@ stopping time (eq 8.33).
 
 ![Damage](docs/figures/fig08_damage.png)
 
-**Figure 8.** (a) The dose that amorphizes silicon at 100 keV, 1.6e15 cm⁻² for boron, 1.3e14 for phosphorus and
-3.5e13 for arsenic (eq 8.34), against the 5e13 cm⁻² of the section 8.9 example (dashed). (b) A timeline of the stages
+**Figure 8.** (a) The dose that amorphizes silicon at 100 keV by eq 8.34, 1.6e15 cm⁻² for boron, 1.3e14 for
+phosphorus and 3.5e13 for arsenic. Eq 8.34 has no dynamic annealing: for boron its value is the one Hofker 1975 (p.11)
+finds at 77 K, while at room temperature boron needs more than 1e17 cm⁻². Shown against the 5e13 cm⁻² of the section 8.9 example (dashed). (b) A timeline of the stages
 on a log time axis: the stopping time of eq 8.33 at 10, 100 and 200 keV (left to right in each species row), then
 the cascade recombination and the anneal timescales of section 8.8. Nuclear
 stopping comes from the Gibbons sheets at 100 keV (31.45 keV/um for boron) and
@@ -274,7 +275,10 @@ The same box stepped with and without the start-up, against the exact semi-discr
 The TED module has the closed forms of ICF section 8.9, the steady supersaturation (eq 8.43) and the transient
 duration (eq 8.47), and an anneal that applies them to an implant, either with the box model of figure 8.47 or with
 the depth profile of figure 8.39. It also accepts a supersaturation supplied from outside, for example from
-oxidation, as a number.
+oxidation, as a number together with the time it acts (`supersaturation_override` with `supersaturation_duration_s`,
+for an oxidation the oxidizing step's length). It runs as its own phase beside the implant's transient, the two
+excesses adding while they overlap; an override without a duration is refused. (Before Dec 12 the override lasted
+only the implant's tau, under a second at 1000 C, so it gave no oxidation-enhanced diffusion.)
 
 | set | source | range | default? |
 |---|---|---|---|
@@ -354,9 +358,10 @@ The package refuses these inputs:
 - unknown mobility models, start-ups or boundary kinds, and a structure file whose version, units or hash do not
   match.
 
-`anneal_with_ted` warns (`AmorphizingDoseWarning`) when the dose reaches the amorphization dose of eq 8.34, where
-the closed-form TED transient does not apply. The threshold uses nuclear stopping at 100 keV for every energy and
-is not computed for antimony. Passing these checks does not mean a temperature is inside the range a diffusivity
+`anneal_with_ted` warns (`AmorphizingDoseWarning`) when the dose reaches the amorphization dose, where the
+closed-form TED transient does not apply: eq 8.34 for phosphorus and arsenic (nuclear stopping at 100 keV for every
+energy), and Hofker's room-temperature bound of 1e17 cm⁻² for boron, since eq 8.34 gives boron's 77 K value. It is
+not computed for antimony. Passing these checks does not mean a temperature is inside the range a diffusivity
 fit was measured over: only `haddara2000` prints one.
 
 A lateral `placeholder` runs, but every output flags it as `status: placeholder`, and `hobler1987` is flagged as

@@ -60,8 +60,10 @@ anneal, and what the resulting junction measures electrically.
 Dopant motion under a point-defect perturbation is in scope whatever drives
 the perturbation. Implant damage drives it here, and that is transient
 enhanced diffusion, computed from eq 8.43. A perturbation from elsewhere is
-accepted as a number: `anneal_with_ted` takes a `supersaturation_override`,
-and `segregation.py` takes an oxide growth rate. Nothing here models
+accepted as a number: `anneal_with_ted` takes a `supersaturation_override`
+with the time it acts, `supersaturation_duration_s` (the oxidizing step's
+length; refused without it), and runs it as its own phase beside the
+implant's transient, and `segregation.py` takes an oxide growth rate. Nothing here models
 oxidation, and no module computes an oxide thickness.
 
 The companion Deal-Grove project owns oxide growth and supplies those

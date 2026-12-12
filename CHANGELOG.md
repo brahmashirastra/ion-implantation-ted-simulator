@@ -4,6 +4,10 @@ All notable changes to this project, in the [Keep a Changelog](https://keepachan
 
 ## [Unreleased]
 
+### Fixed (referee audit, 2026-12-12)
+- `anneal_with_ted` applies an external supersaturation (`supersaturation_override`) for the time given in the new, required `supersaturation_duration_s`, as its own phase beside the implant transient. Before, it lasted only tau (under a second at 1000 C), so the OED route gave no oxidation-enhanced diffusion: boron 1e14 30 keV, dry 1000 C 60 min at S 9.27, x_j 565 nm, now 1295 nm. D-45.
+- Boron's room-temperature amorphization warning uses Hofker 1975's > 1e17 cm^-2; eq 8.34's 1.6e15 is the 77 K value (Figure 8 caption corrected). D-46.
+
 ### Added
 - Provenance records for every constant and a checker that rebuilds each chain from the printed text (`scripts/check_provenance.py`); unit-typed functions in `typed.py` (pint); SymPy re-derivations in `tests/derivations/`; source uncertainties carried into results (`uncertainty.py`). New dependencies pyyaml and pint; sympy in `dev`. D-35.
 
