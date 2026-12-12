@@ -74,7 +74,7 @@ def partition(mob, imm, a_coef, ni):
 
 
 def anneal(x_um, c0, temp_c, time_s, rp_cm, dose, r=2.0, ci0=1.0, extrinsic=False, m_tau=1.0, b2i=True, n_steps=2000,
-           diss=None, release=False):
+           diss=None, release=False, burst_s=0.0, burst_frac=1.0, burst_r=None):
     t_k = temp_c + 273.15
     kt = K_BOLTZ_EV * t_k
     dx = (x_um[1] - x_um[0]) * 1e-4
@@ -87,6 +87,21 @@ def anneal(x_um, c0, temp_c, time_s, rp_cm, dose, r=2.0, ci0=1.0, extrinsic=Fals
     k2 = TABLE3_PREF * math.exp(E_B2I0_EV / kt)
     imm = np.zeros_like(c0); mob = c0.copy(); store = dose
     ipk = int(np.argmax(c0)); held_pk = 0.0
+    if burst_s > 0.0:
+        # initial burst: before {311} form, free interstitials ~ burst_frac * the implanted profile ("+1"), no diffusion
+        ci_x = burst_frac * c0
+        a, b = cl._rates(k, ci_x)
+        y = imm.copy()
+        for _ in range(50):
+            dtb = burst_s / 50
+            prev = y.copy()
+            for _ in range(60):
+                f = y - prev - dtb * (3.0 * a * (c0 - y) ** 3 - b * y)
+                fp = 1.0 + dtb * (9.0 * a * (c0 - y) ** 2 + b)
+                y = np.clip(y - f / fp, 0.0, c0)
+        imm, mob = y, c0 - y
+        store -= (r if burst_r is None else burst_r) * float(np.sum(imm)) * dx
+        store = max(store, 0.0)
     t_now = 0.0
     for t1 in cl._time_edges(time_s, tau0, n_steps)[1:]:
         dt = t1 - t_now
@@ -138,7 +153,8 @@ def run_cd(args):
         rp = rt.range_statistics("boron", float(case["energy_kev"]))[0] * 1e-4
         m = HOFKER_M_TAU[case["temp_c"]] if args.calib == "tau" else 1.0
         c1, info = anneal(cd.XU, c0, case["temp_c"], float(case["time_s"]), rp, float(case["dose_cm2"]), r=args.r,
-                          ci0=args.ci0, extrinsic=args.extrinsic, m_tau=m, b2i=not args.no_b2i, diss=args.diss, release=args.release)
+                          ci0=args.ci0, extrinsic=args.extrinsic, m_tau=m, b2i=not args.no_b2i, diss=args.diss, release=args.release,
+                          burst_s=args.burst, burst_frac=args.burst_frac, burst_r=args.burst_r)
         meas = case["annealed"]
         d = {lv: cd.depth_at(c1, v) for lv, v in cd.LEVELS.items()}
         pk = c1.max() / c0.max()
@@ -165,7 +181,8 @@ def run_hofker(args):
             meas = feats[fig][temp]
             m = HOFKER_M_TAU[temp] if args.calib == "tau" else 1.0
             c1, info = anneal(xu, c0, temp, 2100.0, rp, dose, r=args.r, ci0=args.ci0, extrinsic=args.extrinsic,
-                              m_tau=m, b2i=not args.no_b2i, diss=args.diss, release=args.release)
+                              m_tau=m, b2i=not args.no_b2i, diss=args.diss, release=args.release,
+                          burst_s=args.burst, burst_frac=args.burst_frac, burst_r=args.burst_r)
             sh = [cd_depth(xu, c1, v) - cd_depth(xu, c0, v) for v in (1e18, 3e17, 1.2e17)]
             ms = [meas[k] - base[k] for k in ("d1e18", "d3e17", "d1_2e17")]
             pk = f" peak {c1.max() / c0.max():.2f}/{meas['peak']:.2f}" if "peak" in meas else ""
@@ -211,6 +228,9 @@ if __name__ == "__main__":
     ap.add_argument("--hofker", action="store_true")
     ap.add_argument("--diss", choices=["fast", "slow"])
     ap.add_argument("--release", action="store_true")
+    ap.add_argument("--burst", type=float, default=0.0, help="initial burst duration, s")
+    ap.add_argument("--burst-frac", type=float, default=1.0)
+    ap.add_argument("--burst-r", type=float)
     a = ap.parse_args()
     (run_hofker if a.hofker else run_cd)(a)
     if a.hofker:
