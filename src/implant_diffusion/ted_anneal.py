@@ -92,7 +92,6 @@ from .diffusivity import intrinsic_diffusivity, ni_intrinsic
 from .extrinsic import concentration_dependent_d, diffuse_variable
 from .refusals import check_nonnegative, check_positive
 from .solver import diffuse
-from .ted_ramp import ramp_budget
 from .solvers.fvm import Grid, diffuse_fvm
 from .ted import (
     DEFAULT_TED_SET,
@@ -102,6 +101,7 @@ from .ted import (
     supersaturation,
     tau_enhanced_s,
 )
+from .ted_ramp import ramp_budget
 
 # Vacancy response during the transient. Eq 7.52 needs C_V/C_V*, and which
 # value is right depends on how the transient compares with the time the

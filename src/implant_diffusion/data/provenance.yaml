@@ -6424,3 +6424,38 @@ records:
     from: um
     to: cm
   uncertainty: *id002
+- site: ted_ramp.py#START_C_DEFAULT
+  quantity: default heat-up start temperature (room temperature)
+  code_units: degC
+  status: design choice
+  decision: D-49
+  uncertainty:
+    status: design choice
+  notes: room temperature as the start of a push from outside the furnace; the box result does not depend on it below
+    about 500 C (tests/test_ted_ramp.py start 25 vs 500 C within 1e-6)
+- site: ted_ramp.py#WITHIN_C_DEFAULT
+  quantity: an exponential heat-up counts as at the hold temperature once within this many degrees
+  code_units: delta_degC
+  status: design choice
+  decision: D-49
+  uncertainty:
+    status: design choice
+  notes: Hofker 1975 PDF p.78 (printed p.70, page image read 2026-12-12) states the furnace was "kept constant to within
+    +-4 C" and that the 35 min is the time "at the stated temperature (to within 4 C)"; the default uses that tolerance
+    as the end of the heat-up
+- site: ted_ramp.py#DT_STEP_C
+  quantity: largest temperature step of a linear ramp in the store march
+  code_units: delta_degC
+  status: design choice
+  decision: D-49
+  uncertainty:
+    status: design choice
+  notes: numerics; checked against scipy quad of the same equations within 1e-6 relative (tests/test_ted_ramp.py)
+- site: ted_ramp.py#MAX_STEP_FRACTION
+  quantity: largest fraction of the {311} store drained in one march step
+  code_units: '1'
+  status: design choice
+  decision: D-49
+  uncertainty:
+    status: design choice
+  notes: numerics; checked against scipy quad of the same equations within 1e-6 relative (tests/test_ted_ramp.py)
