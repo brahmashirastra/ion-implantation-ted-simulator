@@ -95,6 +95,18 @@ NSN_P_100KEV_GIBBONS = 372.2         # keV/um
 # loss column.
 NSN_B_100KEV_GIBBONS = 31.45         # keV/um
 
+# Eq 8.34 counts deposited energy only, with no dynamic annealing during the
+# implant, so it is a low-temperature limit. For boron that matters:
+# Hofker 1975 p.11 (PDF p.19, read Dec 12) finds a continuous amorphous
+# layer at 77 K at 1e15 cm^-2, but at room temperature "a dose of > 1e17
+# ions cm^-2 is required", because defects recombine and diffuse out of
+# light-ion cascades (and the damage is dose-rate dependent). Eq 8.34 with
+# the Gibbons stopping gives 1.6e15, the 77 K behaviour. The room-temperature
+# check for boron therefore uses Hofker's bound, a lower limit ("> 1e17").
+# No printed room-temperature value is carried for P, As or Sb; their eq 8.34
+# values may also be low at room temperature (referee audit Dec 12, finding 5).
+BORON_AMORPHIZATION_RT_CM2 = 1.0e17  # Hofker 1975 p.11, room temperature, lower bound
+
 
 def kinchin_pease(e_nuclear_ev):
     """
@@ -167,6 +179,11 @@ def amorphization_dose_cm2(nsn_kev_per_um, e_cr_ev_cm3=E_CR_EV_CM3):
     on anneal, and only the region below regrows with {311} damage. So
     ted.py's tau should then take the regrowth depth rather than R_p,
     which is what its depth_cm argument is for.
+
+    Eq 8.34 has no dynamic annealing, so it is a low-temperature limit:
+    for boron it gives 1.6e15, which Hofker 1975 p.11 finds at 77 K,
+    while room temperature needs more than 1e17 (see
+    BORON_AMORPHIZATION_RT_CM2).
 
     Returns the dose in ions per cm^2.
     """

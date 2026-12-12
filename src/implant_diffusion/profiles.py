@@ -871,9 +871,9 @@ def build_profile(x_um, dose_cm2, rp_um, drp_um, gamma, beta, model="pearson"):
     if t == "Gaussian":
         return (gaussian_profile(x_um, dose_cm2, rp_um, drp_um),
                 {"model": "gaussian", "pearson_type": t})
-    if t == "II" and not is_bell_shaped(gamma, beta):
+    if not is_bell_shaped(gamma, beta):
         raise ValueError(
-            f"Type II at beta {beta} is below the bell-shape floor "
+            f"Type {t} at beta {beta} is below the bell-shape floor "
             f"{bell_shape_floor(gamma):.3f} of Ashworth eq 10; only "
             f"bell-shaped curves describe implants.")
     builders = {"IV": PearsonIV, "VII": PearsonIV, "III": PearsonIII,

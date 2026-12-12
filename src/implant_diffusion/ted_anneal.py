@@ -82,6 +82,7 @@ import numpy as np
 
 from . import constants
 from .damage import (
+    BORON_AMORPHIZATION_RT_CM2,
     NSN_AS_100KEV_GIBBONS,
     NSN_B_100KEV_GIBBONS,
     NSN_P_100KEV_GIBBONS,
@@ -308,24 +309,93 @@ class AmorphizingDoseWarning(UserWarning):
 
 
 def _amorphization_check(sp, dose_cm2, depth_cm):
-    """Return the threshold used (cm^-2, None if no stopping value) and warn if the dose reaches it."""
+    """Return the room-temperature threshold used (cm^-2, None if none carried) and warn if the dose reaches it.
+
+    Phosphorus and arsenic use eq 8.34 (100 keV nuclear stopping). Boron uses Hofker 1975 p.11's room-temperature
+    bound, > 1e17 cm^-2: eq 8.34's 1.6e15 is the 77 K value for boron (no dynamic annealing), so warning from it
+    at room temperature was wrong (referee audit Dec 12, finding 5)."""
     nsn = _NSN_100KEV.get(sp)
     if nsn is None:
         return None
-    threshold = amorphization_dose_cm2(nsn)
+    if sp == "boron":
+        threshold, basis = BORON_AMORPHIZATION_RT_CM2, "Hofker 1975 p.11, room temperature"
+    else:
+        threshold, basis = amorphization_dose_cm2(nsn), "eq 8.34, 100 keV nuclear stopping"
     if depth_cm is None and float(dose_cm2) >= threshold:
         warnings.warn(f"{sp} dose {float(dose_cm2):.3g} cm^-2 reaches the amorphization dose {threshold:.2g} cm^-2 "
-                      f"(eq 8.34, 100 keV nuclear stopping). The transient of eq 8.47 assumes a lower dose; treat "
+                      f"({basis}). The transient of eq 8.47 assumes a lower dose; treat "
                       f"the TED result as outside the model, or pass the regrowth depth as depth_cm.",
                       AmorphizingDoseWarning, stacklevel=3)
     return threshold
+
+
+def _anneal_with_external(x_um, c0_cm3, sp, temp_c, time_s, rp_cm, dose_cm2, depth_cm, depth_dependent,
+                          concentration_dependent, ni_cm3, vacancy_model, s_ext, t_ext):
+    """anneal_with_ted with an external supersaturation s_ext acting from t = 0 for t_ext seconds, as its own
+    phase beside the implant's eq 8.43 transient (S_ted for tau). Where they overlap the excesses add."""
+    if not np.isfinite(s_ext) or s_ext <= 0.0:
+        raise ValueError("supersaturation must be positive")
+    d_a = intrinsic_diffusivity(sp, temp_c)
+    s_ted = _eq_8_43_supersaturation(temp_c)
+    tau = tau_enhanced_s(temp_c, rp_cm, dose_cm2, depth_cm)
+    threshold = _amorphization_check(sp, dose_cm2, depth_cm)
+    t_end = float(time_s)
+    cuts = sorted({0.0, min(tau, t_end), min(t_ext, t_end), t_end})
+    c = np.asarray(c0_cm3, dtype=float)
+    s_ted_x = (supersaturation_profile(x_um, rp_cm if depth_cm is None else depth_cm, s_ted)
+               if depth_dependent else s_ted)
+    if concentration_dependent:
+        ni = float(ni_cm3) if ni_cm3 is not None else ni_intrinsic(temp_c)
+        d_of_c = concentration_dependent_d(sp, temp_c, ni, field=True)
+        probe = np.linspace(0.0, float(np.max(c)), 513)
+        d_cap = float(np.max(d_of_c(probe)))
+    phases = []
+    for a, b in zip(cuts[:-1], cuts[1:]):
+        dt = b - a
+        if dt <= 0.0:
+            continue
+        mid = 0.5 * (a + b)
+        ted_on, ext_on = mid < tau, mid < t_ext
+        s_x = 1.0 + (np.asarray(s_ted_x) - 1.0) * ted_on + (s_ext - 1.0) * ext_on
+        s_v = 1.0 if vacancy_model == "frozen" else 1.0 / s_x
+        mult = defect_enhanced_diffusivity(sp, 1.0, s_x, s_v)
+        uniform = np.ndim(mult) == 0
+        phases.append({"start_s": a, "end_s": b, "implant_transient": bool(ted_on), "external": bool(ext_on),
+                       "S_max": float(np.max(s_x)), "enhancement_max": float(np.max(mult)),
+                       "dt_cm2": float(np.max(mult)) * d_a * dt})
+        if concentration_dependent:
+            m = float(mult) if uniform else np.asarray(mult, dtype=float)
+            c, _ = diffuse_variable(x_um, c, lambda cc, m=m: d_of_c(cc) * m, dt,
+                                    d_max_hint_cm2s=d_cap * float(np.max(mult)))
+        elif uniform:
+            c, _ = diffuse(x_um, c, d_a * float(mult), dt)
+        else:
+            c, _ = diffuse_variable(x_um, c, None, dt, d_fixed_cm2s=d_a * np.asarray(mult, dtype=float))
+    t_ext_eff = min(t_ext, t_end)
+    e_ext = float(defect_enhanced_diffusivity(sp, 1.0, s_ext, 1.0 if vacancy_model == "frozen" else 1.0 / s_ext))
+    parts = ["figure 8.39 depth profile" if depth_dependent else "figure 8.47 box",
+             "external supersaturation phase (excesses added where it overlaps the transient)"]
+    if concentration_dependent:
+        parts.append("eqs 7.41 to 7.44 concentration coupling")
+    info = {"S": s_ext, "S_implant": s_ted, "tau_s": tau, "t_enhanced_s": max(min(tau, t_end), t_ext_eff),
+            "t_external_s": t_ext_eff, "t_normal_s": t_end - max(min(tau, t_end), t_ext_eff),
+            "f_I": F_I_TABLE_7_4[sp], "vacancy_model": vacancy_model, "enhancement": e_ext,
+            "dt_enhanced_cm2": sum(p["dt_cm2"] for p in phases if p["implant_transient"] or p["external"]),
+            "dt_normal_cm2": d_a * (t_end - max(min(tau, t_end), t_ext_eff)),
+            "phases": phases, "model": " with ".join(parts),
+            "supersaturation_source": "supersaturation_override", "ted_set": DEFAULT_TED_SET,
+            "amorphization_dose_cm2": threshold}
+    if concentration_dependent:
+        info["d_extrinsic_peak_cm2s"] = d_cap
+        info["ni_cm3"] = ni
+    return c, info
 
 
 def anneal_with_ted(x_um, c0_cm3, species, temp_c, time_s, rp_cm,
                     dose_cm2, depth_cm=None, depth_dependent=False,
                     concentration_dependent=False, ni_cm3=None,
                     vacancy_model="frozen", supersaturation_override=None,
-                    supersaturation=None):
+                    supersaturation=None, supersaturation_duration_s=None):
     """
     Anneal an implanted profile through the transient.
 
@@ -352,14 +422,28 @@ def anneal_with_ted(x_um, c0_cm3, species, temp_c, time_s, rp_cm,
     run without it. ni comes from ni_intrinsic unless given, which
     carries the extrapolation described in PROVENANCE.md.
 
-    supersaturation_override replaces the eq 8.43 value with one supplied
-    from outside. Eq 7.52 does not care where an interstitial excess comes
-    from, so the same machinery anneals under a perturbation this project
-    does not model, provided somebody else quantifies it. The Deal-Grove
-    oxidation project reports the supersaturation a growing oxide injects;
-    passing it here gives oxidation-enhanced diffusion. Set vacancy_model
-    to "steady_state" when doing so, since an oxidation lasts long enough
-    for the vacancies to respond and a transient does not.
+    supersaturation_override is a supersaturation supplied from outside,
+    and supersaturation_duration_s is how long it acts, counted from the
+    start of this anneal; the two go together and an override without a
+    duration is refused. Eq 7.52 does not care where an interstitial excess
+    comes from, so the same machinery anneals under a perturbation this
+    project does not model, provided somebody else quantifies it. The
+    Deal-Grove oxidation project reports the supersaturation a growing
+    oxide injects; passing it here with the oxidizing step's length gives
+    oxidation-enhanced diffusion. Set vacancy_model to "steady_state" when
+    doing so, since an oxidation lasts long enough for the vacancies to
+    respond and a transient does not.
+
+    The external supersaturation is its own phase. The implant's eq 8.43
+    transient still runs for its eq 8.47 tau, and where the two overlap
+    their interstitial excesses add, S = 1 + (S_ted - 1) + (S_ext - 1).
+    That superposition is a stated assumption (the excesses come from
+    independent sources and recombination is not modelled), not a printed
+    equation; when tau is far shorter than the oxidation, as for boron at
+    1000 C, the overlap changes little. Before Dec 12 the override replaced
+    the eq 8.43 value and so lasted only tau (0.75 s for boron 1e14 30 keV
+    at 1000 C), which left oxidation-enhanced diffusion out (referee audit
+    finding 1).
 
     The options compose, so an anneal can carry any combination.
 
@@ -374,7 +458,9 @@ def anneal_with_ted(x_um, c0_cm3, species, temp_c, time_s, rp_cm,
     carries S_min, S_max, enhancement_max and provenance instead.
 
     Returns (profile, info). info carries supersaturation, tau, time
-    spent enhanced, and both diffusion budgets. The enhanced budget is
+    spent enhanced, and both diffusion budgets. With an override, "S" is
+    the external value and info adds S_implant, t_external_s and a list
+    of phases (start, end, S) with each phase's budget. The enhanced budget is
     quoted at S_max in either case, so it describes the deepest part of
     the layer when the profile is used.
     """
@@ -397,20 +483,31 @@ def anneal_with_ted(x_um, c0_cm3, species, temp_c, time_s, rp_cm,
     check_nonnegative("time_s", time_s)
     check_nonnegative("dose_cm2", dose_cm2)
     check_positive("rp_cm", rp_cm)
+    if supersaturation_override is not None:
+        if supersaturation_duration_s is None:
+            raise ValueError(
+                "supersaturation_override needs supersaturation_duration_s, the time the external "
+                "supersaturation acts (for an oxidation, the oxidizing step's length); without it the "
+                "override would last only the implant's tau")
+        check_nonnegative("supersaturation_duration_s", supersaturation_duration_s)
+        if float(supersaturation_duration_s) > float(time_s) * (1 + 1e-12):
+            raise ValueError(f"supersaturation_duration_s {supersaturation_duration_s} s is longer than the "
+                             f"anneal, {time_s} s")
+        return _anneal_with_external(x_um, c0_cm3, sp, temp_c, time_s, rp_cm, dose_cm2, depth_cm,
+                                     depth_dependent, concentration_dependent, ni_cm3, vacancy_model,
+                                     float(supersaturation_override), float(supersaturation_duration_s))
+    elif supersaturation_duration_s is not None:
+        raise ValueError("supersaturation_duration_s goes with supersaturation_override")
     d_a = intrinsic_diffusivity(sp, temp_c)
-    # The supersaturation normally comes from eq 8.43, the implant's own
-    # {311} population. An override accepts one measured or computed
-    # elsewhere, which is how a perturbation this project does not model
-    # enters: the Deal-Grove project reports the supersaturation a growing
-    # oxide injects, and passing it here anneals under that instead. Nothing
-    # about oxidation is computed in this project.
-    s = (_eq_8_43_supersaturation(temp_c) if supersaturation_override is None
-         else float(supersaturation_override))
+    # The supersaturation here comes from eq 8.43, the implant's own {311}
+    # population. One measured or computed elsewhere (the Deal-Grove
+    # project's oxidation value) runs as its own phase in
+    # _anneal_with_external above. Nothing about oxidation is computed here.
+    s = _eq_8_43_supersaturation(temp_c)
     if s <= 0.0:
         raise ValueError("supersaturation must be positive")
     tau = tau_enhanced_s(temp_c, rp_cm, dose_cm2, depth_cm)
-    threshold = (_amorphization_check(sp, dose_cm2, depth_cm)
-                 if supersaturation_override is None else None)
+    threshold = _amorphization_check(sp, dose_cm2, depth_cm)
     t_enh = min(time_s, tau)
     t_norm = time_s - t_enh
 
@@ -435,8 +532,7 @@ def anneal_with_ted(x_um, c0_cm3, species, temp_c, time_s, rp_cm,
             "dt_enhanced_cm2": d_enh * t_enh,
             "dt_normal_cm2": d_a * t_norm,
             "model": " with ".join(parts),
-            "supersaturation_source": ("icf closed form, eq 8.43" if supersaturation_override is None
-                                       else "supersaturation_override"),
+            "supersaturation_source": "icf closed form, eq 8.43",
             "ted_set": DEFAULT_TED_SET,
             "amorphization_dose_cm2": threshold}
 
@@ -773,7 +869,7 @@ def _selftest(check=lambda label: None):
     assert s_ox < w_sb[1] < s_ted
 
     c_ox, i_ox = anneal_with_ted(x, c0, "boron", 1000.0, 10.0, rp_cm, 5e13,
-                                 supersaturation_override=s_ox,
+                                 supersaturation_override=s_ox, supersaturation_duration_s=10.0,
                                  vacancy_model="steady_state")
     assert abs(np.trapezoid(c_ox, x) - q0) / q0 < 1e-10
     assert abs(i_ox["S"] - s_ox) < 1e-12

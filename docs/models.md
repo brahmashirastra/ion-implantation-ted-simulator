@@ -60,8 +60,10 @@ anneal, and what the resulting junction measures electrically.
 Dopant motion under a point-defect perturbation is in scope whatever drives
 the perturbation. Implant damage drives it here, and that is transient
 enhanced diffusion, computed from eq 8.43. A perturbation from elsewhere is
-accepted as a number: `anneal_with_ted` takes a `supersaturation_override`,
-and `segregation.py` takes an oxide growth rate. Nothing here models
+accepted as a number: `anneal_with_ted` takes a `supersaturation_override`
+with the time it acts, `supersaturation_duration_s` (the oxidizing step's
+length; refused without it), and runs it as its own phase beside the
+implant's transient, and `segregation.py` takes an oxide growth rate. Nothing here models
 oxidation, and no module computes an oxide thickness.
 
 The companion Deal-Grove project owns oxide growth and supplies those
@@ -173,9 +175,11 @@ into degenerate doping.
 is printed here, boron at 950 C, and Trumbore gives curves rather than
 numbers for boron, phosphorus and arsenic, none of them reaching the
 temperatures this project anneals at. No ceiling is applied without a
-source for it. The limit is not currently binding: boron at 30 keV reaches solubility
-near 3e15 cm-2, one to two decades above the doses modelled here, and
-the mobility bound arrives at the same place. Together they mark the
+source for it. The limit is close: boron at 30 keV reaches solubility
+near 3e15 cm-2, three times the 1e15 cm-2 of the Hofker comparison
+(tests/test_validation_hofker.py), where the +1 TED model already runs
+about 12 times high for want of boron-interstitial clustering
+(LIMITATIONS.md), and the mobility bound arrives at the same place. Together they mark the
 project boundary at degenerate doping. `PROVENANCE.md` tabulates the
 crossing.
 

@@ -301,3 +301,31 @@ Context: a research run on 2026-12-08 transcribed Hofker 1975 Tables 4-II and 6-
 Chosen: range moments against the accuracy the Gibbons tabulation states (Rp 10 %, straggle and skewness 20 %), because Hofker's own 1-10 % tolerance covers only the measurement; TED within a factor of 2.5; intrinsic diffusivity within 14 %, not widened to let the default pass. The default diffusivity stays `icf`. For the oxidation-enhanced-diffusion handoff no coefficient is calibrated to the AM82 data, because that data would then not test the model; the handoff stays an unvalidated number the caller supplies.
 Decided by: the assistant under the maintainer's delegation, 2026-12-08.
 Register: C-49, C-55 (tcad-plan).
+
+## D-45 implant: an external supersaturation lasts the time it is given (proposed)
+Context: the referee audit of 2026-12-12 (finding 1) ran the OED route, `anneal_with_ted(..., supersaturation_override=S)`, and found the override replaced the eq 8.43 value and so lasted only the implant's tau (0.75 s for boron 1e14 cm^-2, 30 keV at 1000 C). Dry 1000 C 60 min at S 9.27 gave x_j 565 nm against 564 nm inert, with S held for the whole step giving 1288 nm and AM82's measured 3.14x 836 nm.
+Options: A keep, document that the override is a transient value; B a duration argument, the external S as its own phase beside the transient; C read the oxidation repo's S(t) through the hook only.
+Chosen: B, the default on Track (tcad-defer-1212-implantchoices, item 5). `supersaturation_duration_s` is required with the override and may not exceed the anneal. Where the external phase overlaps the eq 8.43 transient the excesses add, S = 1 + (S_ted - 1) + (S_ext - 1): a stated assumption (independent sources, no recombination term), not a printed equation. The amorphization check now runs on this path too, since the implant transient still runs. The f_I convention for an AM82-convention S stays the maintainer's P-03 call.
+Consequence: the same case gives 1295 nm (9.27x applied to boron with f_I 1) or 849 nm at 3.14x; `tests/test_oed_duration.py` checks the budget against the derivation Dt = D* [T + (S_ted - 1) tau + (S_ext - 1) t_ext] to 1e-6. No README figure called the override, so none moves. specs/I7_ted.md (tcad-plan owned) should add the argument.
+Decided by: the assistant on the Track default; the maintainer decides.
+Register: IM-02 (tcad-plan), P-03.
+
+## D-46 implant: boron's amorphization dose at room temperature is Hofker's bound (proposed)
+Context: Figure 8 and the TED warning used eq 8.34's 1.6e15 cm^-2 for boron. Hofker 1975 p.11 (PDF p.19, read 2026-12-12) prints a continuous amorphous layer at 77 K at 1e15, but "> 1e17 ions cm^-2" at room temperature, from dynamic annealing of light-ion damage. Eq 8.34 has no dynamic annealing.
+Chosen: the Track default (item 3): eq 8.34 stays as printed and is labelled a low-temperature limit; the room-temperature warning for boron uses 1e17 (`damage.BORON_AMORPHIZATION_RT_CM2`, a lower bound), phosphorus and arsenic keep eq 8.34 (no room-temperature value in print here).
+Consequence: boron between 1.6e15 and 1e17 no longer warns; `amorphization_dose_cm2` in the info is 1e17 for boron; the live TED panel title follows. Figure 8 caption corrected. No computed profile changes.
+Decided by: the assistant on the Track default; the maintainer decides.
+Register: IM-11 (tcad-plan).
+
+## D-47 implant: screen oxide takes one oxide loss and one stopping model (proposed)
+Context: referee audit 2026-12-12, findings 2 and 3, in `screen_oxide_profile`, which no README figure, script or interactive path calls. The dose was cut by eq 8.19 and then placed in an unnormalised Gaussian whose x < 0 part (the oxide again) was dropped; t_eq divided the ICF Table 8.1 silicon range by the Gibbons oxide range.
+Chosen: the Track default (item 1): normalise the shifted Gaussian on x >= 0 to the eq 8.19 dose (analytic fraction, grid independent); t_eq = t_ox Rp_Si,Gibbons / Rp_SiO2,Gibbons, subtracted from the silicon range in use.
+Consequence, 1e15 through 20 nm, NB 1e17 (research/1212/implant-fixes/screen_before.txt, screen_after.txt): As 50 keV dose in Si 5.39e14 -> 7.60e14, Rs 156 -> 111 ohm/sq, x_j 67.6 -> 71.7 nm; P 30 keV 6.22e14 -> 7.80e14, Rs 135 -> 108, x_j 84.0 -> 91.8 nm; Sb 100 keV t_eq 41.0 -> 24.2 nm, x_j 142.7 -> 159.7 nm; B 30 keV x_j 266.9 -> 270.5 nm. Self-test 8 now compares the zero-thickness limit with the bare shape scaled to the eq 8.19 dose.
+Decided by: the assistant on the Track default; the maintainer decides.
+Register: none.
+
+## D-48 implant: claims corrected (bell-shape floor for every type, Furukawa boron row, docs) (proposed)
+Context: referee audit 2026-12-12, findings 6 and 7, plus two text rows it found wrong.
+Chosen: `build_profile` refuses every Pearson type below the Ashworth eq 10 bell-shape floor, not only type II, as README and the live panel's docstring already said (a type I at gamma -1, beta 2.2 had returned Rp 0.946 for 1.0; no shipped path reaches the floor). `furukawa1972` boron uses Table I(a)'s B* row, 857 A at 100 keV (Eisen electronic stopping; Furukawa's footnote says it fits the measured boron range; page image read 2026-12-12), Track default item 4; the LSS row, 1267 A, is kept labelled and unused. Boron lateral sigma from this source falls 32 % (it was 48 % high; now 0.7 % from Gibbons dR_perp/sqrt(2) = 851 A). README's TRIM row says B 0.5-5 keV, P and As 1-10 keV (it said 0.5-100 keV). docs/models.md no longer says solubility is "not currently binding": the Hofker comparison runs to 1e15 cm-2, a third of the boron solubility dose at 30 keV.
+Decided by: the assistant on the Track default; the maintainer decides.
+Register: C-13, C-41 (tcad-plan; new registry row imp.furukawa.dX.Bstar.100keV).

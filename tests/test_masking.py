@@ -101,3 +101,29 @@ def test_lateral_decades_scale_linearly_with_dRperp():
         for scale in (0.5, 1.5):
             d_s = lateral_distance_um(level, sigma_x_um=F9_SIGMA_UM * scale) * 1e3
             assert abs(d_s - scale * d_nm) <= 1e-10 * d_nm
+
+
+# Referee audit, Dec 12, findings 2 and 3. Expectations by construction, not from the code's output:
+# eq 8.19 is the whole oxide loss, so the dose in the silicon equals it (one loss, not two), and the
+# silicon-equivalent thickness is t_ox Rp_Si / Rp_SiO2 with both ranges from the same Gibbons tables.
+
+from implant_diffusion.masking import screen_oxide_profile, transmitted_dose_cm2  # noqa: E402
+from implant_diffusion.range_tables import GIBBONS_SIO2, sio2_range_statistics  # noqa: E402
+
+
+@pytest.mark.parametrize("sp,e", [("arsenic", 50.0), ("phosphorus", 30.0), ("antimony", 100.0), ("boron", 30.0)])
+def test_screen_oxide_takes_the_oxide_loss_once(sp, e):
+    x = np.linspace(0.0, 2.0, 20001)
+    c, info = screen_oxide_profile(x, sp, e, 1e15, 0.020)
+    rp_ox, drp_ox = sio2_range_statistics(sp, e)
+    q_819 = transmitted_dose_cm2(1e15, 0.020, rp_ox, drp_ox)
+    assert np.trapezoid(c, x) * 1e-4 == pytest.approx(q_819, rel=1e-5)  # trapezoid error at the truncated surface
+
+
+@pytest.mark.parametrize("sp", ["antimony", "arsenic", "boron", "phosphorus"])
+def test_equivalent_thickness_uses_one_stopping_model(sp):
+    e = 100.0
+    _, info = screen_oxide_profile(np.linspace(0, 1, 1001), sp, e, 1e15, 0.020)
+    rp_si = GIBBONS_LSS[sp][100][0]   # Gibbons Si sheet, 100 keV row
+    rp_ox = GIBBONS_SIO2[sp][100][0]  # Gibbons SiO2 sheet, 100 keV row
+    assert info["t_equivalent_um"] == pytest.approx(0.020 * rp_si / rp_ox, rel=1e-9)
