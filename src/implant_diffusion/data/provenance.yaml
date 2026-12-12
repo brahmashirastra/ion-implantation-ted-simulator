@@ -6759,3 +6759,62 @@ records:
   notes: Fitted by scripts/research/base_ted_models.py fit_cowern() to the whole 800 C Cowern 1999 Fig. 2 budget with
     Q held at the printed 4.52 eV, store depth L = 0.0598 um (40 keV range proxy) and dose 2e13 cm^-2. Not a printed
     number; Cowern prints only that his fitted D_I C_I* is within 40 % of an isotope self-diffusion extrapolation.
+- site: ted_charge.py#GILES1991_ACCEPTOR_LEVEL_EV
+  quantity: interstitial acceptor level E_C - E_I- (opt-in charged-interstitial TED correction)
+  code_units: eV
+  source:
+    key: giles1991
+    citation: Giles, M. D., "Transient Phosphorus Diffusion Below the Amorphization Threshold", Journal of the
+      Electrochemical Society 138, 1160 (1991)
+    doi: 10.1149/1.2085734
+    page_pdf: 6
+    locator: journal p.1164, right column ("E_C - E_I = 0.09 eV and E_I+ - E_V = 0.34 eV")
+  printed:
+    text: '0.09'
+    units: eV
+    transcribed_from: page image giles1991 PDF p.6
+  status: verified in print
+  verified_by:
+    ref: phosphorus-TED run 2026-12-12 (branch claude/project-thread-8uwf4a)
+    method: page image giles1991 PDF p.6 opened 2026-12-12
+  uncertainty:
+    status: not_stated
+    checked: 'giles1991 PDF p.6: no uncertainty printed with the levels; Giles 1991 APL 58, 2399 (abstract-level read) gives about +/- 50 meV'
+- site: ted_charge.py#GILES1991_DONOR_LEVEL_EV
+  quantity: interstitial donor level E_I+ - E_V (opt-in charged-interstitial TED correction)
+  code_units: eV
+  source:
+    key: giles1991
+    citation: Giles, M. D., "Transient Phosphorus Diffusion Below the Amorphization Threshold", Journal of the
+      Electrochemical Society 138, 1160 (1991)
+    doi: 10.1149/1.2085734
+    page_pdf: 6
+    locator: journal p.1164, right column ("E_I+ - E_V = 0.34 eV"); Giles 1991 APL 58, 2399 gives 0.39 (not page-read)
+  printed:
+    text: '0.34'
+    units: eV
+    transcribed_from: page image giles1991 PDF p.6
+  status: verified in print
+  verified_by:
+    ref: phosphorus-TED run 2026-12-12 (branch claude/project-thread-8uwf4a)
+    method: page image giles1991 PDF p.6 opened 2026-12-12
+  uncertainty:
+    status: not_stated
+    checked: 'giles1991 PDF p.6: no uncertainty printed with the levels'
+- site: ted_charge.py#THURMOND_EG
+  quantity: Si band gap Eg(T) = Eg0 - alpha T^2 / (T + beta) coefficients (opt-in charged-interstitial TED correction)
+  code_units: eV, eV/K, K
+  status: design choice
+  decision: D-51
+  uncertainty:
+    status: design choice
+  notes: Thurmond 1975 form (J. Electrochem. Soc. 122, 1133), values from memory, not page-read; DOI not confirmed.
+    Only Eg/2 relative to the levels enters; a 10 meV gap change moves the boron 800 C correction by about 5 %.
+- site: ted_charge.py#SI_GAP_MAX_EV
+  quantity: upper bound for user-supplied interstitial levels (room-temperature Si gap)
+  code_units: eV
+  status: design choice
+  decision: D-51
+  uncertainty:
+    status: design choice
+  notes: Input refusal bound only; does not enter any result.

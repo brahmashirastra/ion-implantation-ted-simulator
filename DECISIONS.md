@@ -362,3 +362,17 @@ Register: C-55 (tcad-plan).
   about 3.6x below icf there. Whether to apply the Fair-to-icf D_B conversion is Adé's call (proposed C-xx). Kept
   apart from TED_SETS because its duration is not of the eq 8.47 form (D-21: sets are never combined); the
   icf-S + Cowern-D_I C_I* mix that scored best on Hofker is therefore not offered.
+
+## D-51 implant: opt-in charged-interstitial (Fermi-level) correction to the box TED duration (proposed)
+- Choice: `anneal_with_ted(..., charged_interstitials=True)` divides the box tau by C_I*(n)/C_I*(n_i), the implant's
+  own Fermi-level factor on total interstitials, with Giles 1991's printed levels E_C - E_I- = 0.09 eV and
+  E_I+ - E_V = 0.34 eV (JES 138, 1160, PDF p.6, page image read 2026-12-12), E_i at midgap, degeneracy 1 and a
+  Thurmond-form Eg(T) (assumptions). Averaged over the as-implanted profile by default ("profile"); "peak" and an
+  active-dopant cap are options. S is held; only the duration changes. Default stays off.
+- Why: Hofker 70 keV 1e14 boron 700-900 C x_j rms 4.7 % -> 2.5 % under icf (800 C row +10.3 % -> +2.5 %); the
+  variants (peak, donor level 0.39, cap 3e18) give 2.6-3.3 %. Under cowern1999 the rms stays 3.6 %. Intel/Solmi boron
+  tails improve, by an amount that depends on whether inactive boron counts (no cap vs cap 3e18). Phosphorus (Giles)
+  moves only about 11 % toward the data, so this is not the phosphorus cause. Reproduce:
+  `python3 -I scripts/research/p_ted_charge.py <tcad-plan>/research/1212`. Report: research/1212/phosphorus-ted-report.md.
+- Open: adoption, the weighting, the donor level (0.34 JES vs 0.39 APL) and the gap are Adé's calls. Refused with
+  ramp, clusters, the hook and the override in this version. Eg coefficients not page-read.

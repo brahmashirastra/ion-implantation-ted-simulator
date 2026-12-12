@@ -430,7 +430,7 @@ def anneal_with_ted(x_um, c0_cm3, species, temp_c, time_s, rp_cm,
                     concentration_dependent=False, ni_cm3=None,
                     vacancy_model="frozen", supersaturation_override=None,
                     supersaturation=None, supersaturation_duration_s=None, ramp=None, clusters=None,
-                    ted_set=None):
+                    ted_set=None, charged_interstitials=None):
     """
     Anneal an implanted profile through the transient.
 
@@ -506,6 +506,13 @@ def anneal_with_ted(x_um, c0_cm3, species, temp_c, time_s, rp_cm,
     prefactors fitted (ted.py, D-50). It works with depth_dependent and concentration_dependent and is refused
     with ramp, clusters, the hook and the override, which carry the icf set in this version.
 
+    charged_interstitials (opt-in, default None: off, unchanged): True or a dict (weighting "profile" | "peak",
+    active_cap_cm3, acceptor_level_ev, donor_level_ev) divides the box duration tau by the implant's own
+    Fermi-level factor on total C_I* (ted_charge module docstring; D-51). Boron's p-type region gets more I+ and a
+    shorter transient; phosphorus a slightly longer one. Box path only (icf or cowern1999 set, with or without
+    depth_dependent or concentration_dependent); refused with ramp, clusters, the hook and the override. info adds
+    "ci_charge_ratio".
+
     Returns (profile, info). info carries supersaturation, tau, time
     spent enhanced, and both diffusion budgets. With an override, "S" is
     the external value and info adds S_implant, t_external_s and a list
@@ -523,6 +530,15 @@ def anneal_with_ted(x_um, c0_cm3, species, temp_c, time_s, rp_cm,
             if clash:
                 raise ValueError(f"ted_set {ted_set!r} runs on the box model only in this version; refused with "
                                  f"{clash}, which carry the icf set (D-50)")
+    ci_opts = None
+    if charged_interstitials is not None and charged_interstitials is not False:
+        from .ted_charge import parse_options
+        ci_opts = parse_options(charged_interstitials)
+        clash = [n for n, v in (("ramp", ramp), ("clusters", clusters), ("supersaturation", supersaturation),
+                                ("supersaturation_override", supersaturation_override)) if v is not None]
+        if clash:
+            raise ValueError(f"charged_interstitials runs on the box model only in this version; refused with "
+                             f"{clash} (D-51)")
     if clusters is not None:
         # Opt-in boron-interstitial clusters (clusters.py; off by default, adoption open). Box model only.
         from .clusters import ClusterOptions, anneal_with_clusters
@@ -593,6 +609,13 @@ def anneal_with_ted(x_um, c0_cm3, species, temp_c, time_s, rp_cm,
         s_source = "icf closed form, eq 8.43"
     if s <= 0.0:
         raise ValueError("supersaturation must be positive")
+    ci_g = None
+    if ci_opts is not None:
+        # D-51: the store drains at D_I C_I*(n) (S - 1) / L, so tau divides by C_I*(n) / C_I*(n_i).
+        from .ted_charge import ci_ratio
+        ci_g = ci_ratio(temp_c, x_um, c0_cm3, sp, **ci_opts)
+        tau = tau / ci_g
+        s_source += f"; charged interstitials (D-51), tau divided by {ci_g:.4g}"
     threshold = _amorphization_check(sp, dose_cm2, depth_cm)
     t_enh = min(time_s, tau)
     t_norm = time_s - t_enh
@@ -621,6 +644,8 @@ def anneal_with_ted(x_um, c0_cm3, species, temp_c, time_s, rp_cm,
             "supersaturation_source": s_source,
             "ted_set": ted_set or DEFAULT_TED_SET,
             "amorphization_dose_cm2": threshold}
+    if ci_g is not None:
+        info["ci_charge_ratio"] = ci_g
 
     # Depth shape of the enhancement, 1 everywhere for the box. The figure
     # 8.39 ramp applies to the interstitial population, so it scales the
