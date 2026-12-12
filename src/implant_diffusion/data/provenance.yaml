@@ -6012,7 +6012,31 @@ records:
   - C-13
   - C-41
 - site: lateral.py#FURUKAWA_DX_ANGSTROM/boron
-  quantity: Furukawa Table I(a) <dX>, boron
+  quantity: Furukawa Table I(a) <dX>, boron (B* row, Eisen S_e)
+  code_units: angstrom
+  registry_cells:
+    /100.0: imp.furukawa.dX.Bstar.100keV
+  uncertainty: *id001
+  source:
+    key: furukawa1972
+    citation: Furukawa, Seijiro; Matsumura, Hideki; Ishiwara, Hiroshi, "Theoretical Considerations on Lateral Spread of Implanted
+      Ions", Japanese Journal of Applied Physics 11, 134-142 (1972)
+    doi: 10.1143/JJAP.11.134
+    locator: JJAP 11 Table I(a), printed p.138, row B* (PDF p.6)
+  printed:
+    units: Angstrom
+    cells:
+      /100.0: '857'
+    transcribed_from: tcad-plan constants.csv value column (digits as printed)
+  status: verified in print
+  verified_by:
+    ref: implant-fixes 2026-12-12
+    method: page image furukawa1972 PDF p.6 read 2026-12-12 (registry row imp.furukawa.dX.Bstar.100keV); the B row, 1267, is lateral.py#FURUKAWA_DX_BORON_LSS_ANGSTROM
+  conflicts:
+  - C-13
+  - C-41
+- site: lateral.py#FURUKAWA_DX_BORON_LSS_ANGSTROM
+  quantity: Furukawa Table I(a) <dX>, boron (B row, LSS S_e; unused)
   code_units: angstrom
   registry_cells:
     /100.0: imp.furukawa.dX.B.100keV
