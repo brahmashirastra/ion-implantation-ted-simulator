@@ -5161,6 +5161,15 @@ records:
     units: as code
     transcribed_from: damage.py (second-hand)
   uncertainty: *id001
+- site: damage.py#BORON_AMORPHIZATION_RT_CM2
+  quantity: boron amorphization dose at room temperature (warning threshold)
+  code_units: cm^-2
+  status: design choice
+  decision: D-46
+  uncertainty:
+    status: design choice
+  notes: Hofker 1975 PDF p.19 (page image read 2026-12-12) prints that boron amorphizes at 77 K near 1e15 cm^-2 but needs
+    more than 1e17 cm^-2 at room temperature; the threshold uses that lower bound (referee audit finding 5)
 - site: damage.py#Q_C
   quantity: elementary charge (eq 8.33)
   code_units: C
