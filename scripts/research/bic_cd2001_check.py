@@ -2,6 +2,7 @@
 800 C 30 min-2 h and 900 C 30 s. The as-implanted curve read off each figure is the starting profile, so model and
 measurement share one start and depths compare directly. Box = same module with the cluster reaction switched off.
 Run: python3 -I scripts/research/bic_cd2001_check.py [--set icf] [--r 2] [--json out.json]"""
+
 import argparse
 import json
 import sys
@@ -57,8 +58,9 @@ def run(case, opts, box=False):
     if box:
         cl._rates = lambda k, c_i: (0.0, 0.0)
     try:
-        c1, info = cl.anneal_with_clusters(XU, c0, case["temp_c"], float(case["time_s"]), rp,
-                                           case["dose_cm2"], options=opts)
+        c1, info = cl.anneal_with_clusters(
+            XU, c0, case["temp_c"], float(case["time_s"]), rp, case["dose_cm2"], options=opts
+        )
     finally:
         cl._rates = saved
         ted.tau_enhanced_s, ted.supersaturation = ORIG_TAU, ORIG_S
@@ -86,13 +88,19 @@ def main():
         rows = {"box": run(case, cl.ClusterOptions(interstitial_set=a.set), box=True)}
         for r in a.r:
             rows[f"r{r:g}"] = run(case, cl.ClusterOptions(interstitial_set=a.set, r_trap=r))
-        print(f"{name}: {case['label']}  (start 1e18/1e17 {rows['box']['start']['d1e18']:.3f}/"
-              f"{rows['box']['start']['d1e17']:.3f}, read dose {rows['box']['dose_read_cm2']:.2e}, "
-              f"tau0 {rows['box']['tau0_s']:.0f} s)")
-        print(f"   measured     1e18 {m['d1e18']:.3f}  1e17 {m['d1e17']:.3f}  1e16 {m['d1e16']:.3f}  peak {m['peak']:.2f}")
+        print(
+            f"{name}: {case['label']}  (start 1e18/1e17 {rows['box']['start']['d1e18']:.3f}/"
+            f"{rows['box']['start']['d1e17']:.3f}, read dose {rows['box']['dose_read_cm2']:.2e}, "
+            f"tau0 {rows['box']['tau0_s']:.0f} s)"
+        )
+        print(
+            f"   measured     1e18 {m['d1e18']:.3f}  1e17 {m['d1e17']:.3f}  1e16 {m['d1e16']:.3f}  peak {m['peak']:.2f}"
+        )
         for k, o in rows.items():
-            print(f"   {k:<12} 1e18 {o['d1e18']:.3f}  1e17 {o['d1e17']:.3f}  1e16 {o['d1e16']:.3f}  "
-                  f"peak {o['peak']:.2f}  imm {o['immobile']:.2f}")
+            print(
+                f"   {k:<12} 1e18 {o['d1e18']:.3f}  1e17 {o['d1e17']:.3f}  1e16 {o['d1e16']:.3f}  "
+                f"peak {o['peak']:.2f}  imm {o['immobile']:.2f}"
+            )
         res[name] = {"measured": m, "model": rows}
     for k in res[next(iter(res))]["model"]:
         e = []
@@ -102,7 +110,7 @@ def main():
             for lv in ("d1e18", "d1e17"):
                 e.append((o[lv] - st[lv]) - (m[lv] - st[lv]))
         e = np.array(e)
-        print(f"{k:<12} shift error (1e18, 1e17, all cases): mean {e.mean():+.3f} um  rms {np.sqrt((e ** 2).mean()):.3f}")
+        print(f"{k:<12} shift error (1e18, 1e17, all cases): mean {e.mean():+.3f} um  rms {np.sqrt((e**2).mean()):.3f}")
     if a.json:
         Path(a.json).write_text(json.dumps(res, indent=1))
 

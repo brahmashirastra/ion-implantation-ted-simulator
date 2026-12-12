@@ -1,6 +1,7 @@
 """Out-of-fit check: Hofker 1975 Figs 6.1, 6.2 (700/800 C) and 6.8 (800 C, 35 min and 21 h) against the box model
 and the cluster module. Shifts = annealed depth - unannealed depth at a level, model vs measured (each against its own
 unannealed curve). Run: python3 -I scripts/research/bic_outoffit.py [--set icf] [--r 2] [--release]"""
+
 import argparse
 import sys
 from pathlib import Path
@@ -11,9 +12,10 @@ import yaml
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE.parents[1] / "src"))
 sys.path.insert(0, str(HERE))
+import bic_prototype as proto  # noqa: E402
+
 from implant_diffusion import clusters as cl  # noqa: E402
 from implant_diffusion import range_tables as rt  # noqa: E402
-import bic_prototype as proto  # noqa: E402
 
 F = yaml.safe_load((HERE / "hofker_features.yaml").read_text())
 LEVELS = {"d1e18": 1e18, "d3e17": 3e17, "d1_2e17": 1.2e17}
@@ -35,7 +37,7 @@ def model(dose, temp, time_s, opts):
     proto.INIT = "hofker"
     c0 = proto.initial_profile(dose)
     rp = rt.range_statistics("boron", 70.0)[0] * 1e-4
-    if opts is None:   # box model, no clusters: the module with clustering switched off by zero boron binding? no:
+    if opts is None:  # box model, no clusters: the module with clustering switched off by zero boron binding? no:
         out = proto.anneal(dose, temp, model="none") if time_s == 35 * 60.0 else None
         if out is None:
             proto.T_ANNEAL = time_s
@@ -64,10 +66,16 @@ def compare(opts, label):
         pk = ""
         if "peak" in meas:
             pk = f" peak {c1.max() / c0.max():4.2f}/{meas['peak']:4.2f}"
-        print(f"{dose:.0e} {temp} {time_s/60:6.0f}min  " + "  ".join(parts) + pk
-              + f"  imm {info['immobile_fraction']:.2f}")
+        print(
+            f"{dose:.0e} {temp} {time_s / 60:6.0f}min  "
+            + "  ".join(parts)
+            + pk
+            + f"  imm {info['immobile_fraction']:.2f}"
+        )
     e = np.array(errs)
-    print(f"   shift error model-meas: mean {e.mean():+.3f} um, rms {np.sqrt((e**2).mean()):.3f} um, max {np.abs(e).max():.3f}")
+    print(
+        f"   shift error model-meas: mean {e.mean():+.3f} um, rms {np.sqrt((e**2).mean()):.3f} um, max {np.abs(e).max():.3f}"  # noqa: E501
+    )
 
 
 if __name__ == "__main__":
@@ -80,5 +88,7 @@ if __name__ == "__main__":
     if a.box:
         compare(None, "box model, no clusters")
     else:
-        compare(cl.ClusterOptions(interstitial_set=a.set, r_trap=a.r, release=a.release),
-                f"clusters set={a.set} r={a.r} release={a.release}")
+        compare(
+            cl.ClusterOptions(interstitial_set=a.set, r_trap=a.r, release=a.release),
+            f"clusters set={a.set} r={a.r} release={a.release}",
+        )
