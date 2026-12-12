@@ -301,3 +301,9 @@ Context: a research run on 2026-12-08 transcribed Hofker 1975 Tables 4-II and 6-
 Chosen: range moments against the accuracy the Gibbons tabulation states (Rp 10 %, straggle and skewness 20 %), because Hofker's own 1-10 % tolerance covers only the measurement; TED within a factor of 2.5; intrinsic diffusivity within 14 %, not widened to let the default pass. The default diffusivity stays `icf`. For the oxidation-enhanced-diffusion handoff no coefficient is calibrated to the AM82 data, because that data would then not test the model; the handoff stays an unvalidated number the caller supplies.
 Decided by: the assistant under the maintainer's delegation, 2026-12-08.
 Register: C-49, C-55 (tcad-plan).
+
+## D-44 implant: opt-in boron-interstitial cluster model, off by default (proposed)
+Context: the +1 box model is about 12 times high for 1e15 cm^-2 boron at 900 C (Hofker 1975 Table 6-I). A research run (tcad-plan research/1211, research/1212) found that clusters which also trap interstitials remove most of the gap.
+Chosen: `clusters.py`, the Chakravarthi-Dunham 2001 simple neutral B3I model (constants from its page images) on the box model, plus interstitial trapping with r = 2 interstitials per clustered boron. r is FITTED to Table 6-I at 900 C; with the ICF interstitial set any r from about 1.8 to 3.6 keeps all six rows in band, the C&D set keeps none. It is reached only through `anneal_with_ted(..., clusters=...)`; the default anneal is unchanged. Out of the fit it fails at 700 C, at 21 h / 800 C and on the peak-height trend (research/1212 report), so it is not made the default.
+Decided by: proposed by the assistant, 2026-12-12; adopting it is the maintainer's choice (Track tcad-defer-1211-bic-adopt).
+Register: C-55 (tcad-plan).
