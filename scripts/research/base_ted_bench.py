@@ -226,7 +226,20 @@ if "arsenic" in only:
     c0 = PR.gaussian_profile(x, Q, rp, drp)
     meas = {1e20: 0.254, 5e19: 0.3005, 2e19: 0.325, 1e19: 0.336}  # measured-data-report 5e (two reads)
     for st in use:
-        for label, kw in (("R_p, dose", {"L_cm": rp * 1e-4, "Q_cm2": Q}),):
+        # Amorphizing implant: the "+1" store is not the whole dose. a/c depth from a Gaussian damage proxy (local
+        # dose Q g(x)/g(R_p) reaches the eq 8.34 threshold), store = ions beyond it, or a 1e14 EOR order (assumed).
+        from implant_diffusion.damage import amorphization_dose_cm2
+        from implant_diffusion.ted_anneal import _NSN_100KEV
+
+        qth = amorphization_dose_cm2(_NSN_100KEV["arsenic"])
+        xac = rp + drp * np.sqrt(2 * np.log(Q / qth))
+        beyond = Q * 0.5 * __import__("math").erfc((xac - rp) / (drp * np.sqrt(2)))
+        variants = (
+            ("R_p, dose", {"L_cm": rp * 1e-4, "Q_cm2": Q}),
+            (f"a/c {xac:.3f} um, ions beyond {beyond:.2g}", {"L_cm": xac * 1e-4, "Q_cm2": beyond}),
+            (f"a/c {xac:.3f} um, EOR 1e14 (assumed)", {"L_cm": xac * 1e-4, "Q_cm2": 1e14}),
+        )
+        for label, kw in variants:
             c, info = M.anneal_set(x, c0, "arsenic", T, t, st, concentration_dependent=True, **kw)
             dev = []
             for lev, xm in meas.items():
