@@ -67,7 +67,11 @@ def test_phosphorus_still_uses_eq_8_34():
         damage.amorphization_dose_cm2(damage.NSN_P_100KEV_GIBBONS))
 
 
-@pytest.mark.parametrize("dose,kw", [(5e13, {}), (3e15, {"depth_cm": 5e-6}), (3e15, {"supersaturation_override": 9.0, "supersaturation_duration_s": 1.0})])
+@pytest.mark.parametrize("dose,kw", [
+    (5e13, {}),
+    (3e15, {"depth_cm": 5e-6}),
+    (3e15, {"supersaturation_override": 9.0, "supersaturation_duration_s": 1.0}),
+])
 def test_no_warning_below_threshold_or_outside_the_closed_form(dose, kw):
     with warnings.catch_warnings():
         warnings.simplefilter("error", AmorphizingDoseWarning)

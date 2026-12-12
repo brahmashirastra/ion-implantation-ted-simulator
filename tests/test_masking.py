@@ -106,10 +106,9 @@ def test_lateral_decades_scale_linearly_with_dRperp():
 # Referee audit, Dec 12, findings 2 and 3. Expectations by construction, not from the code's output:
 # eq 8.19 is the whole oxide loss, so the dose in the silicon equals it (one loss, not two), and the
 # silicon-equivalent thickness is t_ox Rp_Si / Rp_SiO2 with both ranges from the same Gibbons tables.
-import numpy as np  # noqa: E402
 
 from implant_diffusion.masking import screen_oxide_profile, transmitted_dose_cm2  # noqa: E402
-from implant_diffusion.range_tables import GIBBONS_LSS, GIBBONS_SIO2, sio2_range_statistics  # noqa: E402
+from implant_diffusion.range_tables import GIBBONS_SIO2, sio2_range_statistics  # noqa: E402
 
 
 @pytest.mark.parametrize("sp,e", [("arsenic", 50.0), ("phosphorus", 30.0), ("antimony", 100.0), ("boron", 30.0)])

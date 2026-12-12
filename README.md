@@ -131,7 +131,7 @@ series, and local TRIM runs cover energies below 10 keV.
 **Figure 1.** Gaussian profiles of B, P, As and Sb implanted at 100 keV and 1e15 cm⁻², with range and straggle from
 ICF Table 8.1 (set `icf_table_8_1`, eq 8.9; `range_tables.py`, `profiles.py`). Boron goes deepest (Rp 296 nm) and
 phosphorus next (127 nm). Table 8.1 puts antimony (77 nm) slightly deeper than arsenic (69 nm), the species where it
-disagrees most with other tables: Gibbons gives 46 nm and Hobler 1987 52 nm, and an Sb x_j moves up to 81 % between them (conflict C-59 in tcad-plan, open; see PROVENANCE). [PDF](docs/figures/pdf/fig01_implant_profiles.pdf)
+disagrees most with other tables: Gibbons gives 46 nm and Hobler 1987 52 nm, and an Sb x_j moves up to 81 % between them (an open conflict, C-59; see PROVENANCE). [PDF](docs/figures/pdf/fig01_implant_profiles.pdf)
 
 ![Pearson classification plane](docs/figures/fig02_pearson_plane.png)
 
