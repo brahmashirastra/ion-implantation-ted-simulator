@@ -6650,3 +6650,41 @@ records:
   printed:
     text: '2.0'
     units: dimensionless
+- site: ted_ramp.py#START_C_DEFAULT
+  quantity: default ramp start temperature (room temperature push)
+  code_units: C
+  status: design choice
+  decision: D-49
+  uncertainty:
+    status: design choice
+  notes: opt-in heat-up ramp; the start temperature only sets where the integration begins (no TED below ~500 C)
+- site: ted_ramp.py#WITHIN_C_DEFAULT
+  quantity: default 'at temperature' tolerance that ends the heat-up
+  code_units: C
+  status: design choice
+  decision: D-49
+  uncertainty:
+    status: design choice
+  notes: the ramp thread quotes hofker1975 p78 ('to within 4 C'); not re-read in the base-TED run, so kept as a design
+    choice here rather than verified in print
+- site: ted_ramp.py#DT_STEP_C
+  quantity: largest temperature change per ramp integration step (numerical)
+  code_units: C
+  status: design choice
+  decision: D-49
+  uncertainty:
+    status: design choice
+- site: ted_ramp.py#MAX_STEP_FRACTION
+  quantity: largest ramp integration step as a fraction of the exponential time constant (numerical)
+  code_units: '1'
+  status: design choice
+  decision: D-49
+  uncertainty:
+    status: design choice
+- site: clusters.py#ClusterOptions.n_steps
+  quantity: time steps of the opt-in cluster integration (numerical)
+  code_units: '1'
+  status: design choice
+  decision: D-44
+  uncertainty:
+    status: design choice
