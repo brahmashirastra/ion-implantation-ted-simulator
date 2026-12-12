@@ -6688,3 +6688,67 @@ records:
   decision: D-44
   uncertainty:
     status: design choice
+- site: ted.py#COWERN1999_DIC_ENERGY_EV
+  quantity: activation energy Q of the fitted interstitial transport product D_I C_I* (opt-in cowern1999 set)
+  code_units: eV
+  source:
+    key: cowern1999
+    citation: Cowern, N. E. B.; Mannino, G.; Stolk, P. A.; Roozeboom, F.; Huizing, H. G. A.; van Berkum, J. G. M.; Cristiano,
+      F.; Claverie, A.; Jaraiz, M., "Energetics of Self-Interstitial Clusters in Si", Physical Review Letters 82, 4460 (1999)
+    doi: 10.1103/PhysRevLett.82.4460
+    page_pdf: 3
+    locator: Cowern 1999 journal p.4462, left column
+  printed:
+    text: '4.52'
+    units: eV
+    transcribed_from: page image cowern1999 PDF p.3
+  status: verified in print
+  verified_by:
+    ref: base-TED run 2026-12-12 (branch claude/project-thread-q925t6)
+    method: page image cowern1999 PDF p.3 opened 2026-12-12
+  uncertainty:
+    status: stated
+    value: 0.05
+    kind: standard
+    printed: 'Q = 4.52 +/- 0.05 eV'
+- site: ted.py#COWERN1999_S_ENERGY_EV
+  quantity: large-cluster formation energy E_fc (plateau supersaturation energy, opt-in cowern1999 set)
+  code_units: eV
+  source:
+    key: cowern1999
+    citation: Cowern, N. E. B.; Mannino, G.; Stolk, P. A.; Roozeboom, F.; Huizing, H. G. A.; van Berkum, J. G. M.; Cristiano,
+      F.; Claverie, A.; Jaraiz, M., "Energetics of Self-Interstitial Clusters in Si", Physical Review Letters 82, 4460 (1999)
+    doi: 10.1103/PhysRevLett.82.4460
+    page_pdf: 3
+    locator: Cowern 1999 journal p.4462, left column ("E_fc = 0.8 eV (E_diss = 3.7 eV)")
+  printed:
+    text: '0.8'
+    units: eV
+    transcribed_from: page image cowern1999 PDF p.3
+  status: verified in print
+  verified_by:
+    ref: base-TED run 2026-12-12 (branch claude/project-thread-q925t6)
+    method: page image cowern1999 PDF p.3 opened 2026-12-12
+  uncertainty:
+    status: not_stated
+    checked: 'cowern1999 PDF p.3: no uncertainty printed with E_fc = 0.8 eV (Fig. 3a scatter only)'
+- site: ted.py#COWERN1999_S_PREFACTOR_FIT
+  quantity: plateau supersaturation prefactor S0 of the opt-in cowern1999 set (fitted)
+  code_units: '1'
+  status: design choice
+  decision: D-50
+  uncertainty:
+    status: design choice
+  notes: Fitted by scripts/research/base_ted_models.py fit_cowern() to Cowern 1999 Fig. 2 plateau reads (tcad-plan
+    research/1212/tedS, log-mean of two reads, converted from Fair's D_B to this package's D_B); sd of ln S0 over the
+    plateau points 0.27. Not a printed number.
+- site: ted.py#COWERN1999_DIC_PREFACTOR_FIT_CM1S
+  quantity: D_I C_I* prefactor A of the opt-in cowern1999 set (fitted)
+  code_units: cm^-1 s^-1
+  status: design choice
+  decision: D-50
+  uncertainty:
+    status: design choice
+  notes: Fitted by scripts/research/base_ted_models.py fit_cowern() to the whole 800 C Cowern 1999 Fig. 2 budget with
+    Q held at the printed 4.52 eV, store depth L = 0.0598 um (40 keV range proxy) and dose 2e13 cm^-2. Not a printed
+    number; Cowern prints only that his fitted D_I C_I* is within 40 % of an isotope self-diffusion extrapolation.

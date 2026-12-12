@@ -95,8 +95,12 @@ from .solver import diffuse
 from .ted_ramp import ramp_budget
 from .solvers.fvm import Grid, diffuse_fvm
 from .ted import (
+    BOX_TED_SETS,
     DEFAULT_TED_SET,
     F_I_TABLE_7_4,
+    TedSetError,
+    cowern1999_supersaturation,
+    cowern1999_tau_s,
     defect_enhanced_diffusivity,
     retardation_window,
     supersaturation,
@@ -425,7 +429,8 @@ def anneal_with_ted(x_um, c0_cm3, species, temp_c, time_s, rp_cm,
                     dose_cm2, depth_cm=None, depth_dependent=False,
                     concentration_dependent=False, ni_cm3=None,
                     vacancy_model="frozen", supersaturation_override=None,
-                    supersaturation=None, supersaturation_duration_s=None, ramp=None, clusters=None):
+                    supersaturation=None, supersaturation_duration_s=None, ramp=None, clusters=None,
+                    ted_set=None):
     """
     Anneal an implanted profile through the transient.
 
@@ -496,6 +501,11 @@ def anneal_with_ted(x_um, c0_cm3, species, temp_c, time_s, rp_cm,
     clusters (boron only, default None = off): a clusters.ClusterOptions, or True for its defaults, runs the
     opt-in boron-interstitial cluster model of clusters.py on the box model instead and returns its (profile, info).
 
+    ted_set (opt-in, default None: the icf eqs 8.43 / 8.47, unchanged): "cowern1999" runs the same box with
+    Cowern 1999's S = S0 exp(0.8 eV/kT) and tau = Q L / (D_I C_I* (S - 1)), D_I C_I* = A exp(-4.52 eV/kT), both
+    prefactors fitted (ted.py, D-50). It works with depth_dependent and concentration_dependent and is refused
+    with ramp, clusters, the hook and the override, which carry the icf set in this version.
+
     Returns (profile, info). info carries supersaturation, tau, time
     spent enhanced, and both diffusion budgets. With an override, "S" is
     the external value and info adds S_implant, t_external_s and a list
@@ -504,6 +514,15 @@ def anneal_with_ted(x_um, c0_cm3, species, temp_c, time_s, rp_cm,
     the layer when the profile is used.
     """
     sp = species.lower()
+    if ted_set is not None:
+        if not isinstance(ted_set, str) or ted_set not in BOX_TED_SETS:
+            raise TedSetError(f"ted_set must be one of {BOX_TED_SETS} (a registered name), got {ted_set!r}")
+        if ted_set != DEFAULT_TED_SET:
+            clash = [n for n, v in (("ramp", ramp), ("clusters", clusters), ("supersaturation", supersaturation),
+                                    ("supersaturation_override", supersaturation_override)) if v is not None]
+            if clash:
+                raise ValueError(f"ted_set {ted_set!r} runs on the box model only in this version; refused with "
+                                 f"{clash}, which carry the icf set (D-50)")
     if clusters is not None:
         # Opt-in boron-interstitial clusters (clusters.py; off by default, adoption open). Box model only.
         from .clusters import ClusterOptions, anneal_with_clusters
@@ -564,10 +583,16 @@ def anneal_with_ted(x_um, c0_cm3, species, temp_c, time_s, rp_cm,
     # population. One measured or computed elsewhere (the Deal-Grove
     # project's oxidation value) runs as its own phase in
     # _anneal_with_external above. Nothing about oxidation is computed here.
-    s = _eq_8_43_supersaturation(temp_c)
+    if ted_set == "cowern1999":
+        s = cowern1999_supersaturation(temp_c)
+        tau = cowern1999_tau_s(temp_c, rp_cm, dose_cm2, depth_cm)
+        s_source = "cowern1999 set (D-50; prefactors fitted, energies Cowern 1999 p.4462)"
+    else:
+        s = _eq_8_43_supersaturation(temp_c)
+        tau = tau_enhanced_s(temp_c, rp_cm, dose_cm2, depth_cm)
+        s_source = "icf closed form, eq 8.43"
     if s <= 0.0:
         raise ValueError("supersaturation must be positive")
-    tau = tau_enhanced_s(temp_c, rp_cm, dose_cm2, depth_cm)
     threshold = _amorphization_check(sp, dose_cm2, depth_cm)
     t_enh = min(time_s, tau)
     t_norm = time_s - t_enh
@@ -593,8 +618,8 @@ def anneal_with_ted(x_um, c0_cm3, species, temp_c, time_s, rp_cm,
             "dt_enhanced_cm2": d_enh * t_enh,
             "dt_normal_cm2": d_a * t_norm,
             "model": " with ".join(parts),
-            "supersaturation_source": "icf closed form, eq 8.43",
-            "ted_set": DEFAULT_TED_SET,
+            "supersaturation_source": s_source,
+            "ted_set": ted_set or DEFAULT_TED_SET,
             "amorphization_dose_cm2": threshold}
 
     # Depth shape of the enhancement, 1 everywhere for the box. The figure

@@ -224,6 +224,20 @@ TED_SETS = MappingProxyType({
 })
 DEFAULT_TED_SET = "icf"
 
+# Cowern et al. 1999 (PRL 82, 4460; doi 10.1103/PhysRevLett.82.4460), journal p.4462 (PDF p.3): the fitted
+# interstitial transport product D_I C_I* carries Q = 4.52 +/- 0.05 eV, and the large-cluster formation energy is
+# E_fc = 0.8 eV (E_diss = 3.7 eV). Opt-in box-model set "cowern1999" for anneal_with_ted (D-50, proposed, off by
+# default): S = S0 exp(E_fc / kT), and the "+1" store Q L drains through the surface at D_I C_I* (S - 1) / L, so
+# tau = Q L / (D_I C_I* (S - 1)). The two prefactors are FITS, not printed numbers: scripts/research/
+# base_ted_models.py fits them to Cowern's Fig. 2 S(t) reads (tcad-plan research/1212/tedS) after converting his
+# S, which he measured against Fair's D_B, to this package's D_B (factor 1.23 at 800 C; D-50). It is kept apart
+# from TED_SETS because its duration does not have the eq 8.47 form (sets are never combined, D-21).
+COWERN1999_DIC_ENERGY_EV = 4.52
+COWERN1999_S_ENERGY_EV = 0.8
+COWERN1999_S_PREFACTOR_FIT = 0.4364
+COWERN1999_DIC_PREFACTOR_FIT_CM1S = 1.679e24
+BOX_TED_SETS = ("icf", "cowern1999")
+
 
 def ted_set(name):
     """The registered TED set of that name. Only a name string selects a set (D-21)."""
@@ -287,6 +301,30 @@ def tau_enhanced_s(temp_c, rp_cm, dose_cm2, depth_cm=None):
     d = rp_cm if depth_cm is None else check_positive("depth_cm", depth_cm)
     prefactor = 4.0 * math.pi * A_CM ** 3 * d * dose_cm2 / D_I0_CM2S
     return prefactor * math.exp((E_B_EV + E_M_EV) / _kT(temp_c))
+
+def cowern1999_supersaturation(temp_c):
+    """Plateau supersaturation of the opt-in cowern1999 set, S = S0 exp(0.8 eV / kT) (D-50; S0 is a fit)."""
+    return COWERN1999_S_PREFACTOR_FIT * math.exp(COWERN1999_S_ENERGY_EV / _kT(temp_c))
+
+def cowern1999_transport_product(temp_c):
+    """D_I C_I* of the opt-in cowern1999 set, A exp(-4.52 eV / kT) in cm^-1 s^-1 (D-50; A is a fit)."""
+    return COWERN1999_DIC_PREFACTOR_FIT_CM1S * math.exp(-COWERN1999_DIC_ENERGY_EV / _kT(temp_c))
+
+def cowern1999_tau_s(temp_c, rp_cm, dose_cm2, depth_cm=None):
+    """
+    Duration of the opt-in cowern1999 box: the store Q depth drains at D_I C_I* (S - 1) / depth, so
+
+        tau = Q depth / (D_I C_I* (S - 1)),   and the TED budget D_A (S - 1) tau = D_A Q depth / D_I C_I*,
+
+    the same mass balance as eq 8.48 with Cowern's D_I C_I* in place of f_I D_self C_Si. Zero when S <= 1.
+    """
+    check_positive("rp_cm", rp_cm)
+    check_nonnegative("dose_cm2", dose_cm2)
+    d = rp_cm if depth_cm is None else check_positive("depth_cm", depth_cm)
+    s = cowern1999_supersaturation(temp_c)
+    if s <= 1.0:
+        return 0.0
+    return dose_cm2 * d / (cowern1999_transport_product(temp_c) * (s - 1.0))
 
 def ted_dt_cm2(species, temp_c, rp_cm, dose_cm2, depth_cm=None):
     """

@@ -349,3 +349,16 @@ Context: the +1 box model is about 12 times high for 1e15 cm^-2 boron at 900 C (
 Chosen: `clusters.py`, the Chakravarthi-Dunham 2001 simple neutral B3I model (constants from its page images) on the box model, plus interstitial trapping with r = 2 interstitials per clustered boron. r is FITTED to Table 6-I at 900 C; with the ICF interstitial set any r from about 1.8 to 3.6 keeps all six rows in band, the C&D set keeps none. It is reached only through `anneal_with_ted(..., clusters=...)`; the default anneal is unchanged. Out of the fit it fails at 700 C, at 21 h / 800 C and on the peak-height trend (research/1212 report), so it is not made the default.
 Decided by: proposed by the assistant, 2026-12-12; adopting it is the maintainer's choice (Track tcad-defer-1211-bic-adopt).
 Register: C-55 (tcad-plan).
+
+## D-50 implant: opt-in Cowern 1999 TED set for the box anneal (proposed)
+- Choice: `anneal_with_ted(..., ted_set="cowern1999")` runs the box with S = S0 exp(0.8 eV/kT) and
+  tau = Q L / (D_I C_I* (S - 1)), D_I C_I* = A exp(-4.52 eV/kT). Energies printed in Cowern 1999 p.4462 (page image
+  read 2026-12-12); S0 = 0.4364 and A = 1.679e24 cm^-1 s^-1 fitted to Cowern's Fig. 2 S(t) after converting his S
+  (measured against Fair's D_B) to this package's D_B (scripts/research/base_ted_models.py). Default stays `icf`.
+- Why: Hofker 70 keV 1e14 boron at 800 C runs +10.3 % deep under icf and +4.8 % under this set; Intel 2e14 tail error
+  +0.063 -> +0.041 um mean. It does not fix phosphorus (Giles furnace anneals under-shift more) and changes nothing at
+  1000-1100 C. Report: tcad-plan research/1212/base-ted (base-ted-report.md).
+- Open: Hofker 700 C prefers the icf S (shift ratio 1.15) over this set's (0.39); Cowern's corrected plateau is
+  about 3.6x below icf there. Whether to apply the Fair-to-icf D_B conversion is Adé's call (proposed C-xx). Kept
+  apart from TED_SETS because its duration is not of the eq 8.47 form (D-21: sets are never combined); the
+  icf-S + Cowern-D_I C_I* mix that scored best on Hofker is therefore not offered.
