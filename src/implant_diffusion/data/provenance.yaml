@@ -6651,36 +6651,40 @@ records:
     text: '2.0'
     units: dimensionless
 - site: ted_ramp.py#START_C_DEFAULT
-  quantity: default ramp start temperature (room temperature push)
-  code_units: C
+  quantity: default heat-up start temperature (room temperature)
+  code_units: degC
   status: design choice
   decision: D-49
   uncertainty:
     status: design choice
-  notes: opt-in heat-up ramp; the start temperature only sets where the integration begins (no TED below ~500 C)
+  notes: room temperature as the start of a push from outside the furnace; the box result does not depend on it below
+    about 500 C (tests/test_ted_ramp.py start 25 vs 500 C within 1e-6)
 - site: ted_ramp.py#WITHIN_C_DEFAULT
-  quantity: default 'at temperature' tolerance that ends the heat-up
-  code_units: C
+  quantity: an exponential heat-up counts as at the hold temperature once within this many degrees
+  code_units: delta_degC
   status: design choice
   decision: D-49
   uncertainty:
     status: design choice
-  notes: the ramp thread quotes hofker1975 p78 ('to within 4 C'); not re-read in the base-TED run, so kept as a design
-    choice here rather than verified in print
+  notes: Hofker 1975 PDF p.78 (printed p.70, page image read 2026-12-12) states the furnace was "kept constant to within
+    +-4 C" and that the 35 min is the time "at the stated temperature (to within 4 C)"; the default uses that tolerance
+    as the end of the heat-up
 - site: ted_ramp.py#DT_STEP_C
-  quantity: largest temperature change per ramp integration step (numerical)
-  code_units: C
+  quantity: largest temperature step of a linear ramp in the store march
+  code_units: delta_degC
   status: design choice
   decision: D-49
   uncertainty:
     status: design choice
+  notes: numerics; checked against scipy quad of the same equations within 1e-6 relative (tests/test_ted_ramp.py)
 - site: ted_ramp.py#MAX_STEP_FRACTION
-  quantity: largest ramp integration step as a fraction of the exponential time constant (numerical)
+  quantity: largest fraction of the {311} store drained in one march step
   code_units: '1'
   status: design choice
   decision: D-49
   uncertainty:
     status: design choice
+  notes: numerics; checked against scipy quad of the same equations within 1e-6 relative (tests/test_ted_ramp.py)
 - site: clusters.py#ClusterOptions.n_steps
   quantity: time steps of the opt-in cluster integration (numerical)
   code_units: '1'

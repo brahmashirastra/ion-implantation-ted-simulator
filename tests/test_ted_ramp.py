@@ -61,7 +61,9 @@ def test_linear_ramp_matches_quadrature(rate, t_hold):
     t0 = 600.0
     b = ramp_budget("boron", t_hold, 0.0, RP, Q, {"up_c_per_s": rate, "start_c": t0})
     up = b["phases"]["up"]
-    drain = lambda t: 1.0 / (rate * tau_enhanced_s(t, RP, Q))
+    def drain(t):
+        return 1.0 / (rate * tau_enhanced_s(t, RP, Q))
+
     total = quad(drain, t0, t_hold, limit=200, epsrel=1e-10)[0]
     if total < 1.0:      # store survives the ramp
         t_star = t_hold
@@ -81,8 +83,12 @@ def test_exponential_ramp_matches_quadrature():
     up = b["phases"]["up"]
     dur = tau_th * math.log((th - t0) / within)
     assert up["duration_s"] == pytest.approx(dur, rel=1e-12)
-    T = lambda t: th - (th - t0) * math.exp(-t / tau_th)
-    drain = lambda t: 1.0 / tau_enhanced_s(T(t), RP, Q)
+    def T(t):
+        return th - (th - t0) * math.exp(-t / tau_th)
+
+    def drain(t):
+        return 1.0 / tau_enhanced_s(T(t), RP, Q)
+
     pts = list(np.linspace(0, dur, 41)[1:-1])
     total = quad(drain, 0.0, dur, points=pts, limit=400)[0]
     if total < 1.0:
