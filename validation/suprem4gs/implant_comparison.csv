@@ -1,0 +1,19 @@
+group,case,quantity,our_set,ours,suprem,ratio,band,inside
+IM-R,boron 30 keV,Rp (um),ICF Table 8.1,0.114,0.1024,1.114,0.1,NO
+IM-R,boron 30 keV,dRp (um),ICF Table 8.1,0.0483,0.03652,1.323,0.2,NO
+IM-R,boron 30 keV,Rp (um),Gibbons 1975,0.0987,0.1024,0.964,0.1,yes
+IM-R,boron 30 keV,dRp (um),Gibbons 1975,0.0371,0.03652,1.016,0.2,yes
+IM-R,boron 70 keV,Rp (um),ICF Table 8.1,0.223,0.2211,1.009,0.1,yes
+IM-R,boron 70 keV,dRp (um),ICF Table 8.1,0.0736,0.0591,1.245,0.2,NO
+IM-R,boron 70 keV,Rp (um),Gibbons 1975,0.2188,0.2211,0.990,0.1,yes
+IM-R,boron 70 keV,dRp (um),Gibbons 1975,0.0601,0.0591,1.017,0.2,yes
+IM-R,phosphorus 100 keV,Rp (um),ICF Table 8.1,0.127,0.1342,0.946,0.1,yes
+IM-R,phosphorus 100 keV,dRp (um),ICF Table 8.1,0.0461,0.05017,0.919,0.2,yes
+IM-R,phosphorus 100 keV,Rp (um),Gibbons 1975,0.1238,0.1342,0.922,0.1,yes
+IM-R,phosphorus 100 keV,dRp (um),Gibbons 1975,0.0456,0.05017,0.909,0.2,yes
+IM-R,arsenic 100 keV,Rp (um),ICF Table 8.1,0.0692,0.065,1.065,0.1,yes
+IM-R,arsenic 100 keV,dRp (um),ICF Table 8.1,0.0261,0.0228,1.145,0.2,yes
+IM-R,arsenic 100 keV,Rp (um),Gibbons 1975,0.0582,0.065,0.895,0.1,NO
+IM-R,arsenic 100 keV,dRp (um),Gibbons 1975,0.0207,0.0228,0.908,0.2,yes
+AN-F,"B 30 keV 1e14, 1000 C 30 min inert",junction depth at 1e15 (um),intrinsic D (no TED),0.4257,0.4553,0.935,0.2,yes
+AN-F,(same),as-implanted xj (um),"SUPREM profile, no anneal",0.2143,,,,

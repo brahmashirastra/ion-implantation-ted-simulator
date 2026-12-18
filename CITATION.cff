@@ -4,7 +4,7 @@ title: "implant-diffusion-sim: ion implantation, dopant diffusion and transient 
 type: software
 authors:
   - name: "ion-implantation-ted-simulator contributors"
-version: "2.0.0"
+version: "0.0.1"
 date-released: "2026-12-03"
 url: "https://brahmashirastra.github.io/ion-implantation-ted-simulator/"
 license: MIT

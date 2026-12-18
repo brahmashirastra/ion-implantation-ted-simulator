@@ -20,8 +20,9 @@ def ox_record(**changes):
 
 
 def run(s, temp_c=1000.0):
+    # since D-45 an override needs the time it acts; here the whole 10 s anneal
     return anneal_with_ted(X, C0, "boron", temp_c, 10.0, 1e-5, 5e13, supersaturation_override=s,
-                           vacancy_model="steady_state")
+                           supersaturation_duration_s=10.0, vacancy_model="steady_state")
 
 
 def test_record_from_the_oxidation_repo_is_refused():

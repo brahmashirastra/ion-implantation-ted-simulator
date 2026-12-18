@@ -1,17 +1,23 @@
 # Changelog
 
-All notable changes to this project, in the [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) layout. Package versions follow MAJOR.MINOR.PATCH; 2.0.0 is the first tagged release. The structure-file schema version is separate from the package version and is stored in the file (1.0 for 1D, 1.1 for 2D).
+All notable changes to this project, in the [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) layout. From 2026-12-18 versions restart as v0.00, v0.01, v0.02 ... one step per batch of updates (package version 0.0.N for v0.0N); v0.00 is the code as of 2026-12-12 (main at PR #15), and the old 2.0.0 tag stays as history. The structure-file schema version is separate from the package version and is stored in the file (1.0 for 1D, 1.1 for 2D).
 
-## [Unreleased]
+## [v0.01] - 2026-12-18
+
+### Added
+- `validation/suprem4gs/`: implant range moments and one inert anneal compared with SUPREM-IV.GS 1993 defaults, bands fixed before the runs. Gibbons boron Rp and dRp agree within 4 %; ICF Table 8.1 boron dRp is 25-32 % wider than SUPREM-IV's table; the inert boron anneal's junction agrees within 7 %.
+- `anneal_with_ted` accepts the oxidation repo's OED record and refuses one made under another f_I set, temperature or Si-consumption basis (D-40, from the Dec 10 branch); works with the D-45 duration argument.
+
+### Changed
+- Version numbering restarts at v0.00 (package 0.0.1 for v0.01).
+
+## [v0.00] - 2026-12-12 (everything below, up to PR #15)
 
 ### Fixed (referee audit, 2026-12-12)
 - `anneal_with_ted` applies an external supersaturation (`supersaturation_override`) for the time given in the new, required `supersaturation_duration_s`, as its own phase beside the implant transient. Before, it lasted only tau (under a second at 1000 C), so the OED route gave no oxidation-enhanced diffusion: boron 1e14 30 keV, dry 1000 C 60 min at S 9.27, x_j 565 nm, now 1295 nm. D-45.
 - `screen_oxide_profile` takes the oxide loss once (profile normalised on x >= 0 to the eq 8.19 dose) and builds the silicon-equivalent thickness from Gibbons silicon and dioxide ranges alike: As 50 keV through 20 nm, dose in Si 5.39e14 -> 7.60e14 cm^-2, Rs 156 -> 111 ohm/sq. D-47.
 - Every Pearson type below the bell-shape floor is refused (only type II was); `furukawa1972` boron lateral straggle uses the B* (Eisen) row, 857 A at 100 keV, not the LSS row 1267 A; README TRIM energy row and the docs' solubility sentence corrected. D-48.
 - Boron's room-temperature amorphization warning uses Hofker 1975's > 1e17 cm^-2; eq 8.34's 1.6e15 is the 77 K value (Figure 8 caption corrected). D-46.
-
-### Changed
-- `anneal_with_ted` accepts the oxidation repo's OED supersaturation record and refuses one made under another f_I set, temperature or Si-consumption basis. The wet growth rate of the pile-up example is a named, sourced constant. D-40.
 
 ### Added
 - Provenance records for every constant and a checker that rebuilds each chain from the printed text (`scripts/check_provenance.py`); unit-typed functions in `typed.py` (pint); SymPy re-derivations in `tests/derivations/`; source uncertainties carried into results (`uncertainty.py`). New dependencies pyyaml and pint; sympy in `dev`. D-35.
