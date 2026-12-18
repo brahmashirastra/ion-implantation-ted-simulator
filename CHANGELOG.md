@@ -2,6 +2,8 @@
 
 All notable changes to this project, in the [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) layout. From 2026-12-18 versions restart as v0.00, v0.01, v0.02 ... one step per batch of updates (package version 0.0.N for v0.0N); v0.00 is the code as of 2026-12-12 (main at PR #15), and the old 2.0.0 tag stays as history. The structure-file schema version is separate from the package version and is stored in the file (1.0 for 1D, 1.1 for 2D).
 
+## [Unreleased]
+
 ## [v0.01] - 2026-12-18
 
 ### Added
