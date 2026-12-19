@@ -1,8 +1,19 @@
 # Changelog
 
-All notable changes to this project, in the [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) layout. Package versions follow MAJOR.MINOR.PATCH; 2.0.0 is the first tagged release. The structure-file schema version is separate from the package version and is stored in the file (1.0 for 1D, 1.1 for 2D).
+All notable changes to this project, in the [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) layout. From 2026-12-18 versions restart as v0.00, v0.01, v0.02 ... one step per batch of updates (package version 0.0.N for v0.0N); v0.00 is the code as of 2026-12-12 (main at PR #15), and the old 2.0.0 tag stays as history. The structure-file schema version is separate from the package version and is stored in the file (1.0 for 1D, 1.1 for 2D).
 
 ## [Unreleased]
+
+## [v0.01] - 2026-12-18
+
+### Added
+- `validation/suprem4gs/`: implant range moments and one inert anneal compared with SUPREM-IV.GS 1993 defaults, bands fixed before the runs. Gibbons boron Rp and dRp agree within 4 %; ICF Table 8.1 boron dRp is 25-32 % wider than SUPREM-IV's table; the inert boron anneal's junction agrees within 7 %.
+- `anneal_with_ted` accepts the oxidation repo's OED record and refuses one made under another f_I set, temperature or Si-consumption basis (D-40, from the Dec 10 branch); works with the D-45 duration argument.
+
+### Changed
+- Version numbering restarts at v0.00 (package 0.0.1 for v0.01).
+
+## [v0.00] - 2026-12-12 (everything below, up to PR #15)
 
 ### Fixed (referee audit, 2026-12-12)
 - `anneal_with_ted` applies an external supersaturation (`supersaturation_override`) for the time given in the new, required `supersaturation_duration_s`, as its own phase beside the implant transient. Before, it lasted only tau (under a second at 1000 C), so the OED route gave no oxidation-enhanced diffusion: boron 1e14 30 keV, dry 1000 C 60 min at S 9.27, x_j 565 nm, now 1295 nm. D-45.

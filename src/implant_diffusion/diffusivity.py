@@ -54,7 +54,7 @@ from . import constants
 from .adapters import celsius_to_kelvin, kt_ev
 from .refusals import check_positive
 
-NI_1000C = 7.14e18         # ni at 1000 C, cm^-3 (Table 7.2, worked example)
+NI_1000C = 7.14e18         # ni at 1000 C, cm^-3 (ICF worked example under Table 7.3, PDF p333)
 
 # Named diffusivity parameter sets (milestone I3, specs/I3_diffusivity_sets.md). Each set comes from one
 # source and is never combined with another; a call names exactly one set, default `icf`. Each entry is
