@@ -3,7 +3,7 @@
 The modules keep the names of the legacy flat scripts; see PROVENANCE.md for every number.
 """
 
-__version__ = "0.0.1"
+__version__ = "0.0.2"
 
 SELFTEST_MODULES = (
     "moments", "profiles", "range_tables", "diffusivity", "solver", "ted", "ted_anneal",

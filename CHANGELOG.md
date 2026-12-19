@@ -4,6 +4,16 @@ All notable changes to this project, in the [Keep a Changelog](https://keepachan
 
 ## [Unreleased]
 
+## [v0.02] - 2026-12-18
+
+### Added
+- `validation/nist_srm2137/`: boron against NIST SRM 2137's SIMS profile (certified-dose standard). Rp and dRp from ICF, Gibbons and SUPREM-IV.GS all within the pre-set bands (Rp 10 %, dRp 20 %); ICF dRp is the widest at +18 %.
+- `validation/suprem4gs/ted_oed_result.md`: TED and OED compared with SUPREM-IV.GS point-defect runs. Junction depths agree (TED 1.00, OED 1.23 of SUPREM-IV), but the TED effect itself differs (+31 nm here, +1 nm in SUPREM-IV) and our OED push is 1.6x SUPREM-IV's, which fits the open OED-convention question (C-49).
+- `tests/test_l0_solver_order.py`: the explicit solver is second order in space against the analytic Gaussian spread (observed 2.00).
+
+### Changed
+- Export format and OED hand-off frozen for the device code (D-49).
+
 ## [v0.01] - 2026-12-18
 
 ### Added
