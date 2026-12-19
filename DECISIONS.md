@@ -336,3 +336,8 @@ Options: handoff A keep a bare number only; B also accept the oxidation repo's r
 Chosen: B for the handoff, A for the rate. `anneal_with_ted` refuses a record whose quantity, f_I set, temperature or Si-consumption fraction differ. A bare number is still accepted, states no convention and is not checked. The rate stays 0.0069 (0.6 % below the computed 0.006938), so no figure changes.
 Consequence: the oxidation repo writes only f_I set `am82`, so its record is always refused and the AM82 comparison (IM-V3) still cannot run. `tests/test_oed_handoff.py`, `tests/test_wet_rate.py`.
 Register: C-49 stays open.
+
+## D-49 implant: the oxidation hand-off and the export format are frozen at v0.02 (Dec 18)
+Context: the maintainer stops planned versions of the two process codes after v0.02 and starts the device code (2027-01-02). The device code reads what these two write, so the format has to hold still.
+Chosen: the structure-file export (schema 1.0 1-D, 1.1 2-D) and the accepted OED record fields (quantity, value, temperature_C, f_I_set, K_set, si_consumed_fraction; D-40) do not change without a new schema version and a DECISIONS entry. Later versions are small (v0.0N) and only for new data, bug fixes or the maintainer's decisions.
+Decided by: the maintainer (plan), recorded by the assistant.
