@@ -13,6 +13,11 @@ number was never tagged). The structure-file schema version is separate and stor
 One release for the work first planned as v0.01, v0.02 and v0.03 (PRs #16 and #17 condensed; D-50).
 
 ### Added
+- Live page: four panels, `range_moments` (Rp, dRp, skewness against energy: ICF, Gibbons, SUPREM-IV.GS, Hofker),
+  `nist_profile` (SRM 2137), `anneal_vs_suprem` (six anneal decks) and `implant_and_anneal` (implant then anneal in one
+  panel). Every panel now has a typed input beside each slider, numeric readouts under the figure, Reset, Copy link
+  (state in the URL) and PNG, and redraws at most once per drag step. TED time sliders stop at 1e3 s. The page code is
+  shared with the oxidation and device repositories.
 - Comparison with measurements and SUPREM-IV.GS (README section, Figures 17-19): boron range moments against energy
   (Hofker 1975 SIMS, ICF Table 8.1, Gibbons, SUPREM-IV), the NIST SRM 2137 profile, and 1000 C inert and dry anneals
   against SUPREM-IV point-defect methods. SUPREM-IV.GS (cogenda/Suprem4 `eb25a07`, compiled unchanged) is rerun by

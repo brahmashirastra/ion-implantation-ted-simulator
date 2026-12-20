@@ -1,6 +1,7 @@
 """The notebook plot functions (src/implant_diffusion/interactive.py, D-29): each returns a matplotlib Figure, its
 numbers come from the package, and a refused combination comes back as a readable figure, not a traceback."""
 import ast
+import importlib.util
 import subprocess
 import sys
 from pathlib import Path
@@ -108,3 +109,101 @@ def test_only_interactive_and_paperstyle_import_matplotlib_and_only_inside_funct
         assert not any(m.startswith("matplotlib") for m in names), f"{path.name} imports matplotlib at module level"
         if path.name not in ("interactive.py", "paperstyle.py"):
             assert "matplotlib" not in path.read_text(encoding="utf-8"), path.name
+
+
+# ---------------------------------------------------------------------------------------------------------------
+# Every control of every panel on the live page (scripts/make_site.py): defaults, every select option, slider extremes.
+# ---------------------------------------------------------------------------------------------------------------
+_spec = importlib.util.spec_from_file_location("make_site", ROOT / "scripts" / "make_site.py")
+make_site = importlib.util.module_from_spec(_spec)
+_spec.loader.exec_module(make_site)
+PANELS = [p for g in make_site.GROUPS for p in g["panels"]]
+
+
+def panel_cases(panel):
+    """(label, kwargs): the starting values, then each control moved alone to every option or both slider ends."""
+    base = {c["name"]: c["value"] for c in panel["controls"]}
+    yield "defaults", dict(base)
+    for c in panel["controls"]:
+        if c["kind"] == "select":
+            for o in c["options"]:
+                if o != c["value"]:
+                    yield f"{c['name']}={o}", {**base, c["name"]: o}
+        else:
+            for v in (c["min"], c["max"]):
+                if v != c["value"]:
+                    yield f"{c['name']}={v:g}", {**base, c["name"]: v}
+
+
+def check_readout(fig):
+    assert isinstance(fig.readout, list) and len(fig.readout) <= 4
+    assert all(isinstance(r, tuple) and len(r) == 2 and all(isinstance(x, str) and x for x in r) for r in fig.readout)
+
+
+def test_every_listed_function_has_a_panel():
+    assert {p["fn"] for p in PANELS} == set(ix.FUNCTIONS)
+
+
+@pytest.mark.parametrize("panel", PANELS, ids=[p["id"] for p in PANELS])
+def test_panel_controls_at_defaults_options_and_extremes(panel):
+    for label, kwargs in panel_cases(panel):
+        fig = getattr(ix, panel["fn"])(**kwargs)
+        assert isinstance(fig, Figure) and fig.axes, label
+        check_readout(fig)
+        if hasattr(fig, "refusal"):
+            assert fig.readout == [] and "Refused" in fig.axes[0].texts[0].get_text(), label
+
+
+@pytest.mark.parametrize("name", ix.FUNCTIONS)
+def test_defaults_carry_readout_chips(name):
+    fig = getattr(ix, name)()
+    check_readout(fig)
+    assert fig.readout
+
+
+def test_range_moments_boron_readout_ratios_to_hofker():
+    from implant_diffusion import reference
+    fig = ix.range_moments(species="boron", quantity="Rp")
+    hof = reference.hofker1975_moments()
+    pts = [ln for ln in fig.axes[0].lines if ln.get_label() == "Hofker 1975 SIMS"][0]
+    assert list(pts.get_xdata()) == sorted(hof)
+    assert np.allclose(pts.get_ydata(), [hof[e]["Rp_um"] * 1e3 for e in sorted(hof)])
+    assert dict(fig.readout)["Hofker points"] == "6"
+    assert "antimony" in ix.range_moments(species="antimony").notes[0]
+
+
+def test_nist_profile_ratios_match_the_validation_script():
+    # validation/nist_srm2137/nist_compare.py cuts every profile to 0.020-0.320 um
+    fig = ix.nist_profile("all")
+    assert set(fig.ratios) == {"ICF", "Gibbons", "SUPREM-IV"}
+    assert fig.ratios["ICF"][0] == pytest.approx(1.0, abs=0.02)            # ICF Table 8.1 Rp is the NIST Rp to 1 %
+    assert len(ix.nist_profile("Gibbons Pearson IV").ratios) == 1
+
+
+def test_anneal_vs_suprem_starts_from_the_suprem_profile_and_oed_deepens_the_junction():
+    inert = dict(ix.anneal_vs_suprem("inert 30 min", "both").readout)
+    dry = dict(ix.anneal_vs_suprem("dry O2 60 min", "both").readout)
+    xj = lambda d, k: float(d[k].split()[0])  # noqa: E731
+    assert xj(dry, "Package, OED, xj") > 1.5 * xj(dry, "Package, intrinsic, xj")
+    assert xj(inert, "Package, TED, xj") > xj(inert, "Package, intrinsic, xj")
+
+
+def test_implant_and_anneal_chain_is_the_package_functions():
+    from implant_diffusion.electrical import junction_depth_um, mobility_model, sheet_resistance_ohm_sq
+    fig = ix.implant_and_anneal()
+    x = fig.axes[0].lines[1].get_xdata() * 1e-3
+    c = fig.axes[0].lines[1].get_ydata()
+    assert fig.result["xj_um"] == pytest.approx(junction_depth_um(x, c, 1e15))
+    assert fig.result["rs_ohm_sq"] == pytest.approx(sheet_resistance_ohm_sq(x, c, 1e15, mobility_model("boron")))
+
+
+@pytest.mark.parametrize("call", [
+    lambda: ix.range_moments(quantity="mean"),
+    lambda: ix.nist_profile(model="nope"),
+    lambda: ix.anneal_vs_suprem(case="nope"),
+    lambda: ix.implant_and_anneal(energy_kev=5.0),
+    lambda: ix.implant_and_anneal(dose_cm2=1e12, background_cm3=1e17),      # surface below the background
+])
+def test_new_functions_refuse_as_figures(call):
+    fig = call()
+    assert isinstance(fig, Figure) and "Refused" in fig.axes[0].texts[0].get_text() and fig.refusal

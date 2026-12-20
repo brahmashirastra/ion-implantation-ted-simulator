@@ -27,7 +27,9 @@ def test_notebook_format_and_calls(path):
     first = "".join(code[0]["source"])
     assert "google.colab" in first and INSTALL in first
     calls = set(re.findall(r"\bix\.([A-Za-z_]\w*)", "".join("".join(c["source"]) for c in code)))
-    assert calls and calls <= set(ix.FUNCTIONS) | {"SPECIES", "PROFILE_MODELS", "LATERAL_SOURCES", "STARTUPS"}
+    constants = {"SPECIES", "PROFILE_MODELS", "LATERAL_SOURCES", "STARTUPS", "RANGE_QUANTITIES", "NIST_MODELS",
+                 "ANNEAL_CASES", "ANNEAL_MODES"}
+    assert calls and calls <= set(ix.FUNCTIONS) | constants
     for name in calls:
         assert hasattr(ix, name), name
 
