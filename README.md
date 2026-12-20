@@ -116,7 +116,9 @@ Units: depth in µm, time in s, concentration in $\mathrm{cm^{-3}}$, dose in $\m
 
 Two-moment Gaussian (ICF eq 8.9):
 
-$$C(x) = \frac{Q}{\sqrt{2\pi}\thinspace \Delta R_p}\exp\left[-\frac{(x - R_p)^2}{2\thinspace \Delta R_p^2}\right]$$
+```math
+C(x) = \frac{Q}{\sqrt{2\pi}\thinspace \Delta R_p}\exp\left[-\frac{(x - R_p)^2}{2\thinspace \Delta R_p^2}\right]
+```
 
 with dose $Q$, projected range $R_p$ and straggle $\Delta R_p$. Four-moment profiles add skewness $\gamma$ and
 kurtosis $\beta$: the Pearson type follows the Ashworth, Oven and Mundin criteria; three Gibbons moments build a
@@ -171,7 +173,9 @@ Mask thickness $x_m = R_p + m\thinspace \Delta R_p$ and the transmitted dose
 $Q_p = \tfrac{Q}{2}\thinspace \mathrm{erfc}\left[(x_m - R_p)/(\sqrt{2}\thinspace \Delta R_p)\right]$ (ICF eqs 8.15-8.21). At a mask
 edge the two-dimensional profile is the depth profile times a lateral factor (Furukawa 1972 eq 1):
 
-$$C(x, y) = C_{1D}(y)\thinspace \tfrac12\thinspace \mathrm{erfc}\left(\frac{-x}{\sqrt{2}\thinspace \sigma_x}\right)$$
+```math
+C(x, y) = C_{1D}(y)\thinspace \tfrac12\thinspace \mathrm{erfc}\left(\frac{-x}{\sqrt{2}\thinspace \sigma_x}\right)
+```
 
 | set | source | range | default |
 |---|---|---|---|
@@ -214,8 +218,10 @@ recombination, anneal (section 8.8). Nuclear stopping from the Gibbons sheets (B
 
 ### Diffusion
 
-$$\frac{\partial C}{\partial t} = \frac{\partial}{\partial x}\left(D\thinspace \frac{\partial C}{\partial x}\right), \qquad
-D = D^0 + D^-\frac{n}{n_i} + D^{=}\left(\frac{n}{n_i}\right)^2, \qquad D^k = D^k_0\thinspace e^{-E^k_a/kT}$$
+```math
+\frac{\partial C}{\partial t} = \frac{\partial}{\partial x}\left(D\thinspace \frac{\partial C}{\partial x}\right), \qquad
+D = D^0 + D^-\frac{n}{n_i} + D^{=}\left(\frac{n}{n_i}\right)^2, \qquad D^k = D^k_0\thinspace e^{-E^k_a/kT}
+```
 
 (ICF eqs 7.43-7.46; p-type: $D = D^0 + D^+ p/n_i$). One named set at a time; sets are never mixed. Also:
 predeposition and drive-in, field-enhanced diffusion, explicit and finite-volume solvers.
@@ -272,11 +278,13 @@ The same box stepped with and without the start-up, against the exact semi-discr
 ### Transient enhanced diffusion
 
 Implant damage leaves about one excess interstitial per implanted ion (+1 model). While {311} clusters dissolve, the
-interstitial supersaturation $S = C_I/C_I^*$ holds at its steady value and dopants that diffuse with interstitials
+interstitial supersaturation $`S = C_I/C_I^*`$ holds at its steady value and dopants that diffuse with interstitials
 move $S$ times faster (ICF section 8.9):
 
-$$S = \frac{1}{4\pi a^3 C_{I0}}\thinspace e^{-(E_b - E_F)/kT} \quad\text{(eq 8.43)}, \qquad
-\tau = \frac{4\pi a^3\thinspace R_p\thinspace Q}{d_{I0}}\thinspace e^{(E_b + E_m)/kT} \quad\text{(eq 8.47)}$$
+```math
+S = \frac{1}{4\pi a^3 C_{I0}}\thinspace e^{-(E_b - E_F)/kT} \quad\text{(eq 8.43)}, \qquad
+\tau = \frac{4\pi a^3\thinspace R_p\thinspace Q}{d_{I0}}\thinspace e^{(E_b + E_m)/kT} \quad\text{(eq 8.47)}
+```
 
 The anneal applies $S$ for $\min(t, \tau)$ (box model of ICF figure 8.47) or with the depth profile of figure
 8.39. An external supersaturation, e.g. from oxidation, enters as a number with the time it acts
@@ -319,7 +327,9 @@ oxidation at 1000 °C from uniform $10^{18}~\mathrm{cm^{-3}}$: P ($m = 10$) pile
 
 Junction depth and sheet resistance (ICF eq 7.4), with mobility from a named model:
 
-$$R_s = \left[q\int_0^{x_j} \bigl(N(x) - N_B\bigr)\thinspace \mu\bigl(N(x)\bigr)\thinspace dx\right]^{-1}$$
+```math
+R_s = \left[q\int_0^{x_j} \bigl(N(x) - N_B\bigr)\thinspace \mu\bigl(N(x)\bigr)\thinspace dx\right]^{-1}
+```
 
 | model | source | range | default |
 |---|---|---|---|
