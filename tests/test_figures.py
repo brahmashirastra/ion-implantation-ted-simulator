@@ -51,7 +51,8 @@ def test_every_figure_has_a_caption_and_a_source_naming_its_module():
 
 def test_readme_shows_every_figure_and_demo():
     readme = (ROOT / "README.md").read_text(encoding="utf-8")
-    shown = set(re.findall(r'src="(docs/figures/[^"]+)"', readme)) | set(re.findall(r"\]\((docs/figures/[^)]+)\)", readme))
+    shown = set(re.findall(r'src="(docs/figures/[^"]+)"', readme))          # <img src> embeds (D-50)
+    shown |= set(re.findall(r"\]\((docs/figures/[^)]+)\)", readme))        # markdown images and links
     for p in sorted(FIGURES.glob("fig*.png")):
         assert f"docs/figures/{p.name}" in shown, p.name
         assert f"[PDF](docs/figures/pdf/{p.stem}.pdf)" in readme, p.stem

@@ -1,4 +1,5 @@
-"""L0 code verification (v0.02): the explicit solver against the analytic spread of a Gaussian at constant D.
+"""L0 code verification (Dec 18, part of v0.01): the explicit solver against the analytic spread of a Gaussian
+at constant D.
 
 A Gaussian of standard deviation s0 under constant D stays Gaussian with s^2 = s0^2 + 2 D t (an independent derivation,
 not the code's own output). At fixed r = D dt/dx^2 the scheme of eq 7.37 is second order in dx.

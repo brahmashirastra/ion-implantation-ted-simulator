@@ -1089,7 +1089,7 @@ def _moments_cut(x, c, lo=0.020, hi=0.320):
 
 
 def _xj(x, c, bg=1e15):
-    """Junction against a 1e15 background, interpolated in log C (validation/suprem4gs, v0.02 comparison)."""
+    """Junction against a 1e15 background, interpolated in log C (validation/suprem4gs, Dec 18 TED/OED comparison)."""
     x, c = np.asarray(x), np.asarray(c)
     i = np.where(c < bg)[0]
     i = i[i > np.argmax(c)]
@@ -1241,7 +1241,7 @@ def fig19_anneal_vs_suprem():
                    fontsize=6.2, handlelength=1.6, columnspacing=0.8, frameon=False)
     fig.paper = ("Boron 30 keV, 1e14 cm^-2 into 1e15 cm^-3 phosphorus, annealed at 1000 C: this package against "
             "SUPREM-IV.GS 1993 point-defect methods, from SUPREM-IV's as-implanted profile. " + "; ".join(nums) + ".",
-            "SUPREM-IV runs: validation/suprem4gs/run_suprem4.py (decks of the v0.02 comparison). This package: "
+            "SUPREM-IV runs: validation/suprem4gs/run_suprem4.py (decks of the Dec 18 TED/OED comparison). This package: "
             "diffusivity icf, TED icf (box model), OED supersaturation from the oxidation package "
             "(data/reference/oed_handoff_1000C_60min.json) with f_I = 1 (C-49). Junctions at 1e15 cm^-3.")
     _save(fig, "fig19_anneal_vs_suprem.png")

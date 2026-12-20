@@ -341,3 +341,19 @@ Register: C-49 stays open.
 Context: the maintainer stops planned versions of the two process codes after v0.02 and starts the device code (2027-01-02). The device code reads what these two write, so the format has to hold still.
 Chosen: the structure-file export (schema 1.0 1-D, 1.1 2-D) and the accepted OED record fields (quantity, value, temperature_C, f_I_set, K_set, si_consumed_fraction; D-40) do not change without a new schema version and a DECISIONS entry. Later versions are small (v0.0N) and only for new data, bug fixes or the maintainer's decisions.
 Decided by: the maintainer (plan), recorded by the assistant.
+
+## D-50 implant: v0.01, v0.02 and the planned v0.03 ship as one v0.01; comparison data in the package (Dec 20)
+Context: the maintainer asked to condense PRs #16 (v0.01) and #17 (v0.02) and to fold in the planned v0.03 (live-page
+upgrade; figures comparing printed results, SUPREM-IV and this package) as one release, v0.01, and to drop the README's
+framing as an ICF-only package. D-49 said "frozen at v0.02"; the frozen content is unchanged, now released as v0.01.
+Options: as oxidation D-35 (data in tests only, or shipped; plain or width-scaled README images).
+Chosen: one version, v0.01 = package 0.0.1. Reference data shipped in `src/implant_diffusion/data/reference/` and
+loaded by `implant_diffusion.reference` (NIST SRM 2137 table and Hofker 1975 moments as byte-identical copies; SUPREM-IV
+moments and profiles; the oxidation package's OED supersaturation for dry 1000 C 60 min, stored so no repo imports
+another); never used as parameters. SUPREM-IV moments are measured from its whole printed profile with
+`moments.measure_moments` (as the Dec 18 table). README images at widths proportional to physical width (SINGLE 49 %,
+DOUBLE 100 %, GIFs 71 %); GIFs 1000 px wide; the 1 MB budget kept. The README names every model source and cites ICF
+only where an ICF equation or table is used.
+Decided by: the maintainer (one release, scope, README framing); the assistant (data location, widths: design choices).
+Consequence: Figures 17-19 and their report blocks (N_FIGURES 19); package 0.0.1; no model output changes.
+Register: none.

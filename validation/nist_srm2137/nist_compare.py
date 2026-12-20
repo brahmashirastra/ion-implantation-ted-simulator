@@ -1,4 +1,4 @@
-"""IM-N1: the NIST SRM 2137 SIMS table against the implant moment sets and SUPREM-IV.GS (v0.02 pre-registration).
+"""IM-N1: the NIST SRM 2137 SIMS table against the implant moment sets and SUPREM-IV.GS (Dec 18 pre-registration).
 
     python validation/nist_srm2137/nist_compare.py
 

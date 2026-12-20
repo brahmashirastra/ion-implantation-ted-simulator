@@ -20,3 +20,16 @@ spread between two printed tables, shown here rather than settled (proposed C-ne
 
 **Inert anneal** (B 30 keV 1e14 into 1e15 phosphorus, 1000 C 30 min): SUPREM-IV `method fermi` puts the junction at
 0.455 um; this package's intrinsic boron D (no TED) on SUPREM-IV's own as-implanted profile gives 0.426 um (0.935).
+
+## Rerun (v0.01)
+
+`validation/suprem4gs/run_suprem4.py` reruns every SUPREM-IV.GS case behind the comparison figures and writes them to
+`src/implant_diffusion/data/reference/`; it stops if an earlier SUPREM-IV value is not reproduced
+(`tests/test_reference_data.py` checks the stored files the same way).
+
+Build (Linux, 32-bit: a 64-bit build compiles but crashes): clone `https://github.com/cogenda/Suprem4`, check out
+`eb25a07`, install `gcc-multilib gfortran-multilib`, set in the top `Makefile` `CC = gcc -m32 -fcommon -std=gnu89 -w`
+and `FC = gfortran -m32 -std=legacy`, remove the `/usr/include/*.h` dependencies from `src/*/Makefile`, create
+`src/arlib/` and `bin/`, then `SUPREM4_HOME=$PWD make depend install`. No source file is changed.
+
+    SUPREM4_HOME=/path/to/Suprem4 python validation/suprem4gs/run_suprem4.py

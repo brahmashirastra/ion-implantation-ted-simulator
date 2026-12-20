@@ -1,27 +1,49 @@
 # Changelog
 
-All notable changes to this project, in the [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) layout. From 2026-12-18 versions restart as v0.00, v0.01, v0.02 ... one step per batch of updates (package version 0.0.N for v0.0N); v0.00 is the code as of 2026-12-12 (main at PR #15), and the old 2.0.0 tag stays as history. The structure-file schema version is separate from the package version and is stored in the file (1.0 for 1D, 1.1 for 2D).
+All notable changes, in the [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) layout. Versions are v0.00, v0.01,
+v0.02 ..., one per batch of updates; tag `v0.0N` = package version 0.0.N. v0.00 is the code as of 2026-12-12 (main at
+PR #15), whose package metadata still reads 2.0.0 from the earlier numbering (sections [2.0.0] and older below; that
+number was never tagged). The structure-file schema version is separate and stored in the file (1.0 for 1D, 1.1 for
+2D).
 
 ## [Unreleased]
 
-## [v0.02] - 2026-12-18
+## [v0.01] - 2026-12-20
+
+One release for the work first planned as v0.01, v0.02 and v0.03 (PRs #16 and #17 condensed; D-50).
 
 ### Added
-- `validation/nist_srm2137/`: boron against NIST SRM 2137's SIMS profile (certified-dose standard). Rp and dRp from ICF, Gibbons and SUPREM-IV.GS all within the pre-set bands (Rp 10 %, dRp 20 %); ICF dRp is the widest at +18 %.
-- `validation/suprem4gs/ted_oed_result.md`: TED and OED compared with SUPREM-IV.GS point-defect runs. Junction depths agree (TED 1.00, OED 1.23 of SUPREM-IV), but the TED effect itself differs (+31 nm here, +1 nm in SUPREM-IV) and our OED push is 1.6x SUPREM-IV's, which fits the open OED-convention question (C-49).
-- `tests/test_l0_solver_order.py`: the explicit solver is second order in space against the analytic Gaussian spread (observed 2.00).
+- Comparison with measurements and SUPREM-IV.GS (README section, Figures 17-19): boron range moments against energy
+  (Hofker 1975 SIMS, ICF Table 8.1, Gibbons, SUPREM-IV), the NIST SRM 2137 profile, and 1000 C inert and dry anneals
+  against SUPREM-IV point-defect methods. SUPREM-IV.GS (cogenda/Suprem4 `eb25a07`, compiled unchanged) is rerun by
+  `validation/suprem4gs/run_suprem4.py`, which reproduces every earlier SUPREM-IV number; results ship in
+  `src/implant_diffusion/data/reference/` and load through `implant_diffusion.reference`.
+- `validation/nist_srm2137/`: boron against NIST SRM 2137's SIMS profile (certified-dose standard). Rp and dRp from
+  ICF, Gibbons and SUPREM-IV.GS all within the pre-set bands (Rp 10 %, dRp 20 %); ICF dRp widest at +18 %.
+- `validation/suprem4gs/`: range moments and anneals against SUPREM-IV.GS 1993 defaults, bands fixed before the runs.
+  Gibbons boron Rp and dRp within 4 %; ICF Table 8.1 boron dRp 25-32 % wider; inert-anneal junction within 7 %.
+  TED and OED junctions agree (1.00, 1.23), but the TED effect differs (+31 nm here, +1 nm in SUPREM-IV) and the OED
+  push is 1.6x SUPREM-IV's, consistent with the open OED convention (C-49).
+- `anneal_with_ted` accepts the oxidation repo's OED record and refuses one made under another f_I set, temperature
+  or Si-consumption basis (D-40); works with the D-45 duration argument.
+- `tests/test_l0_solver_order.py`: the explicit solver is second order in space (observed 2.00).
+- `tests/test_reference_data.py`: shipped reference copies identical to their originals; SUPREM-IV data reproduce
+  the Dec 18 numbers.
 
 ### Changed
-- Export format and OED hand-off frozen for the device code (D-49).
+- Package version 0.0.1.
+- README rewritten: terse, without the ICF-only framing; equations in LaTeX; figures shown at widths proportional to
+  their physical size; a comparison section; the suite diagram; full references.
+  `tests/test_figures.py` accepts `<img src>` embeds.
+- GIFs rendered at 1000 px width (were 550 px).
+- Export format and OED hand-off frozen for the device code (D-49, now at v0.01; D-50).
+- `validation/nist_srm2137/nist_compare.py` reads the shipped data (same table as before).
 
-## [v0.01] - 2026-12-18
-
-### Added
-- `validation/suprem4gs/`: implant range moments and one inert anneal compared with SUPREM-IV.GS 1993 defaults, bands fixed before the runs. Gibbons boron Rp and dRp agree within 4 %; ICF Table 8.1 boron dRp is 25-32 % wider than SUPREM-IV's table; the inert boron anneal's junction agrees within 7 %.
-- `anneal_with_ted` accepts the oxidation repo's OED record and refuses one made under another f_I set, temperature or Si-consumption basis (D-40, from the Dec 10 branch); works with the D-45 duration argument.
-
-### Changed
-- Version numbering restarts at v0.00 (package 0.0.1 for v0.01).
+### Fixed
+- Figure 3 report caption said "vermillion" for the magenta 0-degree curves.
+- Figure 13: the key covered the supersaturation curve.
+- `ruff check .` failed on two v0.02 files (`tests/test_l0_solver_order.py`, `nist_compare.py`), so CI on the v0.02
+  branch would have failed.
 
 ## [v0.00] - 2026-12-12 (everything below, up to PR #15)
 

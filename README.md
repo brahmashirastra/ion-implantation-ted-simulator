@@ -382,7 +382,7 @@ the TED share differs: +31 nm here, +1 nm in SUPREM-IV. (b) Dry O₂ 60 min: 0.5
 $`S = 9.27`$ from the oxidation package, $`f_I = 1`$, C-49), 0.574 µm (`fermi`), 1.040 µm (`two.dim`). SUPREM-IV's
 surface moves with the oxide; ours does not (about 0.01 µm). [PDF](docs/figures/pdf/fig19_anneal_vs_suprem.pdf)
 
-Misses against measurements are strict expected failures in `tests/test_validation_hofker.py`, listed in
+Each gap is analysed in [`docs/ANALYSIS.md`](docs/ANALYSIS.md). Misses against measurements are strict expected failures in `tests/test_validation_hofker.py`, listed in
 [`LIMITATIONS.md`](LIMITATIONS.md) and [`DISPUTES.md`](DISPUTES.md).
 
 ## Refusals and limits

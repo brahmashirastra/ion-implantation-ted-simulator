@@ -40,6 +40,7 @@ unsourced, and names the project boundary.
 | `lateral.py` | Two-dimensional masked implant, separable erfc edge and opening; Gibbons lateral straggle (default), Furukawa, Hobler, flagged placeholder (I5) | Mask edge at half peak to 1e-12; Furukawa P 50 keV 21.2 nm |
 | `solvers/` | Graded finite-volume Crank-Nicolson solver with backward-Euler start-up; time-dependent D multiplier (I6, I7) | Dose conserved to 1e-12; observed order 2.00; agrees with the explicit solver to 1e-6 of peak |
 | `export.py` | `structure.h5` + JSON sidecar for the device repo, and its reader (I9) | The six file invariants of the suite contract; round trip exact |
+| `reference.py` | Comparison data only, never parameters: NIST SRM 2137 SIMS table, Hofker 1975 moments, SUPREM-IV.GS 1993 moments and anneal profiles, the oxidation package's stored OED supersaturation | Every Dec 18 SUPREM-IV number (tests/test_reference_data.py) |
 
 ## Constants modes
 

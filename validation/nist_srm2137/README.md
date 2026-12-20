@@ -1,4 +1,4 @@
-# NIST SRM 2137: boron implant against a certified standard (v0.02)
+# NIST SRM 2137: boron implant against a certified standard (Dec 18, now part of v0.01)
 
 SRM 2137 is a 10B implant at a nominal 50 keV into silicon made amorphous first by 28Si implants, so channelling should not
 affect it. Its retained dose is certified (1.018e15 +- 0.035e15 cm^-2, 95 %); the SIMS depth profile (Table 1, page 3 of

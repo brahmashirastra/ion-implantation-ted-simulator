@@ -385,7 +385,7 @@ axes 1: title='' xlabel='' ylabel='Model / NIST SIMS' xscale=linear yscale=linea
   label: (b)
 == fig19_anneal_vs_suprem.png
 caption: Boron 30 keV, 1e14 cm^-2 into 1e15 cm^-3 phosphorus, annealed at 1000 C: this package against SUPREM-IV.GS 1993 point-defect methods, from SUPREM-IV's as-implanted profile. as-implanted xj 0.214488 um; inert 30 min intrinsic D xj 0.425699 um; inert 30 min TED icf xj 0.457232 um; inert 30 min SUPREM-IV fermi xj 0.455319 um; inert 30 min SUPREM-IV two.dim + damage xj 0.456002 um; dry 60 min intrinsic D xj 0.532219 um; dry 60 min OED S 9.266 xj 1.27899 um; dry 60 min SUPREM-IV fermi xj 0.573716 um; dry 60 min SUPREM-IV two.dim xj 1.04017 um.
-source: SUPREM-IV runs: validation/suprem4gs/run_suprem4.py (decks of the v0.02 comparison). This package: diffusivity icf, TED icf (box model), OED supersaturation from the oxidation package (data/reference/oed_handoff_1000C_60min.json) with f_I = 1 (C-49). Junctions at 1e15 cm^-3.
+source: SUPREM-IV runs: validation/suprem4gs/run_suprem4.py (decks of the Dec 18 TED/OED comparison). This package: diffusivity icf, TED icf (box model), OED supersaturation from the oxidation package (data/reference/oed_handoff_1000C_60min.json) with f_I = 1 (C-49). Junctions at 1e15 cm^-3.
 axes 0: title='' xlabel='Depth $x$ (µm)' ylabel='Concentration $C$ (cm$^{-3}$)' xscale=linear yscale=log
   xlim: 0 1.5
   ylim: 1e+14 3e+19
