@@ -10,8 +10,8 @@ SUPREM-IV.GS. The package is the implant stage of a three-repository suite (oxid
 
 <p align="center"><img src="docs/figures/demo_ted_inversion.gif" width="71%" alt="TED inversion: the colder anneal moves boron further"></p>
 
-Boron, 10 keV, $5\times10^{13}~\mathrm{cm^{-2}}$, annealed at 1000 °C and at 800 °C for times with equal ordinary
-$Dt$. Implant damage holds a larger interstitial supersaturation at the lower temperature, so the colder anneal moves
+Boron, 10 keV, $`5\times10^{13}~\mathrm{cm^{-2}}`$, annealed at 1000 °C and at 800 °C for times with equal ordinary
+$`Dt`$. Implant damage holds a larger interstitial supersaturation at the lower temperature, so the colder anneal moves
 the boron further (ICF figure 8.35). Sets: diffusivity `icf`, TED `icf`.
 
 **Live demo:** [brahmashirastra.github.io/ion-implantation-ted-simulator](https://brahmashirastra.github.io/ion-implantation-ted-simulator/).
@@ -104,7 +104,7 @@ interactive.ted_anneal().savefig("ted.png")     # needs [plot]
 1.0 ['/fields/boron', '/fields/net_doping', '/layers/oxide_thickness', '/layers/x_original_surface', '/mesh/x']
 ```
 
-Units: depth in µm, time in s, concentration in $\mathrm{cm^{-3}}$, dose in $\mathrm{cm^{-2}}$, energy in keV.
+Units: depth in µm, time in s, concentration in $`\mathrm{cm^{-3}}`$, dose in $`\mathrm{cm^{-2}}`$, energy in keV.
 
 ## Models
 
@@ -120,44 +120,44 @@ Two-moment Gaussian (ICF eq 8.9):
 C(x) = \frac{Q}{\sqrt{2\pi}\thinspace \Delta R_p}\exp\left[-\frac{(x - R_p)^2}{2\thinspace \Delta R_p^2}\right]
 ```
 
-with dose $Q$, projected range $R_p$ and straggle $\Delta R_p$. Four-moment profiles add skewness $\gamma$ and
-kurtosis $\beta$: the Pearson type follows the Ashworth, Oven and Mundin criteria; three Gibbons moments build a
+with dose $`Q`$, projected range $`R_p`$ and straggle $`\Delta R_p`$. Four-moment profiles add skewness $`\gamma`$ and
+kurtosis $`\beta`$: the Pearson type follows the Ashworth, Oven and Mundin criteria; three Gibbons moments build a
 joined half-Gaussian or an Edgeworth series. Local TRIM runs cover energies below 10 keV.
 
 | set or builder | source | range | default |
 |---|---|---|---|
 | Table 8.1 (`build_implant_profile`) | ICF Table 8.1 | B, P, As, Sb; 10-200 keV | yes |
-| Gibbons moments (`build_implant_profile_gibbons`, `_joined`, `_edgeworth`) | Gibbons, Johnson and Mylroie | 10-1000 keV; $\lvert\gamma\rvert \le 1.20$ | |
+| Gibbons moments (`build_implant_profile_gibbons`, `_joined`, `_edgeworth`) | Gibbons, Johnson and Mylroie | 10-1000 keV; $`\lvert\gamma\rvert \le 1.20`$ | |
 | Pearson by type (`build_profile`) | Ashworth, Oven and Mundin | bell-shaped region only | |
 | local TRIM runs (`trim_range_statistics`) | SRIM-2008, run locally | B 0.5-5 keV, P and As 1-10 keV | |
 
 <p align="center"><img src="docs/figures/fig01_implant_profiles.png" width="49%" alt="Four species at 100 keV"></p>
 
-**Figure 1.** Gaussian profiles at 100 keV, $10^{15}~\mathrm{cm^{-2}}$, from ICF Table 8.1 (set `icf_table_8_1`).
-$R_p$ / $\Delta R_p$ in nm: B 296/86, P 127/46, Sb 77/28, As 69/26. Table 8.1 puts Sb deeper than As; Gibbons gives
-Sb 46 nm and Hobler 52 nm, and an Sb $x_j$ moves up to 81 % between tables (open conflict C-59, PROVENANCE).
+**Figure 1.** Gaussian profiles at 100 keV, $`10^{15}~\mathrm{cm^{-2}}`$, from ICF Table 8.1 (set `icf_table_8_1`).
+$`R_p`$ / $`\Delta R_p`$ in nm: B 296/86, P 127/46, Sb 77/28, As 69/26. Table 8.1 puts Sb deeper than As; Gibbons gives
+Sb 46 nm and Hobler 52 nm, and an Sb $`x_j`$ moves up to 81 % between tables (open conflict C-59, PROVENANCE).
 [PDF](docs/figures/pdf/fig01_implant_profiles.pdf)
 
 <p align="center"><img src="docs/figures/fig02_pearson_plane.png" width="100%" alt="Pearson classification plane"></p>
 
-**Figure 2.** (a) The $\gamma$-$\beta$ plane as `classify_pearson_type` divides it: Type II and V regions, Type III
+**Figure 2.** (a) The $`\gamma`$-$`\beta`$ plane as `classify_pearson_type` divides it: Type II and V regions, Type III
 line, bell-shape floor (dotted) and the four Ashworth anchors (open circles); criteria from Ashworth, Oven and
-Mundin 1990 eqs 10, 13, 16. (b) Type II ($\gamma = 0$, $\beta = 2.5$) and Type V ($\gamma = 0.5$) profiles at
-$R_p = 800$ nm against the Gaussian of the same $R_p$, $\Delta R_p$; own-construction moments (D-8).
+Mundin 1990 eqs 10, 13, 16. (b) Type II ($`\gamma = 0`$, $`\beta = 2.5`$) and Type V ($`\gamma = 0.5`$) profiles at
+$`R_p = 800`$ nm against the Gaussian of the same $`R_p`$, $`\Delta R_p`$; own-construction moments (D-8).
 [PDF](docs/figures/pdf/fig02_pearson_plane.pdf)
 
 <p align="center"><img src="docs/figures/fig03_pearson_anchors.png" width="100%" alt="Ashworth anchors"></p>
 
-**Figure 3.** The four Ashworth anchor implants at $10^{15}~\mathrm{cm^{-2}}$: (a) As 100 keV, (b) B 40 keV. Each
-is built through the Pearson type its moments select (solid) against the Gaussian of the same $R_p$, $\Delta R_p$
+**Figure 3.** The four Ashworth anchor implants at $`10^{15}~\mathrm{cm^{-2}}`$: (a) As 100 keV, (b) B 40 keV. Each
+is built through the Pearson type its moments select (solid) against the Gaussian of the same $`R_p`$, $`\Delta R_p`$
 (dashed), at 45° tilt (blue) and 0° (magenta). Moments from the Ashworth, Oven and Mundin figure captions.
 [PDF](docs/figures/pdf/fig03_pearson_anchors.pdf)
 
 <p align="center"><img src="docs/figures/fig04_three_moment_paths.png" width="100%" alt="Three-moment constructions"></p>
 
 **Figure 4.** Boron from three Gibbons moments (*Projected Range Statistics* section 4.3, eqs 4.7-4.11). (a) 40 keV,
-$\gamma = -0.617$: joined half-Gaussian and Edgeworth both apply. (b) 90 and 100 keV: only the Edgeworth series
-remains; at 200 keV $\lvert\gamma\rvert = 1.56 > 1.20$ and the series is refused (not drawn).
+$`\gamma = -0.617`$: joined half-Gaussian and Edgeworth both apply. (b) 90 and 100 keV: only the Edgeworth series
+remains; at 200 keV $`\lvert\gamma\rvert = 1.56 > 1.20`$ and the series is refused (not drawn).
 [PDF](docs/figures/pdf/fig04_three_moment_paths.pdf)
 
 <p align="center"><img src="docs/figures/fig05_trim_measurements.png" width="100%" alt="Local TRIM runs"></p>
@@ -169,8 +169,8 @@ fit to its four lowest entries, divided by the TRIM range and straggle of B, P a
 
 ### Masking and lateral straggle
 
-Mask thickness $x_m = R_p + m\thinspace \Delta R_p$ and the transmitted dose
-$Q_p = \tfrac{Q}{2}\thinspace \mathrm{erfc}\left[(x_m - R_p)/(\sqrt{2}\thinspace \Delta R_p)\right]$ (ICF eqs 8.15-8.21). At a mask
+Mask thickness $`x_m = R_p + m\thinspace \Delta R_p`$ and the transmitted dose
+$`Q_p = \tfrac{Q}{2}\thinspace \mathrm{erfc}\left[(x_m - R_p)/(\sqrt{2}\thinspace \Delta R_p)\right]`$ (ICF eqs 8.15-8.21). At a mask
 edge the two-dimensional profile is the depth profile times a lateral factor (Furukawa 1972 eq 1):
 
 ```math
@@ -179,23 +179,23 @@ C(x, y) = C_{1D}(y)\thinspace \tfrac12\thinspace \mathrm{erfc}\left(\frac{-x}{\s
 
 | set | source | range | default |
 |---|---|---|---|
-| `gibbons1975` | Gibbons sheets, $\sigma_x = \Delta R_\perp/\sqrt2$ | 20-150 keV | yes |
+| `gibbons1975` | Gibbons sheets, $`\sigma_x = \Delta R_\perp/\sqrt2`$ | 20-150 keV | yes |
 | `furukawa1972` | Furukawa 1972 Table I(a) | P 40-100 keV; As, B 100 keV | |
-| `hobler1987` | Hobler 1987 eq 10, $\sigma_x(z)$ | 10-300 keV; coefficients second-hand (C-41) | |
+| `hobler1987` | Hobler 1987 eq 10, $`\sigma_x(z)`$ | 10-300 keV; coefficients second-hand (C-41) | |
 | `placeholder` | none: a caller value, flagged in every output | | |
 
 <p align="center"><img src="docs/figures/fig06_masking.png" width="100%" alt="Masking"></p>
 
-**Figure 6.** (a) As through a gate mask sized by ICF eq 8.16 ($x_m = R_p + 4.66\thinspace \Delta R_p = 107$ nm, shaded);
-transmitted dose by eq 8.19: $2.1\times10^{13}~\mathrm{cm^{-2}}$ at 80 keV, $3.1\times10^{9}$ at 50 keV. (b) P
-50 keV at an opaque edge ($x < 0$ masked): contours of $C/C_\mathrm{peak}$ = 0.001, 0.01, 0.1, 0.5, 0.9; set
-`gibbons1975`, $\sigma_x = 21.5$ nm. [PDF](docs/figures/pdf/fig06_masking.pdf)
+**Figure 6.** (a) As through a gate mask sized by ICF eq 8.16 ($`x_m = R_p + 4.66\thinspace \Delta R_p = 107`$ nm, shaded);
+transmitted dose by eq 8.19: $`2.1\times10^{13}~\mathrm{cm^{-2}}`$ at 80 keV, $`3.1\times10^{9}`$ at 50 keV. (b) P
+50 keV at an opaque edge ($`x < 0`$ masked): contours of $`C/C_\mathrm{peak}`$ = 0.001, 0.01, 0.1, 0.5, 0.9; set
+`gibbons1975`, $`\sigma_x = 21.5`$ nm. [PDF](docs/figures/pdf/fig06_masking.pdf)
 
 <p align="center"><img src="docs/figures/fig07_lateral_sources.png" width="100%" alt="Lateral sources"></p>
 
 **Figure 7.** Lateral straggle for P at 50 keV. (a) Lateral factor at a single edge, any depth: `gibbons1975`
-21.5 nm, `furukawa1972` 21.2 nm (both verified in print), `hobler1987` 23.5 nm at $z = R_p$ (second-hand). (b)
-$\sigma_x$ against depth; only Hobler's fit depends on depth. [PDF](docs/figures/pdf/fig07_lateral_sources.pdf)
+21.5 nm, `furukawa1972` 21.2 nm (both verified in print), `hobler1987` 23.5 nm at $`z = R_p`$ (second-hand). (b)
+$`\sigma_x`$ against depth; only Hobler's fit depends on depth. [PDF](docs/figures/pdf/fig07_lateral_sources.pdf)
 
 <p align="center"><img src="docs/figures/demo_masked_anneal_2d.gif" width="71%" alt="Masked implant under anneal"></p>
 
@@ -204,15 +204,15 @@ finite-volume solutions.
 
 ### Damage
 
-Kinchin-Pease displacements $n = E_n/(2E_d)$ (ICF eq 8.32), stopping time $t = R_p/\sqrt{2E/m}$ (eq 8.33) and the
-amorphization dose $\Phi = E_{cr}/(N S_n)$ (eq 8.34).
+Kinchin-Pease displacements $`n = E_n/(2E_d)`$ (ICF eq 8.32), stopping time $`t = R_p/\sqrt{2E/m}`$ (eq 8.33) and the
+amorphization dose $`\Phi = E_{cr}/(N S_n)`$ (eq 8.34).
 
 <p align="center"><img src="docs/figures/fig08_damage.png" width="100%" alt="Damage"></p>
 
-**Figure 8.** (a) Amorphization dose at 100 keV by ICF eq 8.34: B $1.6\times10^{15}$, P $1.3\times10^{14}$, As
-$3.5\times10^{13}~\mathrm{cm^{-2}}$, against the $5\times10^{13}$ of the section 8.9 example (dashed). Eq 8.34 has
+**Figure 8.** (a) Amorphization dose at 100 keV by ICF eq 8.34: B $`1.6\times10^{15}`$, P $`1.3\times10^{14}`$, As
+$`3.5\times10^{13}~\mathrm{cm^{-2}}`$, against the $`5\times10^{13}`$ of the section 8.9 example (dashed). Eq 8.34 has
 no dynamic annealing; for boron it gives the 77 K value of Hofker 1975 (p.11); at room temperature boron needs more
-than $10^{17}~\mathrm{cm^{-2}}$. (b) Time scales: stopping time (eq 8.33) at 10, 100, 200 keV, cascade
+than $`10^{17}~\mathrm{cm^{-2}}`$. (b) Time scales: stopping time (eq 8.33) at 10, 100, 200 keV, cascade
 recombination, anneal (section 8.8). Nuclear stopping from the Gibbons sheets (B: 31.45 keV/µm at 100 keV).
 [PDF](docs/figures/pdf/fig08_damage.pdf)
 
@@ -223,7 +223,7 @@ recombination, anneal (section 8.8). Nuclear stopping from the Gibbons sheets (B
 D = D^0 + D^-\frac{n}{n_i} + D^{=}\left(\frac{n}{n_i}\right)^2, \qquad D^k = D^k_0\thinspace e^{-E^k_a/kT}
 ```
 
-(ICF eqs 7.43-7.46; p-type: $D = D^0 + D^+ p/n_i$). One named set at a time; sets are never mixed. Also:
+(ICF eqs 7.43-7.46; p-type: $`D = D^0 + D^+ p/n_i`$). One named set at a time; sets are never mixed. Also:
 predeposition and drive-in, field-enhanced diffusion, explicit and finite-volume solvers.
 
 | set | source | range | default |
@@ -243,20 +243,19 @@ Table 7.3) for B, P, As, Sb. (b) Each other set divided by `icf`, colours as in 
 <p align="center"><img src="docs/figures/fig10_predep_drivein.png" width="100%" alt="Predeposition and drive-in"></p>
 
 **Figure 10.** The ICF well-design example (eqs 7.15, 7.26, 7.27). (a) erfc predeposition, 950 °C, 5.5 s,
-$Dt = 2.3\times10^{-14}~\mathrm{cm^2}$. (b) Gaussian drive-in, 6.8 h at 1100 °C, $Dt = 3.7\times10^{-9}\
-\mathrm{cm^2}$, to the junction (filled circle) with a $10^{15}~\mathrm{cm^{-3}}$ substrate.
+$`Dt = 2.3\times10^{-14}~\mathrm{cm^2}`$. (b) Gaussian drive-in, 6.8 h at 1100 °C, $`Dt = 3.7\times10^{-9}~\mathrm{cm^2}`$, to the junction (filled circle) with a $`10^{15}~\mathrm{cm^{-3}}`$ substrate.
 [PDF](docs/figures/pdf/fig10_predep_drivein.pdf)
 
 <p align="center"><img src="docs/figures/fig11_extrinsic.png" width="100%" alt="Extrinsic diffusion"></p>
 
 **Figure 11.** Extrinsic diffusion at 1000 °C, set `icf`, conditions of ICF figures 7.18-7.19,
-$n_i = 7.14\times10^{18}~\mathrm{cm^{-3}}$. (a) P box, 15 min, with and without the built-in field (eq 7.41).
-(b) Constant surface source with $D$ constant, $D \propto n/n_i$, $D \propto (n/n_i)^2$ (eqs 7.43-7.44); the $D$
+$`n_i = 7.14\times10^{18}~\mathrm{cm^{-3}}`$. (a) P box, 15 min, with and without the built-in field (eq 7.41).
+(b) Constant surface source with $`D`$ constant, $`D \propto n/n_i`$, $`D \propto (n/n_i)^2`$ (eqs 7.43-7.44); the $`D`$
 scale and time in (b) are stated stand-ins. [PDF](docs/figures/pdf/fig11_extrinsic.pdf)
 
 ### Finite-volume solver
 
-Graded-grid Crank-Nicolson with a backward-Euler start-up; dose conserved to $10^{-12}$.
+Graded-grid Crank-Nicolson with a backward-Euler start-up; dose conserved to $`10^{-12}`$.
 
 | start-up | source | default |
 |---|---|---|
@@ -266,9 +265,9 @@ Graded-grid Crank-Nicolson with a backward-Euler start-up; dose conserved to $10
 
 <p align="center"><img src="docs/figures/fig12_solver_startup.png" width="100%" alt="Solver start-up"></p>
 
-**Figure 12.** A sharp box on the graded Vol I test grid (78 cells, $D = 1$, $T = 0.001$;
+**Figure 12.** A sharp box on the graded Vol I test grid (78 cells, $`D = 1`$, $`T = 0.001`$;
 `tests/fvm_reference.py`). (a) After 4 steps: `none` rings, `rannacher2` and `giles4` follow the exact semi-discrete
-solution. (b) Most negative value as steps of $T/4$ accumulate; only `none` goes negative. (c) Max-norm time error
+solution. (b) Most negative value as steps of $`T/4`$ accumulate; only `none` goes negative. (c) Max-norm time error
 against step count: second order with the start-ups. [PDF](docs/figures/pdf/fig12_solver_startup.pdf)
 
 <p align="center"><img src="docs/figures/demo_solver_startup.gif" width="71%" alt="Solver start-up demo"></p>
@@ -279,14 +278,14 @@ The same box stepped with and without the start-up, against the exact semi-discr
 
 Implant damage leaves about one excess interstitial per implanted ion (+1 model). While {311} clusters dissolve, the
 interstitial supersaturation $`S = C_I/C_I^*`$ holds at its steady value and dopants that diffuse with interstitials
-move $S$ times faster (ICF section 8.9):
+move $`S`$ times faster (ICF section 8.9):
 
 ```math
 S = \frac{1}{4\pi a^3 C_{I0}}\thinspace e^{-(E_b - E_F)/kT} \quad\text{(eq 8.43)}, \qquad
 \tau = \frac{4\pi a^3\thinspace R_p\thinspace Q}{d_{I0}}\thinspace e^{(E_b + E_m)/kT} \quad\text{(eq 8.47)}
 ```
 
-The anneal applies $S$ for $\min(t, \tau)$ (box model of ICF figure 8.47) or with the depth profile of figure
+The anneal applies $`S`$ for $`\min(t, \tau)`$ (box model of ICF figure 8.47) or with the depth profile of figure
 8.39. An external supersaturation, e.g. from oxidation, enters as a number with the time it acts
 (`supersaturation_override`, `supersaturation_duration_s`); it runs as its own phase beside the implant transient
 and the two excesses add while they overlap. An override without a duration is refused.
@@ -294,33 +293,33 @@ and the two excesses add while they overlap. An override without a duration is r
 | set | source | default |
 |---|---|---|
 | `icf` | ICF eqs 8.43, 8.47 | yes (C-29) |
-| `stolk1997_E311` | Stolk 1997 eq 16 | refused on evaluation: prefactor needs $\Gamma = e^{S_f/k}$, not held |
+| `stolk1997_E311` | Stolk 1997 eq 16 | refused on evaluation: prefactor needs $`\Gamma = e^{S_f/k}`$, not held |
 
 <p align="center"><img src="docs/figures/fig13_ted_closed_forms.png" width="100%" alt="TED closed forms"></p>
 
-**Figure 13.** TED closed forms, set `icf`. (a) $S = 1.22\times10^{-2}\thinspace e^{1.19~\mathrm{eV}/kT}$ (eq 8.43) with
+**Figure 13.** TED closed forms, set `icf`. (a) $`S = 1.22\times10^{-2}\thinspace e^{1.19~\mathrm{eV}/kT}`$ (eq 8.43) with
 the model values printed by Stolk et al. (about 4000 at 800 °C, 400 at 1000 °C; open circles) and their
 experimental range at 1000 °C (bar); data in `scripts/data/stolk1997_supersaturation.csv`. (b) Transient duration
-(eq 8.47) for P 100 keV, $5\times10^{13}~\mathrm{cm^{-2}}$: 180 s at 800 °C, 0.417 s at 1000 °C.
+(eq 8.47) for P 100 keV, $`5\times10^{13}~\mathrm{cm^{-2}}`$: 180 s at 800 °C, 0.417 s at 1000 °C.
 [PDF](docs/figures/pdf/fig13_ted_closed_forms.pdf)
 
 <p align="center"><img src="docs/figures/fig14_ted_inversion.png" width="49%" alt="TED inversion"></p>
 
-**Figure 14.** B 10 keV, $5\times10^{13}~\mathrm{cm^{-2}}$, annealed 120 s at 800 °C and 10 s at 1000 °C (sets
-`icf`). The colder anneal carries the $10^{17}~\mathrm{cm^{-3}}$ level deeper (circles), as ICF figure 8.35
-states. Total $Dt$: $1.16\times10^{-11}$ and $1.5\times10^{-12}~\mathrm{cm^2}$.
+**Figure 14.** B 10 keV, $`5\times10^{13}~\mathrm{cm^{-2}}`$, annealed 120 s at 800 °C and 10 s at 1000 °C (sets
+`icf`). The colder anneal carries the $`10^{17}~\mathrm{cm^{-3}}`$ level deeper (circles), as ICF figure 8.35
+states. Total $`Dt`$: $`1.16\times10^{-11}`$ and $`1.5\times10^{-12}~\mathrm{cm^2}`$.
 [PDF](docs/figures/pdf/fig14_ted_inversion.pdf)
 
 ### Segregation
 
-Flux across the Si/SiO₂ interface $F = h\thinspace (C_\mathrm{Si}/m - C_\mathrm{ox})$ (ICF eq 7.49), static or advancing
-interface. The transport velocity $h$ is a caller parameter: no source here prints it.
+Flux across the Si/SiO₂ interface $`F = h\thinspace (C_\mathrm{Si}/m - C_\mathrm{ox})`$ (ICF eq 7.49), static or advancing
+interface. The transport velocity $`h`$ is a caller parameter: no source here prints it.
 
 <p align="center"><img src="docs/figures/fig15_segregation.png" width="100%" alt="Segregation"></p>
 
 **Figure 15.** Segregation at Si/SiO₂ (ICF eqs 7.47-7.50, shape of figure 7.21; set `icf`). (a) 30 min wet
-oxidation at 1000 °C from uniform $10^{18}~\mathrm{cm^{-3}}$: P ($m = 10$) piles up at the moving interface, B
-($m = 0.3$) is drawn into the oxide. (b) Boron dose lost at a static interface against $h$.
+oxidation at 1000 °C from uniform $`10^{18}~\mathrm{cm^{-3}}`$: P ($`m = 10`$) piles up at the moving interface, B
+($`m = 0.3`$) is drawn into the oxide. (b) Boron dose lost at a static interface against $`h`$.
 [PDF](docs/figures/pdf/fig15_segregation.pdf)
 
 ### Electrical readout
@@ -333,8 +332,8 @@ R_s = \left[q\int_0^{x_j} \bigl(N(x) - N_B\bigr)\thinspace \mu\bigl(N(x)\bigr)\t
 
 | model | source | range | default |
 |---|---|---|---|
-| `caughey_thomas1967` | Caughey and Thomas 1967 eq 1, Table I | clamped at $10^{20}~\mathrm{cm^{-3}}$ | yes |
-| `masetti1983` | Masetti 1983 eqs 1, 4, Table I | warns above $10^{20}~\mathrm{cm^{-3}}$ | |
+| `caughey_thomas1967` | Caughey and Thomas 1967 eq 1, Table I | clamped at $`10^{20}~\mathrm{cm^{-3}}`$ | yes |
+| `masetti1983` | Masetti 1983 eqs 1, 4, Table I | warns above $`10^{20}~\mathrm{cm^{-3}}`$ | |
 
 <p align="center"><img src="docs/figures/fig16_electrical_readout.png" width="100%" alt="Electrical readout"></p>
 
@@ -352,35 +351,35 @@ runs: [`validation/suprem4gs/`](validation/suprem4gs/) (`run_suprem4.py` rewrite
 
 | comparison | kind | result |
 |---|---|---|
-| Hofker SIMS [18], boron 30-200 keV | measurement | Gibbons $R_p$ within 3.2 %, $\Delta R_p$ 7-10 % low; ICF Table 8.1 $\Delta R_p$ 8-18 % high; skewness too small in every table |
-| NIST SRM 2137, boron 50 keV | measurement | $R_p$, $\Delta R_p$ inside 10 % / 20 % for ICF, Gibbons and SUPREM-IV; ICF $\Delta R_p$ +18 % |
+| Hofker SIMS [18], boron 30-200 keV | measurement | Gibbons $`R_p`$ within 3.2 %, $`\Delta R_p`$ 7-10 % low; ICF Table 8.1 $`\Delta R_p`$ 8-18 % high; skewness too small in every table |
+| NIST SRM 2137, boron 50 keV | measurement | $`R_p`$, $`\Delta R_p`$ inside 10 % / 20 % for ICF, Gibbons and SUPREM-IV; ICF $`\Delta R_p`$ +18 % |
 | Hofker boron diffusivity [18] | measurement | `icf` 16-34 % low, `fahey1989_suprem` within 14 % (bands chosen after the data were seen) |
-| SUPREM-IV default implant table | code | Gibbons boron within 4 %; ICF boron $\Delta R_p$ 25-32 % wider |
-| SUPREM-IV anneals, 1000 °C | code | $x_j$ ratio 1.00 (TED, inert 30 min), 1.23 (OED, dry 60 min); OED push 1.6× SUPREM-IV's |
+| SUPREM-IV default implant table | code | Gibbons boron within 4 %; ICF boron $`\Delta R_p`$ 25-32 % wider |
+| SUPREM-IV anneals, 1000 °C | code | $`x_j`$ ratio 1.00 (TED, inert 30 min), 1.23 (OED, dry 60 min); OED push 1.6× SUPREM-IV's |
 
 <p align="center"><img src="docs/figures/fig17_moments_vs_energy.png" width="100%" alt="Moments against energy"></p>
 
 **Figure 17.** Boron range moments against energy: Hofker 1975 SIMS (Table 4.II, amorphous Si scaled to crystalline
 density by his factor 1.04), Gibbons 1975, SUPREM-IV.GS 1993 (moments of its default Pearson profile at
-$10^{14}~\mathrm{cm^{-2}}$) and ICF Table 8.1. Ratios to Hofker over 30-200 keV: $R_p$ Gibbons 0.977-1.032, SUPREM-IV
-0.980-1.049, ICF 0.957-1.168; $\Delta R_p$ Gibbons 0.903-0.935, SUPREM-IV 0.876-0.916, ICF 1.079-1.182; $\gamma$
+$`10^{14}~\mathrm{cm^{-2}}`$) and ICF Table 8.1. Ratios to Hofker over 30-200 keV: $`R_p`$ Gibbons 0.977-1.032, SUPREM-IV
+0.980-1.049, ICF 0.957-1.168; $`\Delta R_p`$ Gibbons 0.903-0.935, SUPREM-IV 0.876-0.916, ICF 1.079-1.182; $`\gamma`$
 Gibbons 0.65-0.90, SUPREM-IV 0.49-0.72 of Hofker's. [PDF](docs/figures/pdf/fig17_moments_vs_energy.pdf)
 
 <p align="center"><img src="docs/figures/fig18_nist_srm2137.png" width="100%" alt="NIST SRM 2137"></p>
 
-**Figure 18.** Boron 50 keV against the NIST SRM 2137 SIMS profile (certificate Table 1, $^{10}$B, implanter
-energy not calibrated; read once from the page image). Moments over 20-320 nm: NIST $R_p = 170.7$ nm,
-$\Delta R_p = 50.0$ nm. Ratios ($R_p$, $\Delta R_p$): ICF 1.001, 1.183; Gibbons (Pearson IV) 0.953, 0.941;
-SUPREM-IV 0.966, 0.966. Models at $10^{15}~\mathrm{cm^{-2}}$ from $^{11}$B tables.
+**Figure 18.** Boron 50 keV against the NIST SRM 2137 SIMS profile (certificate Table 1, $`^{10}`$B, implanter
+energy not calibrated; read once from the page image). Moments over 20-320 nm: NIST $`R_p = 170.7`$ nm,
+$`\Delta R_p = 50.0`$ nm. Ratios ($`R_p`$, $`\Delta R_p`$): ICF 1.001, 1.183; Gibbons (Pearson IV) 0.953, 0.941;
+SUPREM-IV 0.966, 0.966. Models at $`10^{15}~\mathrm{cm^{-2}}`$ from $`^{11}`$B tables.
 [PDF](docs/figures/pdf/fig18_nist_srm2137.pdf)
 
 <p align="center"><img src="docs/figures/fig19_anneal_vs_suprem.png" width="100%" alt="Anneals against SUPREM-IV"></p>
 
-**Figure 19.** B 30 keV, $10^{14}~\mathrm{cm^{-2}}$ into $10^{15}~\mathrm{cm^{-3}}$ P, 1000 °C, from SUPREM-IV's
-as-implanted profile ($x_j = 0.214$ µm). (a) Inert 30 min: $x_j$ 0.426 µm (this package, intrinsic $D$), 0.457 µm
+**Figure 19.** B 30 keV, $`10^{14}~\mathrm{cm^{-2}}`$ into $`10^{15}~\mathrm{cm^{-3}}`$ P, 1000 °C, from SUPREM-IV's
+as-implanted profile ($`x_j = 0.214`$ µm). (a) Inert 30 min: $`x_j`$ 0.426 µm (this package, intrinsic $`D`$), 0.457 µm
 (TED, set `icf`), 0.455 µm (SUPREM-IV `fermi`), 0.456 µm (SUPREM-IV `two.dim` + damage). The junctions agree, but
 the TED share differs: +31 nm here, +1 nm in SUPREM-IV. (b) Dry O₂ 60 min: 0.532 µm (intrinsic), 1.279 µm (OED,
-$S = 9.27$ from the oxidation package, $f_I = 1$, C-49), 0.574 µm (`fermi`), 1.040 µm (`two.dim`). SUPREM-IV's
+$`S = 9.27`$ from the oxidation package, $`f_I = 1`$, C-49), 0.574 µm (`fermi`), 1.040 µm (`two.dim`). SUPREM-IV's
 surface moves with the oxide; ours does not (about 0.01 µm). [PDF](docs/figures/pdf/fig19_anneal_vs_suprem.pdf)
 
 Misses against measurements are strict expected failures in `tests/test_validation_hofker.py`, listed in
@@ -394,7 +393,7 @@ Refused (`ValueError`):
   density; temperature at or below 0 K or above the Si melting point (1417 °C);
 - energies outside a table (Table 8.1 below 10 or above 200 keV; a lateral source outside its energies);
 - a Pearson point outside every type region or below the bell-shape floor; the Edgeworth series past
-  $\lvert\gamma\rvert = 1.20$;
+  $`\lvert\gamma\rvert = 1.20`$;
 - a diffusivity set outside its range (`haddara2000` outside 850-1000 °C), a species a set lacks, or more than one
   set name;
 - TED set `stolk1997_E311` (prefactor unsourced, C-29); a supersaturation hook together with an override;
@@ -402,8 +401,7 @@ Refused (`ValueError`):
   hash do not match.
 
 `anneal_with_ted` warns (`AmorphizingDoseWarning`) at or above the amorphization dose, where the closed-form
-transient does not apply: ICF eq 8.34 for P and As (nuclear stopping at 100 keV), Hofker's $10^{17}\
-\mathrm{cm^{-2}}$ room-temperature bound for B; not computed for Sb. Only `haddara2000` prints the temperature range
+transient does not apply: ICF eq 8.34 for P and As (nuclear stopping at 100 keV), Hofker's $`10^{17}~\mathrm{cm^{-2}}`$ room-temperature bound for B; not computed for Sb. Only `haddara2000` prints the temperature range
 its fit was measured over. A lateral `placeholder` runs but every output flags it; `hobler1987` is flagged
 second-hand. Not modelled: channeling tails, dose reflection at low energy, solid-solubility clipping, the boron side
 of the field effect, oxidation itself (only its supersaturation and growth rate enter).
@@ -506,10 +504,10 @@ Cite with [`CITATION.cff`](CITATION.cff) and cite the physics sources below and 
    Electrophysics vol. 10 (1982), section 3, eqs 5-12. Pearson IV closed form, type IV kurtosis floor.
 5. J. F. Ziegler, J. P. Biersack and M. D. Ziegler, *SRIM*, version 2008. Range-moment definitions; the local
    range-table and Monte Carlo runs.
-6. Silvaco Athena user manual. Pearson machinery; $n_i(T)$ form (eq 3-7) and charge neutrality (eq 3-6).
-7. S. M. Sze, Y. Li and K. K. Ng, *Physics of Semiconductor Devices*, 4th edition. Section 1.4 ($n_i$, mass
+6. Silvaco Athena user manual. Pearson machinery; $`n_i(T)`$ form (eq 3-7) and charge neutrality (eq 3-6).
+7. S. M. Sze, Y. Li and K. K. Ng, *Physics of Semiconductor Devices*, 4th edition. Section 1.4 ($`n_i`$, mass
    action); appendix H (lightly doped Si mobilities, atom density).
-8. F. J. Morin and J. P. Maita, *Phys. Rev.* **96** (1954) 28. Constants of $n_i(T)$.
+8. F. J. Morin and J. P. Maita, *Phys. Rev.* **96** (1954) 28. Constants of $`n_i(T)`$.
 9. D. M. Caughey and R. E. Thomas, "Carrier mobilities in silicon empirically related to doping and field,"
    *Proc. IEEE* **55** (1967) 2192-2193. Figure captions swapped against their axes (see `PROVENANCE.md`).
 10. J. C. Irvin, *Bell Syst. Tech. J.* **41** (1962) 387-410. Not consulted; the data Caughey and Thomas fitted.
