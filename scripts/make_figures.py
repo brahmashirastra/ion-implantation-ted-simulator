@@ -51,6 +51,7 @@ sys.path.insert(0, os.path.join(_ROOT, "tests"))
 from fvm_reference import D_UM2_PER_S_IN_CM2_S, F8_T, f8_box, f8_faces_um, semi_discrete_exact
 
 from implant_diffusion import paperstyle as ps
+from implant_diffusion import reference
 from implant_diffusion.damage import (
     NSN_AS_100KEV_GIBBONS,
     NSN_B_100KEV_GIBBONS,
@@ -70,6 +71,7 @@ from implant_diffusion.lateral import (
     resolve_sigma_x,
 )
 from implant_diffusion.masking import m_multiple, mask_thickness_um, transmitted_dose_cm2
+from implant_diffusion.moments import measure_moments
 from implant_diffusion.predep import erfc_predep_profile, gaussian_drivein_profile, junction_depth_um, predep_dt_cm2
 from implant_diffusion.profiles import (
     Edgeworth,
@@ -91,7 +93,13 @@ from implant_diffusion.range_tables import (
     gibbons_moments,
     range_statistics,
 )
-from implant_diffusion.segregation import SEGREGATION_M, diffuse_with_moving_interface, diffuse_with_segregation
+from implant_diffusion.segregation import (
+    SEGREGATION_M,
+    WET_1000C_RATE_UM_MIN,
+    diffuse_with_moving_interface,
+    diffuse_with_segregation,
+)
+from implant_diffusion.solver import diffuse
 from implant_diffusion.solvers import Grid, diffuse_fvm
 from implant_diffusion.ted import TED_SETS, supersaturation, tau_enhanced_s
 from implant_diffusion.ted_anneal import anneal_with_ted
@@ -433,7 +441,7 @@ def fig03_pearson_anchors():
         ax.legend(loc="upper right", fontsize=7, handlelength=2.0, ncol=2, columnspacing=1.0)
         _label(ax, "ab"[k], note=f"{SPECIES_SYMBOL[sp]}, {e_kev:.0f} keV", x=0.04, y=0.2)
     _finish(fig, "Each Ashworth anchor built through the Pearson type its moments select (solid), against the Gaussian "
-            "of the same range and straggle (dashed), at tilts of 45 deg (blue) and 0 deg (vermillion): (a) As at "
+            "of the same range and straggle (dashed), at tilts of 45 deg (blue) and 0 deg (magenta): (a) As at "
             "100 keV, (b) B at 40 keV; " + "; ".join(parts) + ".",
             "Ashworth, Oven and Mundin 1990 (four moments per anchor, figure captions). Dose 1e15 cm^-2. "
             "Computed by profiles.py, range_tables.py.")
@@ -915,6 +923,7 @@ def fig13_ted_closed_forms():
     ax.set_xlim(650, 1050)
     ax.set_xlabel(TEMP_C)
     ax.set_ylabel("Supersaturation $C_I/C_I^*$")
+    ax.set_ylim(10, 1e6)                 # room above the curve for the key
     ax.legend(loc="upper right", fontsize=7)
     refused = "stolk1997_E311" in TED_SETS and TED_SETS["stolk1997_E311"].s_prefactor is None
     _label(ax, "a", y=0.12)
@@ -979,7 +988,7 @@ def fig15_segregation():
     ax.plot(xf * 1e3, flat / 1e18, color=GREY, ls=":", label="initial, uniform")
     for (sp, color), ls in zip((("phosphorus", BLUE), ("boron", MAGENTA)), ("-", "--")):
         cc, _ = diffuse_with_moving_interface(xf, flat, intrinsic_diffusivity(sp, 1000.0), 1800.0, sp, 1e-6,
-                                              growth_rate_um_min=0.0069, t_ox0_um=0.2)
+                                              growth_rate_um_min=WET_1000C_RATE_UM_MIN, t_ox0_um=0.2)
         ax.plot(xf * 1e3, cc / 1e18, color=color, ls=ls, label=f"{sp}, $m = {SEGREGATION_M[sp]:g}$")
     ax.set_xlim(0, 300)
     ax.set_ylim(0, 2.1)
@@ -1066,10 +1075,183 @@ def fig16_electrical_readout():
     _save(fig, "fig16_electrical_readout.png")
 
 
+# ---------------------------------------------------------------- 8 comparison with measurements and SUPREM-IV.GS
+SUPREM = dict(color="black", ls=(0, (3.0, 1.6)), lw=ps.LW_THIN)    # SUPREM-IV.GS 1993, every comparison figure
+SUPREM_ALT = dict(color="black", ls=":", lw=ps.LW_THIN + 0.1)        # its second method in the same panel
+
+
+def _moments_cut(x, c, lo=0.020, hi=0.320):
+    """Rp, dRp over the NIST table's depth span (validation/nist_srm2137/nist_compare.py)."""
+    x, c = np.asarray(x), np.asarray(c)
+    k = (x >= lo) & (x <= hi)
+    m = measure_moments(x[k], c[k])
+    return m["Rp_um"], m["dRp_um"]
+
+
+def _xj(x, c, bg=1e15):
+    """Junction against a 1e15 background, interpolated in log C (validation/suprem4gs, Dec 18 TED/OED comparison)."""
+    x, c = np.asarray(x), np.asarray(c)
+    i = np.where(c < bg)[0]
+    i = i[i > np.argmax(c)]
+    k = i[0]
+    return float(np.interp(np.log(bg), [np.log(c[k]), np.log(c[k - 1])], [x[k], x[k - 1]]))
+
+
+def fig17_moments_vs_energy():
+    hof = reference.hofker1975_moments()
+    sup = reference.suprem4gs_moments("boron")
+    e_line = np.geomspace(10.0, 200.0, 60)
+    icf = np.array([range_statistics("boron", e) for e in e_line])
+    gib = np.array([gibbons_moments("boron", e) for e in e_line])
+    e_s = np.array(sorted(sup))
+    e_h = np.array(sorted(hof))
+    fig, axes = plt.subplots(1, 3, figsize=(ps.DOUBLE, 2.5))
+    rows = [("Rp_um", 0, r"Projected range $R_p$ (nm)", 1e3), ("dRp_um", 1, r"Straggle $\Delta R_p$ (nm)", 1e3),
+            ("skewness", 2, r"Skewness $\gamma$", 1.0)]
+    nums = []
+    for ax, (key, col, ylabel, f) in zip(axes, rows):
+        if key != "skewness":
+            ax.plot(e_line, icf[:, col] * f, color=BLUE, label="ICF Table 8.1")
+        else:
+            ax.axhline(0.0, color=BLUE, lw=ps.LW, label="ICF Table 8.1 (Gaussian)")
+        ax.plot(e_line, gib[:, col] * f, color=MAGENTA, ls="--", label="Gibbons 1975")
+        ax.plot(e_s, [sup[e][key] * f for e in e_s], label=reference.SUPREM_LABEL, **SUPREM)
+        ax.plot(e_h, [hof[e][key] * f for e in e_h], color="black", label="Hofker 1975 SIMS", **POINT)
+        ax.set_xscale("log")
+        ax.set_xlim(10, 200)
+        ax.set_xlabel(r"Energy $E$ (keV)")
+        ax.set_ylabel(ylabel)
+        for e in e_h:
+            g = gibbons_moments("boron", float(e))
+            nums.append(f"{key} {e}: Gibbons/Hofker {_g(g[col] / hof[e][key])}, SUPREM/Hofker "
+                        f"{_g(sup[e][key] / hof[e][key])}" + (f", ICF/Hofker {_g(range_statistics('boron', float(e))[col] / hof[e][key])}"
+                                                               if key != "skewness" else ""))
+    axes[0].set_ylim(0, 560)
+    axes[1].set_ylim(0, 125)
+    axes[2].set_ylim(-2.6, 0.4)
+    for k, ax in enumerate(axes):
+        _label(ax, "abc"[k], x=0.06 if k < 2 else 0.85, y=0.95 if k < 2 else 0.95)
+    handles, labels = axes[2].get_legend_handles_labels()
+    _finish(fig, "Boron range moments against energy: Hofker 1975 SIMS (crystalline-Si density), ICF Table 8.1, "
+            "Gibbons 1975 and the SUPREM-IV.GS 1993 default table. " + "; ".join(nums) + ".",
+            "Hofker 1975 Table 4.II (p.57), amorphous Si converted by 1.04 (p.56); SUPREM-IV moments measured from "
+            "its Pearson profile at 1e14 cm^-2 (validation/suprem4gs/run_suprem4.py). Computed by range_tables.py.")
+    fig.tight_layout(rect=(0, 0.1, 1, 1), pad=0.4, w_pad=1.2)
+    fig.legend(handles, labels, loc="lower center", ncol=4, fontsize=7, frameon=False, bbox_to_anchor=(0.5, 0.0))
+    _save(fig, "fig17_moments_vs_energy.png")
+
+
+def fig18_nist_srm2137():
+    xm, cm = (np.asarray(v) for v in reference.nist_srm2137())
+    xs, cs = (np.asarray(v) for v in reference.suprem4gs_profile("nist_b50_as_implanted"))
+    x = np.linspace(0.0, 0.6, 6001)
+    rp, drp = range_statistics("boron", 50.0)
+    g = gibbons_moments("boron", 50.0)
+    c_icf = gaussian_profile(x, 1e15, rp, drp)
+    c_gib, _ = build_profile(x, 1e15, g[0], g[1], g[2], g[3], model="pearson")
+    meas = _moments_cut(xm, cm)
+    models = [("ICF Table 8.1", x, c_icf, dict(color=BLUE)),
+              ("Gibbons 1975 (Pearson IV)", x, c_gib, dict(color=MAGENTA, ls="--")),
+              (reference.SUPREM_LABEL, xs, cs, SUPREM)]
+    fig, (axl, axr) = plt.subplots(1, 2, figsize=TWO, gridspec_kw={"width_ratios": [1.6, 1]})
+    axl.plot(xm * 1e3, cm, color="black", label="NIST SRM 2137 SIMS", **POINT)
+    ratios = []
+    for name, xx, cc, style in models:
+        axl.plot(np.asarray(xx) * 1e3, cc, label=name, **style)
+        r = _moments_cut(xx, cc)
+        ratios.append((name, r[0] / meas[0], r[1] / meas[1]))
+    axl.set_yscale("log")
+    axl.set_xlim(0, 400)
+    axl.set_ylim(1e16, 1e22)
+    axl.set_xlabel(DEPTH_NM)
+    axl.set_ylabel(CONC)
+    axl.legend(loc="upper right", fontsize=6.5, handlelength=1.8)
+    _label(axl, "a")
+    w = 0.35
+    pos = np.arange(len(ratios))
+    axr.axhspan(0.9, 1.1, color=SHADE, lw=0)
+    axr.axhline(1.0, color=GREY, lw=ps.LW_THIN, ls=":")
+    for dy, (band, col) in ((1.2, (0.8, GREY)), ):
+        axr.axhline(dy, color=col, lw=ps.LW_THIN, ls="--")
+        axr.axhline(band, color=col, lw=ps.LW_THIN, ls="--")
+    axr.bar(pos - w / 2, [r[1] for r in ratios], w, color=ps.tint(BLUE, 0.6), edgecolor=BLUE, lw=0.45,
+            label=r"$R_p$ / NIST")
+    axr.bar(pos + w / 2, [r[2] for r in ratios], w, color=ps.tint(MAGENTA, 0.6), edgecolor=MAGENTA, lw=0.45,
+            label=r"$\Delta R_p$ / NIST")
+    axr.set_xticks(pos, ["ICF", "Gibbons", "SUPREM-IV"])
+    axr.tick_params(axis="x", which="minor", bottom=False, top=False)
+    axr.set_ylim(0.75, 1.3)
+    axr.set_ylabel("Model / NIST SIMS")
+    axr.legend(loc="upper right", fontsize=6.5)
+    _label(axr, "b")
+    _finish(fig, "Boron 50 keV against the NIST SRM 2137 SIMS profile; moments over 20-320 nm. NIST Rp "
+            f"{_g(meas[0] * 1e3)} nm, dRp {_g(meas[1] * 1e3)} nm. "
+            + "; ".join(f"{n}: Rp {_g(a)}, dRp {_g(b)}" for n, a, b in ratios)
+            + ". Bands fixed before the comparison: Rp 10 % (shaded), dRp 20 % (dashed).",
+            "NIST SRM 2137 certificate (2010) Table 1, read once from the page image; 10B, energy not calibrated. "
+            "Models at 1e15 cm^-2, 11B tables. Computed by range_tables.py, profiles.py, moments.py.")
+    _save(fig, "fig18_nist_srm2137.png")
+
+
+def fig19_anneal_vs_suprem():
+    x0, c0 = (np.asarray(v) for v in reference.suprem4gs_profile("b30_as_implanted"))
+    xs = np.linspace(0.0, 3.0, 3001)
+    cu = np.interp(xs, x0, c0, right=0.0)
+    rp_cm = range_statistics("boron", 30.0)[0] * 1e-4
+    d_b = intrinsic_diffusivity("boron", 1000.0)
+    s_oed = float(reference.oed_handoff()["value"])
+    c_int30, _ = diffuse(xs, cu, d_b, 1800.0)
+    c_ted, _ = anneal_with_ted(xs, cu, "boron", 1000.0, 1800.0, rp_cm, 1e14)
+    c_int60, _ = diffuse(xs, cu, d_b, 3600.0)
+    c_oed, _ = anneal_with_ted(xs, cu, "boron", 1000.0, 3600.0, rp_cm, 1e14, supersaturation_override=s_oed,
+                               supersaturation_duration_s=3600.0, vacancy_model="steady_state")
+    # (legend label, report name, x, C, style)
+    panels = [("inert, 30 min", [("this package, intrinsic $D$", "intrinsic D", xs, c_int30, dict(color=BLUE, ls="--")),
+                                 ("this package, TED (" + SN("icf") + ")", "TED icf", xs, c_ted, dict(color=BLUE))],
+               [("fermi", "inert30_fermi", SUPREM_ALT), ("two.dim + damage", "inert30_twodim_damage", SUPREM)]),
+              ("dry O$_2$, 60 min", [("this package, intrinsic $D$", "intrinsic D", xs, c_int60,
+                                      dict(color=MAGENTA, ls="--")),
+                                     (f"this package, OED ($S = {s_oed:.2f}$)", f"OED S {s_oed:.4g}", xs, c_oed,
+                                      dict(color=MAGENTA))],
+               [("fermi", "dry60_fermi", SUPREM_ALT), ("two.dim", "dry60_twodim", SUPREM)])]
+    fig, axes = plt.subplots(1, 2, figsize=(ps.DOUBLE, 3.3), sharey=True)
+    nums = [f"as-implanted xj {_g(_xj(xs, cu))} um"]
+    for k, (ax, (title, ours, sups)) in enumerate(zip(axes, panels)):
+        ax.plot(x0, c0, color=ps.tint(GREY, 0.45), lw=ps.LW, label="as implanted (SUPREM-IV)")
+        tag = "inert 30 min" if k == 0 else "dry 60 min"
+        for name, short, xx, cc, style in ours:
+            ax.plot(xx, cc, label=name, **style)
+            nums.append(f"{tag} {short} xj {_g(_xj(xx, cc))} um")
+        for name, case, style in sups:
+            xx, cc = reference.suprem4gs_profile(case)
+            ax.plot(xx, cc, label="SUPREM-IV, " + name, **style)
+            nums.append(f"{tag} SUPREM-IV {name} xj {_g(_xj(xx, cc))} um")
+        ax.axhline(1e15, color=GREY, lw=ps.LW_THIN)
+        ax.set_yscale("log")
+        ax.set_xlim(0.0, 1.5)
+        ax.set_ylim(1e14, 3e19)
+        ax.set_xlabel(DEPTH_UM)
+        _label(ax, "ab"[k], note=f"1000 {DEG}C, " + title, x=0.48)
+    axes[0].set_ylabel(CONC)
+    fig.tight_layout(rect=(0, 0.17, 1, 1), pad=0.4, w_pad=1.2)
+    for ax in axes:                     # each panel's key under it, outside the axes
+        h, lab = ax.get_legend_handles_labels()
+        box = ax.get_position()
+        fig.legend(h, lab, loc="upper center", bbox_to_anchor=(0.5 * (box.x0 + box.x1), 0.15), ncol=2,
+                   fontsize=6.2, handlelength=1.6, columnspacing=0.8, frameon=False)
+    fig.paper = ("Boron 30 keV, 1e14 cm^-2 into 1e15 cm^-3 phosphorus, annealed at 1000 C: this package against "
+            "SUPREM-IV.GS 1993 point-defect methods, from SUPREM-IV's as-implanted profile. " + "; ".join(nums) + ".",
+            "SUPREM-IV runs: validation/suprem4gs/run_suprem4.py (decks of the Dec 18 TED/OED comparison). This package: "
+            "diffusivity icf, TED icf (box model), OED supersaturation from the oxidation package "
+            "(data/reference/oed_handoff_1000C_60min.json) with f_I = 1 (C-49). Junctions at 1e15 cm^-3.")
+    _save(fig, "fig19_anneal_vs_suprem.png")
+
+
 FIGURES = (fig01_implant_profiles, fig02_pearson_plane, fig03_pearson_anchors, fig04_three_moment_paths,
            fig05_trim_measurements, fig06_masking, fig07_lateral_sources, fig08_damage, fig09_diffusivity_sets,
            fig10_predep_drivein, fig11_extrinsic, fig12_solver_startup, fig13_ted_closed_forms,
-           fig14_ted_inversion, fig15_segregation, fig16_electrical_readout)
+           fig14_ted_inversion, fig15_segregation, fig16_electrical_readout, fig17_moments_vs_energy,
+           fig18_nist_srm2137, fig19_anneal_vs_suprem)
 
 
 def main(outdir=None, report=None):

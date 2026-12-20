@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "implant-diffusion-sim"
-version = "2.0.0"
+version = "0.0.1"
 description = "Ion implantation, diffusion and transient enhanced diffusion in silicon"
 readme = "README.md"
 license = { file = "LICENSE" }
@@ -38,7 +38,7 @@ Homepage = "https://github.com/brahmashirastra/ion-implantation-ted-simulator"
 where = ["src"]
 
 [tool.setuptools.package-data]
-implant_diffusion = ["data/*.yaml", "data/examples/*.yaml"]
+implant_diffusion = ["data/*.yaml", "data/examples/*.yaml", "data/reference/*.csv", "data/reference/*.yaml", "data/reference/*.json"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]

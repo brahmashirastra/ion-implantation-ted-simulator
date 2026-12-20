@@ -329,3 +329,31 @@ Context: referee audit 2026-12-12, findings 6 and 7, plus two text rows it found
 Chosen: `build_profile` refuses every Pearson type below the Ashworth eq 10 bell-shape floor, not only type II, as README and the live panel's docstring already said (a type I at gamma -1, beta 2.2 had returned Rp 0.946 for 1.0; no shipped path reaches the floor). `furukawa1972` boron uses Table I(a)'s B* row, 857 A at 100 keV (Eisen electronic stopping; Furukawa's footnote says it fits the measured boron range; page image read 2026-12-12), Track default item 4; the LSS row, 1267 A, is kept labelled and unused. Boron lateral sigma from this source falls 32 % (it was 48 % high; now 0.7 % from Gibbons dR_perp/sqrt(2) = 851 A). README's TRIM row says B 0.5-5 keV, P and As 1-10 keV (it said 0.5-100 keV). docs/models.md no longer says solubility is "not currently binding": the Hofker comparison runs to 1e15 cm-2, a third of the boron solubility dose at 30 keV.
 Decided by: the assistant on the Track default; the maintainer decides.
 Register: C-13, C-41 (tcad-plan; new registry row imp.furukawa.dX.Bstar.100keV).
+
+## D-40 implant: the OED handoff record is checked; the wet growth rate is cited
+Context: tcad-plan DONE.md D11 asks that the oxidation-to-implant handoff carry its convention and that this package refuse a mismatch. The 0.0069 um/min rate of the pile-up example had no source.
+Options: handoff A keep a bare number only; B also accept the oxidation repo's record and refuse a mismatch; C calibrate a coefficient under this package's f_I (declined in D-39). Rate A cite it as a rounded value of ICF Table 6-1; B replace it with the unrounded value.
+Chosen: B for the handoff, A for the rate. `anneal_with_ted` refuses a record whose quantity, f_I set, temperature or Si-consumption fraction differ. A bare number is still accepted, states no convention and is not checked. The rate stays 0.0069 (0.6 % below the computed 0.006938), so no figure changes.
+Consequence: the oxidation repo writes only f_I set `am82`, so its record is always refused and the AM82 comparison (IM-V3) still cannot run. `tests/test_oed_handoff.py`, `tests/test_wet_rate.py`.
+Register: C-49 stays open.
+
+## D-49 implant: the oxidation hand-off and the export format are frozen at v0.02 (Dec 18)
+Context: the maintainer stops planned versions of the two process codes after v0.02 and starts the device code (2027-01-02). The device code reads what these two write, so the format has to hold still.
+Chosen: the structure-file export (schema 1.0 1-D, 1.1 2-D) and the accepted OED record fields (quantity, value, temperature_C, f_I_set, K_set, si_consumed_fraction; D-40) do not change without a new schema version and a DECISIONS entry. Later versions are small (v0.0N) and only for new data, bug fixes or the maintainer's decisions.
+Decided by: the maintainer (plan), recorded by the assistant.
+
+## D-50 implant: v0.01, v0.02 and the planned v0.03 ship as one v0.01; comparison data in the package (Dec 20)
+Context: the maintainer asked to condense PRs #16 (v0.01) and #17 (v0.02) and to fold in the planned v0.03 (live-page
+upgrade; figures comparing printed results, SUPREM-IV and this package) as one release, v0.01, and to drop the README's
+framing as an ICF-only package. D-49 said "frozen at v0.02"; the frozen content is unchanged, now released as v0.01.
+Options: as oxidation D-35 (data in tests only, or shipped; plain or width-scaled README images).
+Chosen: one version, v0.01 = package 0.0.1. Reference data shipped in `src/implant_diffusion/data/reference/` and
+loaded by `implant_diffusion.reference` (NIST SRM 2137 table and Hofker 1975 moments as byte-identical copies; SUPREM-IV
+moments and profiles; the oxidation package's OED supersaturation for dry 1000 C 60 min, stored so no repo imports
+another); never used as parameters. SUPREM-IV moments are measured from its whole printed profile with
+`moments.measure_moments` (as the Dec 18 table). README images at widths proportional to physical width (SINGLE 49 %,
+DOUBLE 100 %, GIFs 71 %); GIFs 1000 px wide; the 1 MB budget kept. The README names every model source and cites ICF
+only where an ICF equation or table is used.
+Decided by: the maintainer (one release, scope, README framing); the assistant (data location, widths: design choices).
+Consequence: Figures 17-19 and their report blocks (N_FIGURES 19); package 0.0.1; no model output changes.
+Register: none.

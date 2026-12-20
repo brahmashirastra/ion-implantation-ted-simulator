@@ -23,6 +23,8 @@ from __future__ import annotations
 
 import argparse
 import os
+import shutil
+import subprocess
 import sys
 
 import numpy as np
@@ -41,7 +43,7 @@ from implant_diffusion.ted_anneal import anneal_with_ted  # noqa: E402
 
 OUT = mf.OUT
 SIZE = (mf.ps.ONEHALF, 3.0)
-DPI = 110           # GIFs stay under 1 MB
+DPI = 200           # 1000 px wide frames, shown at 71 % of the README width (text matches the figures)
 FPS = 12
 HOLD = 12            # frames the last picture is held before the loop restarts
 
@@ -52,6 +54,8 @@ def _write(fig, update, n_frames, name):
     path = os.path.join(OUT, name)
     anim.save(path, writer=PillowWriter(fps=FPS), dpi=DPI)
     plt.close(fig)
+    if shutil.which("gifsicle"):                       # lossless size reduction when installed
+        subprocess.run(["gifsicle", "-O3", "--batch", path], check=True)
     print(f"saved {name} ({os.path.getsize(path) / 1e3:.0f} kB, {n_frames} frames)")
     return path
 

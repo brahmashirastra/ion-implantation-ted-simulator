@@ -52,7 +52,7 @@ axes 1: title='' xlabel='Depth $x$ (nm)' ylabel='Concentration $C$ (cm$^{-3}$)' 
   line 'pearson_v' n=4001 x[550, 1100] y[0, 8.27009e+18] sum_y=7.27273e+21
   label: (b)
 == fig03_pearson_anchors.png
-caption: Each Ashworth anchor built through the Pearson type its moments select (solid), against the Gaussian of the same range and straggle (dashed), at tilts of 45 deg (blue) and 0 deg (vermillion): (a) As at 100 keV, (b) B at 40 keV; arsenic 100 keV, 45 deg tilt: gamma +0.265, beta 3.225; arsenic 100 keV, 0 deg tilt: gamma +0.432, beta 3.231; boron 40 keV, 45 deg tilt: gamma -0.852, beta 4.560; boron 40 keV, 0 deg tilt: gamma -0.686, beta 3.887.
+caption: Each Ashworth anchor built through the Pearson type its moments select (solid), against the Gaussian of the same range and straggle (dashed), at tilts of 45 deg (blue) and 0 deg (magenta): (a) As at 100 keV, (b) B at 40 keV; arsenic 100 keV, 45 deg tilt: gamma +0.265, beta 3.225; arsenic 100 keV, 0 deg tilt: gamma +0.432, beta 3.231; boron 40 keV, 45 deg tilt: gamma -0.852, beta 4.560; boron 40 keV, 0 deg tilt: gamma -0.686, beta 3.887.
 source: Ashworth, Oven and Mundin 1990 (four moments per anchor, figure captions). Dose 1e15 cm^-2. Computed by profiles.py, range_tables.py.
 axes 0: title='' xlabel='Depth $x$ (nm)' ylabel='Concentration $C$ (cm$^{-3}$)' xscale=linear yscale=log
   xlim: 0 200
@@ -273,6 +273,7 @@ caption: TED closed forms of ICF section 8.9. (a) Steady-state supersaturation, 
 source: TED set icf (default, C-29), ICF eqs 8.43 and 8.47. Points: stolk1997 p.6047 and its experiments, as recorded in scripts/data/stolk1997_supersaturation.csv. Computed by ted.py.
 axes 0: title='' xlabel='Temperature $T$ (°C)' ylabel='Supersaturation $C_I/C_I^*$' xscale=linear yscale=log
   xlim: 650 1050
+  ylim: 10 1e+06
   line 'icf, eq 8.43' n=161 x[650, 1050] y[417.643, 38440.1] sum_y=1.10443e+06
   line n=1 x[800, 800] y[4000, 4000] sum_y=4000
   line n=1 x[1000, 1000] y[400, 400] sum_y=400
@@ -338,3 +339,72 @@ axes 1: title='' xlabel='Depth $x$ (µm)' ylabel='Concentration $C$ (cm$^{-3}$)'
   line '$R_s = 571$ $\\Omega$/sq, masetti1983' n=0 (no finite points)
   collections: FillBetweenPolyCollection x1
   label: (b)
+== fig17_moments_vs_energy.png
+caption: Boron range moments against energy: Hofker 1975 SIMS (crystalline-Si density), ICF Table 8.1, Gibbons 1975 and the SUPREM-IV.GS 1993 default table. Rp_um 30: Gibbons/Hofker 1.01131, SUPREM/Hofker 1.04898, ICF/Hofker 1.16808; Rp_um 50: Gibbons/Hofker 1.01661, SUPREM/Hofker 1.03673, ICF/Hofker 1.08109; Rp_um 70: Gibbons/Hofker 0.976618, SUPREM/Hofker 0.986969, ICF/Hofker 0.995365; Rp_um 100: Gibbons/Hofker 0.988495, SUPREM/Hofker 0.989628, ICF/Hofker 0.97727; Rp_um 150: Gibbons/Hofker 0.98927, SUPREM/Hofker 0.97968, ICF/Hofker 0.95682; Rp_um 200: Gibbons/Hofker 1.03163, SUPREM/Hofker 1.01248, ICF/Hofker 0.991311; dRp_um 30: Gibbons/Hofker 0.907859, SUPREM/Hofker 0.893607, ICF/Hofker 1.18193; dRp_um 50: Gibbons/Hofker 0.919579, SUPREM/Hofker 0.904125, ICF/Hofker 1.14582; dRp_um 70: Gibbons/Hofker 0.919176, SUPREM/Hofker 0.90385, ICF/Hofker 1.12565; dRp_um 100: Gibbons/Hofker 0.934684, SUPREM/Hofker 0.916208, ICF/Hofker 1.1282; dRp_um 150: Gibbons/Hofker 0.903426, SUPREM/Hofker 0.881185, ICF/Hofker 1.08277; dRp_um 200: Gibbons/Hofker 0.903623, SUPREM/Hofker 0.876403, ICF/Hofker 1.07925; skewness 30: Gibbons/Hofker 0.878182, SUPREM/Hofker 0.494909; skewness 50: Gibbons/Hofker 0.727, SUPREM/Hofker 0.5315; skewness 70: Gibbons/Hofker 0.904, SUPREM/Hofker 0.7178; skewness 100: Gibbons/Hofker 0.852308, SUPREM/Hofker 0.712462; skewness 150: Gibbons/Hofker 0.665846, SUPREM/Hofker 0.574146; skewness 200: Gibbons/Hofker 0.651667, SUPREM/Hofker 0.568333.
+source: Hofker 1975 Table 4.II (p.57), amorphous Si converted by 1.04 (p.56); SUPREM-IV moments measured from its Pearson profile at 1e14 cm^-2 (validation/suprem4gs/run_suprem4.py). Computed by range_tables.py.
+axes 0: title='' xlabel='Energy $E$ (keV)' ylabel='Projected range $R_p$ (nm)' xscale=log yscale=linear
+  xlim: 10 200
+  ylim: 0 560
+  line 'ICF Table 8.1' n=60 x[10, 200] y[47.3, 509] sum_y=11809.7
+  line 'Gibbons 1975' n=60 x[10, 200] y[33.3, 529.7] sum_y=11456.4
+  line 'SUPREM-IV.GS 1993' n=10 x[10, 200] y[36.3545, 519.871] sum_y=2016.44
+  line 'Hofker 1975 SIMS' n=6 x[30, 200] y[97.5962, 513.462] sum_y=1721.15
+  label: (a)
+axes 1: title='' xlabel='Energy $E$ (keV)' ylabel='Straggle $\\Delta R_p$ (nm)' xscale=log yscale=linear
+  xlim: 10 200
+  ylim: 0 125
+  line 'ICF Table 8.1' n=60 x[10, 200] y[24.9, 110] sum_y=3742.33
+  line 'Gibbons 1975' n=60 x[10, 200] y[17.1, 92.1] sum_y=2994.94
+  line 'SUPREM-IV.GS 1993' n=10 x[10, 200] y[16.8964, 89.3257] sum_y=496.242
+  line 'Hofker 1975 SIMS' n=6 x[30, 200] y[40.8654, 101.923] sum_y=431.25
+  label: (b)
+axes 2: title='' xlabel='Energy $E$ (keV)' ylabel='Skewness $\\gamma$' xscale=log yscale=linear
+  xlim: 10 200
+  ylim: -2.6 0.4
+  line 'ICF Table 8.1 (Gaussian)' n=2 x[0, 1] y[0, 0] sum_y=0
+  line 'Gibbons 1975' n=60 x[10, 200] y[-1.564, -0.031] sum_y=-42.9533
+  line 'SUPREM-IV.GS 1993' n=10 x[10, 200] y[-1.364, 0.1718] sum_y=-5.29014
+  line 'Hofker 1975 SIMS' n=6 x[30, 200] y[-2.4, -0.55] sum_y=-8.3
+  label: (c)
+== fig18_nist_srm2137.png
+caption: Boron 50 keV against the NIST SRM 2137 SIMS profile; moments over 20-320 nm. NIST Rp 170.689 nm, dRp 50.0341 nm. ICF Table 8.1: Rp 1.0012, dRp 1.18272; Gibbons 1975 (Pearson IV): Rp 0.953454, dRp 0.941343; SUPREM-IV.GS 1993: Rp 0.965692, dRp 0.966487. Bands fixed before the comparison: Rp 10 % (shaded), dRp 20 % (dashed).
+source: NIST SRM 2137 certificate (2010) Table 1, read once from the page image; 10B, energy not calibrated. Models at 1e15 cm^-2, 11B tables. Computed by range_tables.py, profiles.py, moments.py.
+axes 0: title='' xlabel='Depth $x$ (nm)' ylabel='Concentration $C$ (cm$^{-3}$)' xscale=linear yscale=log
+  xlim: 0 400
+  ylim: 1e+16 1e+22
+  line 'NIST SRM 2137 SIMS' n=61 x[20, 320] y[1.69e+16, 8.36e+19] sum_y=2.0288e+21
+  line 'ICF Table 8.1' n=6001 x[0, 600] y[0, 6.35258e+19] sum_y=9.96773e+22
+  line 'Gibbons 1975 (Pearson IV)' n=6001 x[0, 600] y[0, 8.5808e+19] sum_y=1.00001e+23
+  line 'SUPREM-IV.GS 1993' n=285 x[0, 2000] y[0, 8.22405e+19] sum_y=3.94801e+21
+  label: (a)
+axes 1: title='' xlabel='' ylabel='Model / NIST SIMS' xscale=linear yscale=linear
+  ylim: 0.75 1.3
+  line n=2 x[0, 1] y[1, 1] sum_y=2
+  line n=2 x[0, 1] y[1.2, 1.2] sum_y=2.4
+  line n=2 x[0, 1] y[0.8, 0.8] sum_y=1.6
+  label: (b)
+== fig19_anneal_vs_suprem.png
+caption: Boron 30 keV, 1e14 cm^-2 into 1e15 cm^-3 phosphorus, annealed at 1000 C: this package against SUPREM-IV.GS 1993 point-defect methods, from SUPREM-IV's as-implanted profile. as-implanted xj 0.214488 um; inert 30 min intrinsic D xj 0.425699 um; inert 30 min TED icf xj 0.457232 um; inert 30 min SUPREM-IV fermi xj 0.455319 um; inert 30 min SUPREM-IV two.dim + damage xj 0.456002 um; dry 60 min intrinsic D xj 0.532219 um; dry 60 min OED S 9.266 xj 1.27899 um; dry 60 min SUPREM-IV fermi xj 0.573716 um; dry 60 min SUPREM-IV two.dim xj 1.04017 um.
+source: SUPREM-IV runs: validation/suprem4gs/run_suprem4.py (decks of the Dec 18 TED/OED comparison). This package: diffusivity icf, TED icf (box model), OED supersaturation from the oxidation package (data/reference/oed_handoff_1000C_60min.json) with f_I = 1 (C-49). Junctions at 1e15 cm^-3.
+axes 0: title='' xlabel='Depth $x$ (µm)' ylabel='Concentration $C$ (cm$^{-3}$)' xscale=linear yscale=log
+  xlim: 0 1.5
+  ylim: 1e+14 3e+19
+  line 'as implanted (SUPREM-IV)' n=406 x[0, 400] y[0, 1.06859e+19] sum_y=4.29082e+20
+  line 'this package, intrinsic $D$' n=3001 x[0, 3] y[0, 5.20636e+18] sum_y=1.00218e+21
+  line 'this package, TED (icf)' n=3001 x[0, 3] y[0, 4.91922e+18] sum_y=1.00228e+21
+  line 'SUPREM-IV, fermi' n=339 x[0, 2.94989] y[0, 3.98176e+18] sum_y=3.51833e+20
+  line 'SUPREM-IV, two.dim + damage' n=339 x[0, 2.94989] y[0, 3.97646e+18] sum_y=3.51737e+20
+  line n=2 x[0, 1] y[1e+15, 1e+15] sum_y=2e+15
+  label: (a)
+  label: 1000 °C, inert, 30 min
+axes 1: title='' xlabel='Depth $x$ (µm)' ylabel='' xscale=linear yscale=log
+  xlim: 0 1.5
+  ylim: 1e+14 3e+19
+  line 'as implanted (SUPREM-IV)' n=406 x[0, 400] y[0, 1.06859e+19] sum_y=4.29082e+20
+  line 'this package, intrinsic $D$' n=3001 x[0, 3] y[0, 4.70236e+18] sum_y=1.00234e+21
+  line 'this package, OED ($S = 9.27$)' n=3001 x[0, 3] y[0, 2.43974e+18] sum_y=1.00121e+21
+  line 'SUPREM-IV, fermi' n=331 x[-0.0266444, 2.94989] y[0, 1.01268e+19] sum_y=3.17143e+20
+  line 'SUPREM-IV, two.dim' n=331 x[-0.0265702, 2.94989] y[0, 7.53503e+18] sum_y=3.07373e+20
+  line n=2 x[0, 1] y[1e+15, 1e+15] sum_y=2e+15
+  label: (b)
+  label: 1000 °C, dry O$_2$, 60 min
