@@ -10,7 +10,10 @@ from implant_diffusion.solver import diffuse
 
 def _err(n, D=1e-13, t=3600.0, s0=0.03, L=4.0):
     x = np.linspace(0, L, n)
-    exact = lambda s: np.exp(-(x - L / 2) ** 2 / (2 * s * s)) / s
+
+    def exact(s):
+        return np.exp(-(x - L / 2) ** 2 / (2 * s * s)) / s
+
     c, _ = diffuse(x, exact(s0), D, t)
     s1 = np.sqrt(s0 ** 2 + 2 * D * t * 1e8)       # cm^2 -> um^2
     return np.max(np.abs(c - exact(s1))) / np.max(exact(s1)), x[1] - x[0]

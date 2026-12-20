@@ -18,7 +18,7 @@ import pytest
 ROOT = Path(__file__).resolve().parents[1]
 EXPECTED = ROOT / "tests" / "data" / "figures_report_expected.txt"
 FIGURES = ROOT / "docs" / "figures"
-N_FIGURES = 16
+N_FIGURES = 19
 DEMOS = ("demo_ted_inversion.gif", "demo_masked_anneal_2d.gif", "demo_solver_startup.gif")
 
 
@@ -51,13 +51,14 @@ def test_every_figure_has_a_caption_and_a_source_naming_its_module():
 
 def test_readme_shows_every_figure_and_demo():
     readme = (ROOT / "README.md").read_text(encoding="utf-8")
+    shown = set(re.findall(r'src="(docs/figures/[^"]+)"', readme)) | set(re.findall(r"\]\((docs/figures/[^)]+)\)", readme))
     for p in sorted(FIGURES.glob("fig*.png")):
-        assert f"](docs/figures/{p.name})" in readme, p.name
+        assert f"docs/figures/{p.name}" in shown, p.name
         assert f"[PDF](docs/figures/pdf/{p.stem}.pdf)" in readme, p.stem
-    for ref in re.findall(r"\]\((docs/figures/[^)]+)\)", readme):      # every referenced file exists
+    for ref in shown:                                                   # every referenced file exists
         assert (ROOT / ref).is_file(), ref
     for name in DEMOS:
-        assert f"](docs/figures/{name})" in readme, name
+        assert f"docs/figures/{name}" in shown, name
 
 
 def test_demos_committed_and_small():

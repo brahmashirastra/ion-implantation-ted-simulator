@@ -1,0 +1,10 @@
+{
+ "quantity": "mean C_I/C_I*",
+ "value": 9.266424,
+ "temperature_C": 1000.0,
+ "time_min": 60.0,
+ "ambient": "dry",
+ "thin_set": "icf_massoud",
+ "source": "oxidation_kinetics.oed.average_supersaturation (AM82 eqs 5a, 15), oxidation repo v0.01",
+ "note": "applied here as a bare number with f_I = 1 (open OED convention, C-49)"
+}
