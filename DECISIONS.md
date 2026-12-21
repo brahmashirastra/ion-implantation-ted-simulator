@@ -357,3 +357,13 @@ only where an ICF equation or table is used.
 Decided by: the maintainer (one release, scope, README framing); the assistant (data location, widths: design choices).
 Consequence: Figures 17-19 and their report blocks (N_FIGURES 19); package 0.0.1; no model output changes.
 Register: none.
+
+## D-51 implant: release tags follow the package version, v0.0.N (Dec 21)
+Context: D-50 named the releases v0.00 and v0.01 while the package is 0.0.0 and 0.0.1; the tag and the version read
+differently, and the v0.00 tag was first placed on the wrong commit.
+Options: A keep v0.0N; B tags equal to the package version, v0.0.0, v0.0.1.
+Chosen: B (proposed Dec 21; merging this entry is the maintainer's approval). Earlier entries keep their wording; v0.00 there means v0.0.0 and v0.01 means v0.0.1.
+The branches once named v0.01 and v0.02 (PRs #16, #17) are history and are called the Dec 18 work where text needs them.
+Consequence: CHANGELOG headings [v0.0.1], [v0.0.0]; release tags v0.0.0 (main at PR #15) and v0.0.1; no code or number
+changes.
+Register: none.

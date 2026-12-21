@@ -41,6 +41,50 @@ items table carries a Register column.
 
 ## Sources
 
+Every work the code, data, tests, figures or README cite. Keys are the planning library's `refs.bib`; records in
+`src/implant_diffusion/data/provenance.yaml` carry the page and table cell of each number. "UNVERIFIED details" means
+the library has not checked those citation fields against the paper; the numbers used were read from the page unless
+the row says second-hand. Notes on the main sources follow the table.
+
+| key | work | used for |
+|---|---|---|
+| plummer2023icf | J. D. Plummer and P. B. Griffin, *Integrated Circuit Fabrication: Science and Technology* (ICF), 1st ed., Cambridge University Press, chapters 3, 6-8 | Gaussian profiles and Table 8.1 moments, diffusivity set `icf` (Tables 7.2-7.4), TED model (eqs 8.43, 8.47), segregation, sheet resistance, n_i check |
+| ashworth1990 | D. G. Ashworth, R. Oven and B. Mundin, "Representation of ion implantation profiles by Pearson frequency distribution curves," *J. Phys. D* **23** (1990) 870-876 | Pearson coefficients, type criteria, types I, IV, VI, the four anchor implants |
+| gibbons1975 | J. F. Gibbons, W. S. Johnson and S. W. Mylroie, *Projected Range Statistics*, 2nd ed., Dowden, Hutchinson & Ross (1975; UNVERIFIED details) | range, straggle, third moment (B, P, As, Sb in Si and SiO2), joined half-Gaussian, universal kurtosis, lateral set `gibbons1975` |
+| (no key) | H. Ryssel, in H. Ryssel and H. Glawischnig (eds.), *Ion Implantation Techniques*, Springer Series in Electrophysics vol. 10 (1982), section 3 | second printing of the Pearson IV closed form and the type IV kurtosis floor |
+| ziegler2008_srim_book | J. F. Ziegler, J. P. Biersack and M. D. Ziegler, *SRIM: The Stopping and Range of Ions in Matter*, SRIM Co. (2008) | range-moment definitions; the local SRIM/TRIM runs (conditions with each run in `range_tables.py`) |
+| athena_oxidation_diffusion_implant | Silvaco, *ATHENA User's Manual* (excerpts) | third printing of the Pearson machinery; n_i(T) form (eq 3-7), charge neutrality (eq 3-6) |
+| (no key) | S. M. Sze, Y. Li and K. K. Ng, *Physics of Semiconductor Devices*, 4th ed., section 1.4 | n_i form and mass action (context; no code) |
+| sze_ng2007 | S. M. Sze and K. K. Ng, *Physics of Semiconductor Devices*, 3rd ed., Wiley (2007), appendix H | lightly doped Si mobilities (`electrical.py`) |
+| (no key) | F. J. Morin and J. P. Maita, *Phys. Rev.* **96** (1954) 28 | n_i(T) constants |
+| green1990 | M. A. Green, "Intrinsic concentration, effective densities of states, and effective mass in silicon," *J. Appl. Phys.* **67** (1990) 2944-2954 (UNVERIFIED details) | eq 21, the Morin and Maita fit as Green prints it (T^1.5 power) |
+| caughey1967 | D. M. Caughey and R. E. Thomas, "Carrier mobilities in silicon empirically related to doping and field," *Proc. IEEE* **55** (1967) 2192-2193 (UNVERIFIED details) | mobility set `caughey_thomas1967` (default) |
+| (no key) | J. C. Irvin, *Bell Syst. Tech. J.* **41** (1962) 387-410 | not consulted; the data Caughey and Thomas fitted |
+| masetti1983 | G. Masetti, M. Severi and S. Solmi, "Modeling of carrier mobility against carrier concentration in arsenic-, phosphorus-, and boron-doped silicon," *IEEE Trans. Electron Devices* **30** (1983) 764-769 | mobility set `masetti1983` |
+| fair1981 | R. B. Fair, "Concentration profiles of diffused dopants in silicon," in *Impurity Doping Processes in Silicon*, North-Holland (1981) 315-442 (file key `fair1981_ch7`) | diffusivity set `fair1981` (Tables 7.2, 7.3) |
+| fair1981_ch7 | alias of `fair1981` (the library file name) | as `fair1981` |
+| fahey1989 | P. M. Fahey, P. B. Griffin and J. D. Plummer, "Point defects and dopant diffusion in silicon," *Rev. Mod. Phys.* **61** (1989) 289-384 (UNVERIFIED details) | diffusivity set `fahey1989_suprem` (Table IV) |
+| haddara2000 | Y. M. Haddara, B. T. Folmer, M. E. Law and T. Buyuklimanli, "Accurate measurements of the intrinsic diffusivities of boron and phosphorus in silicon," *Appl. Phys. Lett.* **77** (2000) 1976-1978 | diffusivity set `haddara2000` (eq 4, boron) |
+| antoniadis1982 | D. A. Antoniadis and I. Moskowitz, *J. Appl. Phys.* **53** (1982) 6788-6796 | interstitial-vacancy recombination lifetime (Table III); the OED hand-off from the oxidation repository uses its eqs 5a and 15 |
+| stolk1997 | P. A. Stolk et al., "Physical mechanisms of transient enhanced dopant diffusion in ion-implanted silicon," *J. Appl. Phys.* **81** (1997) 6031-6050 (UNVERIFIED details) | TED supersaturation data (Fig. 13); set `stolk1997_E311` (refused on evaluation, C-29) |
+| eaglesham1994 | D. J. Eaglesham, P. A. Stolk, H.-J. Gossmann and J. M. Poate, *Appl. Phys. Lett.* **65** (1994) 2305-2307 (UNVERIFIED details) | {311} cluster picture behind the TED hook (`ted_anneal.py`, comment) |
+| cowern1999 | N. E. B. Cowern et al., "Energetics of self-interstitial clusters in Si," *Phys. Rev. Lett.* **82** (1999) 4460-4463 | cluster energetics behind the TED hook (`ted_anneal.py`, comment) |
+| furukawa1972 | S. Furukawa, H. Matsumura and H. Ishiwara, "Theoretical considerations on lateral spread of implanted ions," *Jpn. J. Appl. Phys.* **11** (1972) 134-142 | lateral set `furukawa1972` (Table I(a)) |
+| hobler1987 | G. Hobler, E. Langer and S. Selberherr, "Two-dimensional modeling of ion implantation with spatial moments," *Solid-State Electron.* **30** (1987) 445-455 | lateral set `hobler1987` (eq 10; coefficients second-hand, C-41) |
+| bowyer1996 | M. D. J. Bowyer, D. G. Ashworth and R. Oven, *J. Phys. D* **29** (1996) 1274-1285 | lateral Pearson bound beta_x >= 2 (spec I5, second-hand) |
+| rannacher1984 | R. Rannacher, "Finite element solution of diffusion problems with irregular data," *Numer. Math.* **43** (1984) 309-327 | start-up `rannacher2` (second-hand) |
+| giles2006 | M. B. Giles and R. Carter, "Convergence analysis of Crank-Nicolson and Rannacher time-marching," *J. Comput. Finance* **9** (2006) 89-112 | start-up `giles4` (default, second-hand, C-32) |
+| plummer2000vlsi | J. D. Plummer, M. D. Deal and P. B. Griffin, *Silicon VLSI Technology*, Prentice Hall (2000; UNVERIFIED details) | test benchmark row I2 (`tests/test_diffusivity.py`) |
+| trumbore1960 | F. A. Trumbore, "Solid solubilities of impurity elements in germanium and silicon," *Bell Syst. Tech. J.* **39** (1960) 205-233 (UNVERIFIED details) | solubility question (no code consumes it) |
+| vickwhittle1969 | G. L. Vick and K. M. Whittle, *J. Electrochem. Soc.* **116** (1969) 1142-1144 (UNVERIFIED details) | boron solubility curve, second-hand (Deviations section; no code) |
+| codata2022 | NIST, CODATA recommended values of the fundamental physical constants: 2022, NIST SP 961 (2024) | Boltzmann constant, `exact` mode |
+| hofker1975 | W. K. Hofker, *Implantation of Boron in Silicon*, Philips Res. Rep. Suppl. 1975 No. 8 (UNVERIFIED details) | SIMS boron moments and diffusivities, comparison (`reference.py`, Fig. 17) |
+| (no key) | NIST Standard Reference Material 2137, certificate of analysis (5 August 2010), Table 1 | boron SIMS profile, comparison (`validation/nist_srm2137/`, Fig. 18) |
+| (no key) | SUPREM-IV.GS B.9305, Stanford University 1993; public source `github.com/cogenda/Suprem4`, commit `eb25a07`, compiled unchanged | code-against-code comparison (`validation/suprem4gs/`, Figs. 17-19) |
+
+### Notes on the main sources
+
+
 1. Plummer and Griffin, ICF, chapters 7 and 8, bib key
    `plummer2023icf`: first edition, Cambridge University Press, hardback
    ISBN 978-1-009-30358-3, DOI 10.1017/9781009303606 (catalogue data,

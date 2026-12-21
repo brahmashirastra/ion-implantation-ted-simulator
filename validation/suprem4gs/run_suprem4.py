@@ -150,7 +150,7 @@ def main() -> None:
         s = float(oed.average_supersaturation(60.0, 1000.0, thin_set="icf_massoud"))
         rec = {"quantity": "mean C_I/C_I*", "value": round(s, 6), "temperature_C": 1000.0, "time_min": 60.0,
                "ambient": "dry", "thin_set": "icf_massoud",
-               "source": ("oxidation_kinetics.oed.average_supersaturation (AM82 eqs 5a, 15), oxidation repo v0.01 "
+               "source": ("oxidation_kinetics.oed.average_supersaturation (AM82 eqs 5a, 15), oxidation repo v0.0.1 "
                           "(package 0.0.1)"),
                "note": "applied here as a bare number with f_I = 1 (open OED convention, C-49)"}
         (OUT / "oed_handoff_1000C_60min.json").write_text(json.dumps(rec, indent=1) + "\n")

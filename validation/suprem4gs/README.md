@@ -1,4 +1,4 @@
-# SUPREM-IV.GS 1993 defaults: implant comparison (v0.01)
+# SUPREM-IV.GS 1993 defaults: implant comparison (v0.0.1)
 
 A code-against-code check (model-form spread), not validation against measurements. SUPREM-IV.GS (cogenda/Suprem4
 `eb25a07`, Stanford 1993, public source) was compiled unchanged (only Makefile paths fixed) and run in 1-D with its default `sup4gs.imp` moment table (Pearson, bare Si, 1e14
@@ -21,7 +21,7 @@ spread between two printed tables, shown here rather than settled (proposed C-ne
 **Inert anneal** (B 30 keV 1e14 into 1e15 phosphorus, 1000 C 30 min): SUPREM-IV `method fermi` puts the junction at
 0.455 um; this package's intrinsic boron D (no TED) on SUPREM-IV's own as-implanted profile gives 0.426 um (0.935).
 
-## Rerun (v0.01)
+## Rerun (v0.0.1)
 
 `validation/suprem4gs/run_suprem4.py` reruns every SUPREM-IV.GS case behind the comparison figures and writes them to
 `src/implant_diffusion/data/reference/`; it stops if an earlier SUPREM-IV value is not reproduced

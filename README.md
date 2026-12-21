@@ -475,7 +475,7 @@ names inputs whose source prints none. Profile and diffusion equations are re-de
 
 [`PROVENANCE.md`](PROVENANCE.md): source and status word of every constant. [`DECISIONS.md`](DECISIONS.md): every
 choice a source left open, append-only. [`specs/`](specs/): the milestone specs the code implements.
-[`CHANGELOG.md`](CHANGELOG.md): versions (v0.0N = package 0.0.N).
+[`CHANGELOG.md`](CHANGELOG.md): versions (tag v0.0.N = package 0.0.N).
 
 ```mermaid
 flowchart LR
@@ -528,3 +528,5 @@ Cite with [`CITATION.cff`](CITATION.cff) and cite the physics sources below and 
 19. NIST Standard Reference Material 2137, certificate of analysis (issue of 5 August 2010). Boron implant SIMS
     profile.
 20. SUPREM-IV.GS B.9305, Stanford University 1993; public source `github.com/cogenda/Suprem4`, commit `eb25a07`.
+
+These are the main sources. Every source, with what it supplies: [`PROVENANCE.md`](PROVENANCE.md), section Sources.
