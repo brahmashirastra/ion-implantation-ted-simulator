@@ -1,16 +1,16 @@
 # Changelog
 
-All notable changes, in the [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) layout. Versions are v0.00, v0.01,
-v0.02 ..., one per batch of updates; tag `v0.0N` = package version 0.0.N. v0.00 is the code as of 2026-12-12 (main at
+All notable changes, in the [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) layout. Versions are v0.0.0, v0.0.1,
+..., one per batch of updates; tag `v0.0.N` = package version 0.0.N. v0.0.0 is the code as of 2026-12-12 (main at
 PR #15), whose package metadata still reads 2.0.0 from the earlier numbering (sections [2.0.0] and older below; that
 number was never tagged). The structure-file schema version is separate and stored in the file (1.0 for 1D, 1.1 for
 2D).
 
 ## [Unreleased]
 
-## [v0.01] - 2026-12-20
+## [v0.0.1] - 2026-12-20
 
-One release for the work first planned as v0.01, v0.02 and v0.03 (PRs #16 and #17 condensed; D-50).
+One release for the work first planned as three (branches v0.01 and v0.02, PRs #16 and #17, and the planned v0.03; D-50).
 
 ### Added
 - Live page: four panels, `range_moments` (Rp, dRp, skewness against energy: ICF, Gibbons, SUPREM-IV.GS, Hofker),
@@ -36,21 +36,24 @@ One release for the work first planned as v0.01, v0.02 and v0.03 (PRs #16 and #1
   the Dec 18 numbers.
 
 ### Changed
+- `PROVENANCE.md` Sources is now a table of every work the code, data, tests, figures and README cite (33 rows), with
+  its library key and what it supplies; earlier it listed only the main sources. `tests/test_provenance_sources.py`
+  fails when a data file cites a key the table lacks.
 - Package version 0.0.1.
 - README rewritten: terse, without the ICF-only framing; equations in LaTeX; figures shown at widths proportional to
   their physical size; a comparison section; the suite diagram; full references.
   `tests/test_figures.py` accepts `<img src>` embeds.
 - GIFs rendered at 1000 px width (were 550 px).
-- Export format and OED hand-off frozen for the device code (D-49, now at v0.01; D-50).
+- Export format and OED hand-off frozen for the device code (D-49, now at v0.0.1; D-50).
 - `validation/nist_srm2137/nist_compare.py` reads the shipped data (same table as before).
 
 ### Fixed
 - Figure 3 report caption said "vermillion" for the magenta 0-degree curves.
 - Figure 13: the key covered the supersaturation curve.
-- `ruff check .` failed on two v0.02 files (`tests/test_l0_solver_order.py`, `nist_compare.py`), so CI on the v0.02
+- `ruff check .` failed on two Dec 18 files (`tests/test_l0_solver_order.py`, `nist_compare.py`), so CI on the Dec 18
   branch would have failed.
 
-## [v0.00] - 2026-12-12 (everything below, up to PR #15)
+## [v0.0.0] - 2026-12-12 (everything below, up to PR #15)
 
 ### Fixed (referee audit, 2026-12-12)
 - `anneal_with_ted` applies an external supersaturation (`supersaturation_override`) for the time given in the new, required `supersaturation_duration_s`, as its own phase beside the implant transient. Before, it lasted only tau (under a second at 1000 C), so the OED route gave no oxidation-enhanced diffusion: boron 1e14 30 keV, dry 1000 C 60 min at S 9.27, x_j 565 nm, now 1295 nm. D-45.
