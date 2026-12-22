@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "implant-diffusion-sim"
-version = "0.0.1"
+version = "0.0.2"
 description = "Ion implantation, diffusion and transient enhanced diffusion in silicon"
 readme = "README.md"
 license = { file = "LICENSE" }
@@ -53,6 +53,10 @@ target-version = "py310"
 select = ["E", "F", "W", "I"]
 
 [tool.ruff.lint.per-file-ignores]
+"src/implant_diffusion/views.py" = ["E501"]
+"scripts/*site*.py" = ["E501", "E402"]
+"tests/test_site.py" = ["E501"]
+"tests/test_views.py" = ["E501"]
 # Lint debt carried over from the flat scripts; ignored rather than rewriting physics code in I1.
 "scripts/make_figures.py" = ["E402", "E501"]
 "src/implant_diffusion/extrinsic.py" = ["E501", "E731"]

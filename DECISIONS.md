@@ -367,3 +367,15 @@ The branches once named v0.01 and v0.02 (PRs #16, #17) are history and are calle
 Consequence: CHANGELOG headings [v0.0.1], [v0.0.0]; release tags v0.0.0 (main at PR #15) and v0.0.1; no code or number
 changes.
 Register: none.
+
+## D-52 implant: live page as a workbench with a validation tab, drawn from data (Dec 22)
+Context: the maintainer asked for a formal, research-grade page in place of the slider page and chose, from mock-ups, a
+workbench layout with a validation tab for all three repositories (Dec 21).
+Options: A restyle the page and keep the matplotlib images; B a data layer in the package (`views.py`, plain
+dictionaries) drawn by the page. Starting values: A empty until Pyodide loads; B computed at build time.
+Chosen: B and B. Design choice. The page then shows the package's own numbers at once, every number is testable
+without a browser, and matplotlib is not downloaded. The notebooks keep `interactive.py`.
+Consequence: new `views.py`, `viewkit.py`, `scripts/site_config.py`, `site/defaults.json` (built, not committed),
+`tests/test_views.py`; `scripts/make_site.py`, `tests/test_site.py` and `site/` are byte-identical in the three
+repositories. No model, constant or default changed.
+Register: none.
