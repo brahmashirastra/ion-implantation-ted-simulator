@@ -89,7 +89,7 @@ def test_furukawa_table_values_p_40_60_100keV():
     assert furukawa_sigma_x_um("phosphorus", 100) == 0.0393
     assert lateral.FURUKAWA_DX_ANGSTROM["arsenic"] == {100.0: 146.0}
     # Furukawa p.138 Table I(a), page image: B* (Eisen S_e) 857 A, the row its footnote says fits experiment;
-    # the LSS-stopping B row, 1267 A, is kept labelled (referee audit Dec 12, finding 7).
+    # the LSS-stopping B row, 1267 A, is kept labelled (referee audit 2026-12-12, finding 7).
     assert lateral.FURUKAWA_DX_ANGSTROM["boron"] == {100.0: 857.0}
     assert lateral.FURUKAWA_DX_BORON_LSS_ANGSTROM == {100.0: 1267.0}
 

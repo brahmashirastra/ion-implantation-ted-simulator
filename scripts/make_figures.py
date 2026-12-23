@@ -1089,7 +1089,7 @@ def _moments_cut(x, c, lo=0.020, hi=0.320):
 
 
 def _xj(x, c, bg=1e15):
-    """Junction against a 1e15 background, interpolated in log C (validation/suprem4gs, Dec 18 TED/OED comparison)."""
+    """Junction against a 1e15 background, interpolated in log C (suprem4gs TED/OED comparison of 2026-12-18)."""
     x, c = np.asarray(x), np.asarray(c)
     i = np.where(c < bg)[0]
     i = i[i > np.argmax(c)]

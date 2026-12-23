@@ -35,7 +35,7 @@ than hiding them.
 
 Two caveats, both stated in the example itself.
 
-  Intrinsic diffusivity is not really valid during the predeposition,
+  Intrinsic diffusivity is not strictly valid during the predeposition,
   since boron at solid solubility is far above ni at 950 C.
   Quantifying the correction needs ni at 950 C. That is now available
   through diffusivity.ni_intrinsic, but the correction is still not
@@ -131,7 +131,7 @@ def junction_depth_um(dt_cm2, surface_cm3, background_cm3):
 
 
 # Self-tests against the printed numbers of the well-design example,
-# walked the same way the example walks them. Each computed step is
+# followed in the order of the example. Each computed step is
 # checked against its printed value, then the next step continues from
 # the printed value rather than the computed one, so small differences
 # cannot accumulate down the chain.
@@ -253,7 +253,7 @@ def _selftest(check=lambda label: None):
 
     check("8")
     # Test 8: the caveat the example states about itself, now
-    # quantified. The book notes that intrinsic diffusivity is not really
+    # quantified. The book notes that intrinsic diffusivity is not strictly
     # valid during the predeposition, because boron at solid solubility
     # sits far above ni at 950 C. Every piece needed to size that is
     # now in place: ni_intrinsic supplies ni at 950 C, Table 7.3

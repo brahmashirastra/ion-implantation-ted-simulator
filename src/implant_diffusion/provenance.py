@@ -364,7 +364,7 @@ def _check_sourced(rec, rid, leaves, code_units, res):
         if not vb.get("ref") or "image" not in str(vb.get("method", "")):
             res.fail("INCOMPLETE", rid, "verified in print needs verified_by.ref and a page-image method")
     else:
-        res.fail("UNVERIFIED", rid, f"status {status!r}: nobody has read this number on the page image")
+        res.fail("UNVERIFIED", rid, f"status {status!r}: this number has not been read on the page image")
     _check_values(rec, rid, leaves, res, code_units)
 
 

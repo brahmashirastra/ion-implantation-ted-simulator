@@ -84,7 +84,7 @@ Exact constants (`T+273.15`, `k_B=8.617333e-5`), intrinsic, unless noted.
 - Fair D0 values, all Fahey values and the Haddara B energy are registry `unverified`.
 
 ## Acceptance (2026-12-02)
-Status set to accepted by Claude under the maintainer's delegation, 2026-12-02 (the maintainer asked for open items to be resolved on judgement from the plan's research). Basis: every benchmark row now has a source or a named own-calculation script, and each open item above is resolved as listed here. Tolerances: rows marked TBD, not stated or blank take the class in `specs/README.md` (Tolerance classes, from tcad-plan `notes/TOLERANCES.md`); stated tolerances are unchanged.
+Status set to accepted by the assistant under the maintainer's delegation, 2026-12-02 (the maintainer asked for open items to be resolved on judgement from the plan's research). Basis: every benchmark row now has a source or a named own-calculation script, and each open item above is resolved as listed here. Tolerances: rows marked TBD, not stated or blank take the class in `specs/README.md` (Tolerance classes, from tcad-plan `notes/TOLERANCES.md`); stated tolerances are unchanged.
 
 - C-05, C-27, C-21, C-30, C-06: as listed; default `icf`.
 - T-I3-1: own-calc D values and ratios take class T2.

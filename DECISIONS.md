@@ -20,7 +20,7 @@ Register: C-xx (or "new, proposed C-yy: <text>").
 ## Entries
 
 ## D-1 implant: Fahey P D0 value, 3.84 or 3.85
-Context: drafting I3. Vol I ch03 gives the Fahey 1989 P D0 as 3.84; appB says "as Fair" (3.85, ICF Table 7.3). The Fahey 1989 Table IV page (fahey1989 p88, read by an agent) prints 3.84 for P D0.
+Context: drafting I3. Vol I ch03 gives the Fahey 1989 P D0 as 3.84; appB says "as Fair" (3.85, ICF Table 7.3). The Fahey 1989 Table IV page (fahey1989 p88, read by the assistant) prints 3.84 for P D0.
 Options: A 3.84 (Fahey print); B 3.85 (Fair/ICF).
 Chosen: pending: maintainer decides. I3 lists both values as separate rows and tests the Fahey set against 3.84 only once settled.
 Consequence: I3 `fahey1989_suprem` P D0 benchmark skipped, naming this entry.
@@ -37,7 +37,7 @@ Register: C-45 (settled).
 ## D-3 implant: tolerance classes for rows Vol I leaves open
 Context: most I1-I8 benchmark rows say TBD or "not stated".
 Options: A ask per row; B one class table by row type (design choice).
-Chosen: B, the classes T1-T8 of `specs/README.md` (copied from tcad-plan `notes/TOLERANCES.md`). A stated tolerance always wins. Design choice by Claude under the maintainer's delegation, 2026-12-02.
+Chosen: B, the classes T1-T8 of `specs/README.md` (copied from tcad-plan `notes/TOLERANCES.md`). A stated tolerance always wins. Design choice by the assistant under the maintainer's delegation, 2026-12-02.
 Consequence: every TBD row in I1-I8 gets a class in the spec's Acceptance section.
 Register: none.
 
@@ -242,7 +242,7 @@ Register: none.
 
 ## D-31 implant: Okabe-Ito palette, thinner lines, weak figures redrawn
 Context: the maintainer selected the Okabe-Ito palette from four mockups, asked for vivid colours and thinner lines, and for the weak figures to be redone. `paperstyle.py` (identical in the oxidation repo) now carries the palette, `LW` 0.8 and `LW_THIN` 0.5, `CMAP` viridis and `tint()`; legends have no frame.
-Options: palette A Ink (greys with one accent), B Okabe-Ito, C Tol muted, D one blue ramp plus an accent. Figures A restyle only, B restyle and redraw the ones that read badly.
+Options: palette A Ink (greys with one accent), B Okabe-Ito, C Tol muted, D one blue ramp plus an accent. Figures A restyle only, B restyle and redraw the ones that are hard to read.
 Chosen: B Okabe-Ito and B redraw. Design choice. Every data line uses `ps.LW`, reference lines `ps.LW_THIN` (nothing above 1.0); light fills are `ps.tint` of a palette colour, masked regions stay light grey. Figures 1 and 14 use the shared widths with curve names at the curves (fig 14: compact legend in empty space). Figure 2 has lighter region tints and larger region names. Figure 3 is two panels (As, B), each overlaying both tilts. Figure 5 splits range and straggle into (a) and (b), the kurtosis moves to (c). Figure 6(b) has labelled contours coloured from viridis. Figure 8(b) is a timeline of the stages. Figure 9 is two panels: `icf` for four dopants, and every other set as a ratio to `icf`. Figure 10(a) stops at 10 nm. Figure 13 draws the experiment as a range marker with caps. Figure 16(a) names the carriers at the curves and moves the legend. The demos use viridis and thin lines. `make_figures.py` prints an overlap check of texts, legends and curves to stderr; it was empty for all 16 figures.
 Consequence: `docs/figures/fig01..fig16` and the three GIFs regenerated; README captions of figures 3, 5, 6, 8, 9 and 13 updated; `tests/data/figures_report_expected.txt` regenerated. Curve values for every curve that is still drawn are unchanged; the report differs only in limits, labels, captions and series layout (fig 8 row positions, fig 9 non-default sets now shown as ratios).
 Register: none.
@@ -337,12 +337,12 @@ Chosen: B for the handoff, A for the rate. `anneal_with_ted` refuses a record wh
 Consequence: the oxidation repo writes only f_I set `am82`, so its record is always refused and the AM82 comparison (IM-V3) still cannot run. `tests/test_oed_handoff.py`, `tests/test_wet_rate.py`.
 Register: C-49 stays open.
 
-## D-49 implant: the oxidation hand-off and the export format are frozen at v0.02 (Dec 18)
+## D-49 implant: the oxidation hand-off and the export format are frozen at v0.02 (2026-12-18)
 Context: the maintainer stops planned versions of the two process codes after v0.02 and starts the device code (2027-01-02). The device code reads what these two write, so the format has to hold still.
 Chosen: the structure-file export (schema 1.0 1-D, 1.1 2-D) and the accepted OED record fields (quantity, value, temperature_C, f_I_set, K_set, si_consumed_fraction; D-40) do not change without a new schema version and a DECISIONS entry. Later versions are small (v0.0N) and only for new data, bug fixes or the maintainer's decisions.
 Decided by: the maintainer (plan), recorded by the assistant.
 
-## D-50 implant: v0.01, v0.02 and the planned v0.03 ship as one v0.01; comparison data in the package (Dec 20)
+## D-50 implant: v0.01, v0.02 and the planned v0.03 ship as one v0.01; comparison data in the package (2026-12-20)
 Context: the maintainer asked to condense PRs #16 (v0.01) and #17 (v0.02) and to fold in the planned v0.03 (live-page
 upgrade; figures comparing printed results, SUPREM-IV and this package) as one release, v0.01, and to drop the README's
 framing as an ICF-only package. D-49 said "frozen at v0.02"; the frozen content is unchanged, now released as v0.01.
@@ -351,26 +351,26 @@ Chosen: one version, v0.01 = package 0.0.1. Reference data shipped in `src/impla
 loaded by `implant_diffusion.reference` (NIST SRM 2137 table and Hofker 1975 moments as byte-identical copies; SUPREM-IV
 moments and profiles; the oxidation package's OED supersaturation for dry 1000 C 60 min, stored so no repo imports
 another); never used as parameters. SUPREM-IV moments are measured from its whole printed profile with
-`moments.measure_moments` (as the Dec 18 table). README images at widths proportional to physical width (SINGLE 49 %,
+`moments.measure_moments` (as the 2026-12-18 table). README images at widths proportional to physical width (SINGLE 49 %,
 DOUBLE 100 %, GIFs 71 %); GIFs 1000 px wide; the 1 MB budget kept. The README names every model source and cites ICF
 only where an ICF equation or table is used.
 Decided by: the maintainer (one release, scope, README framing); the assistant (data location, widths: design choices).
 Consequence: Figures 17-19 and their report blocks (N_FIGURES 19); package 0.0.1; no model output changes.
 Register: none.
 
-## D-51 implant: release tags follow the package version, v0.0.N (Dec 21)
+## D-51 implant: release tags follow the package version, v0.0.N (2026-12-21)
 Context: D-50 named the releases v0.00 and v0.01 while the package is 0.0.0 and 0.0.1; the tag and the version read
 differently, and the v0.00 tag was first placed on the wrong commit.
 Options: A keep v0.0N; B tags equal to the package version, v0.0.0, v0.0.1.
-Chosen: B (proposed Dec 21; merging this entry is the maintainer's approval). Earlier entries keep their wording; v0.00 there means v0.0.0 and v0.01 means v0.0.1.
-The branches once named v0.01 and v0.02 (PRs #16, #17) are history and are called the Dec 18 work where text needs them.
+Chosen: B (proposed 2026-12-21; merging this entry is the maintainer's approval). Earlier entries keep their wording; v0.00 there means v0.0.0 and v0.01 means v0.0.1.
+The branches once named v0.01 and v0.02 (PRs #16, #17) are history and are called the 2026-12-18 work where text needs them.
 Consequence: CHANGELOG headings [v0.0.1], [v0.0.0]; release tags v0.0.0 (main at PR #15) and v0.0.1; no code or number
 changes.
 Register: none.
 
-## D-52 implant: live page as a workbench with a validation tab, drawn from data (Dec 22)
+## D-52 implant: live page as a workbench with a validation tab, drawn from data (2026-12-22)
 Context: the maintainer asked for a formal, research-grade page in place of the slider page and chose, from mock-ups, a
-workbench layout with a validation tab for all three repositories (Dec 21).
+workbench layout with a validation tab for all three repositories (2026-12-21).
 Options: A restyle the page and keep the matplotlib images; B a data layer in the package (`views.py`, plain
 dictionaries) drawn by the page. Starting values: A empty until Pyodide loads; B computed at build time.
 Chosen: B and B. Design choice. The page then shows the package's own numbers at once, every number is testable

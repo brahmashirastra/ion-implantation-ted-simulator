@@ -55,7 +55,7 @@ Replace the hard-wired `T+273.0` and `k_B=8.617e-5` (repo `diffusivity.py` `K_B_
 - Registry rows for k_B and T0 are `unverified` (CODATA web values not page-checked); status stays second-hand.
 
 ## Acceptance (2026-12-02)
-Status set to accepted by Claude under the maintainer's delegation, 2026-12-02 (the maintainer asked for open items to be resolved on judgement from the plan's research). Basis: every benchmark row now has a source or a named own-calculation script, and each open item above is resolved as listed here. Tolerances: rows marked TBD, not stated or blank take the class in `specs/README.md` (Tolerance classes, from tcad-plan `notes/TOLERANCES.md`); stated tolerances are unchanged.
+Status set to accepted by the assistant under the maintainer's delegation, 2026-12-02 (the maintainer asked for open items to be resolved on judgement from the plan's research). Basis: every benchmark row now has a source or a named own-calculation script, and each open item above is resolved as listed here. Tolerances: rows marked TBD, not stated or blank take the class in `specs/README.md` (Tolerance classes, from tcad-plan `notes/TOLERANCES.md`); stated tolerances are unchanged.
 
 - C-10: settled (D-4), `exact` default (kB 8.617333262e-5 eV/K, T + 273.15; CODATA 2022 card, codata2022 p1, read 2026-12-02: registry rows now verified-image).
 - T-I2-1: exact-mode 1.42e-15 row and the -0.7 % / -0.5 % rows take class T2 (quoted digits); the book row keeps Vol I's 2.5 % (T3).

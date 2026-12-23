@@ -1,4 +1,4 @@
-"""Nonsense inputs are refused, and a dose at the amorphization threshold warns (D-38). One case per bound."""
+"""Invalid inputs are refused, and a dose at the amorphization threshold warns (D-38). One case per bound."""
 import warnings
 
 import numpy as np
@@ -33,7 +33,7 @@ BAD = [
 
 
 @pytest.mark.parametrize("call", BAD, ids=range(len(BAD)))
-def test_nonsense_input_is_refused(call):
+def test_invalid_input_is_refused(call):
     with pytest.raises(ValueError):
         call()
 
@@ -49,7 +49,7 @@ def _anneal(dose, **kw):
 
 def test_amorphizing_dose_warns_and_reports_threshold():
     """Boron at room temperature: Hofker 1975 p.11 (PDF p.19), a continuous amorphous layer needs > 1e17 cm^-2;
-    eq 8.34's 1.6e15 is Hofker's 77 K value, so 3e15 must not warn (referee audit Dec 12, finding 5)."""
+    eq 8.34's 1.6e15 is Hofker's 77 K value, so 3e15 must not warn (referee audit 2026-12-12, finding 5)."""
     with pytest.warns(AmorphizingDoseWarning):
         info = _anneal(1e17)
     assert info["amorphization_dose_cm2"] == 1e17

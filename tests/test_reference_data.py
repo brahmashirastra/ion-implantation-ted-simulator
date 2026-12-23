@@ -1,5 +1,5 @@
 """The reference data shipped in the package (data/reference/) are byte-identical copies of their originals, and the
-SUPREM-IV files reproduce the Dec 18 comparison numbers."""
+SUPREM-IV files reproduce the 2026-12-18 comparison numbers."""
 import csv
 from importlib import resources
 from pathlib import Path
@@ -30,7 +30,7 @@ def test_measurements_load():
 
 
 def test_suprem_moments_reproduce_v001():
-    """validation/suprem4gs/implant_comparison.csv (Dec 18 runs), compared to its printed digits."""
+    """validation/suprem4gs/implant_comparison.csv (2026-12-18 runs), compared to its printed digits."""
     n = 0
     for r in csv.DictReader((ROOT / "validation" / "suprem4gs" / "implant_comparison.csv").open()):
         if r["group"] != "IM-R":
@@ -51,7 +51,7 @@ def _xj(x, c, bg=1e15):
     return float(np.interp(np.log(bg), [np.log(c[k]), np.log(c[k - 1])], [x[k], x[k - 1]]))
 
 
-@pytest.mark.parametrize("case,xj_um", [          # validation/suprem4gs/ted_oed_result.md (Dec 18)
+@pytest.mark.parametrize("case,xj_um", [          # validation/suprem4gs/ted_oed_result.md (2026-12-18)
     ("inert30_fermi", 0.4553), ("inert30_twodim", 0.4557), ("inert30_twodim_damage", 0.4560),
     ("inert30_fullcpl_damage", 0.4555), ("dry60_fermi", 0.5737), ("dry60_twodim", 1.0402)])
 def test_suprem_anneals_reproduce_v002(case, xj_um):

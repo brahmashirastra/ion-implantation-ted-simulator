@@ -40,7 +40,7 @@ unsourced, and names the project boundary.
 | `lateral.py` | Two-dimensional masked implant, separable erfc edge and opening; Gibbons lateral straggle (default), Furukawa, Hobler, flagged placeholder (I5) | Mask edge at half peak to 1e-12; Furukawa P 50 keV 21.2 nm |
 | `solvers/` | Graded finite-volume Crank-Nicolson solver with backward-Euler start-up; time-dependent D multiplier (I6, I7) | Dose conserved to 1e-12; observed order 2.00; agrees with the explicit solver to 1e-6 of peak |
 | `export.py` | `structure.h5` + JSON sidecar for the device repo, and its reader (I9) | The six file invariants of the suite contract; round trip exact |
-| `reference.py` | Comparison data only, never parameters: NIST SRM 2137 SIMS table, Hofker 1975 moments, SUPREM-IV.GS 1993 moments and anneal profiles, the oxidation package's stored OED supersaturation | Every Dec 18 SUPREM-IV number (tests/test_reference_data.py) |
+| `reference.py` | Comparison data only, never parameters: NIST SRM 2137 SIMS table, Hofker 1975 moments, SUPREM-IV.GS 1993 moments and anneal profiles, the oxidation package's stored OED supersaturation | Every 2026-12-18 SUPREM-IV number (tests/test_reference_data.py) |
 
 ## Constants modes
 
@@ -135,7 +135,7 @@ interpolation in between. Table 8.1 averages 19.5 percent range error
 against measurement at 10 keV and 2.5 percent above it, with the sign
 changing between species at the floor. So the 10 keV entries deserve
 caution even where they are used directly, and the degradation explains
-why extrapolating past them goes so badly.
+the large errors when extrapolating past them.
 
 **Dose is delivered rather than implanted.** Light ions reflect off the
 surface at low energy, and the runs measure it: boron loses 8.3 percent
@@ -192,7 +192,7 @@ shows where each one runs out; the local TRIM results (fig05), which show what e
 10 keV costs and how the kurtosis estimate reads against measurement; the damage figure (fig08), which puts the
 amorphization threshold and the stopping time beside the implant they bound; and the solver start-up (fig12).
 
-Implant panels show no channeling tails. Gaussian and Pearson curves cannot produce one, so their absence is honest
+Implant panels show no channeling tails. Gaussian and Pearson curves cannot produce one, so their absence is a limit of these forms
 rather than a modelling choice; the book's corresponding plots are Monte Carlo simulations into crystalline silicon.
 The concentration-dependent panel of fig11 normalizes each case to the same surface diffusivity, so it compares
 shapes, not depths.

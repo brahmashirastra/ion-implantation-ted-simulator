@@ -19,8 +19,8 @@ Sources.
     the joined half-Gaussian limit.
   Dose scaling: Athena eq 3-191 and SRIM eq 12, C(x) = dose * f(x).
 
-Why not just a Gaussian? Two parameters, always symmetric. Real
-implants lean, so they need the four-parameter Pearson family to
+A Gaussian has two parameters and is always symmetric. Real
+implants are skewed, so they need the four-parameter Pearson family to
 carry skewness and kurtosis. The Gaussian stays as a baseline and as
 the shallow-diffusion limit.
 
@@ -979,8 +979,8 @@ def _selftest(check=lambda label: None):
     assert abs(m1["dose_cm2"] - dose) / dose < 1e-3
 
     check("4c")
-    # Test 4c: type VI round trip. One power-law tail, so bury it deep
-    # enough that the tail dies before reaching the surface. Otherwise
+    # Test 4c: type VI round trip. One power-law tail, so place it deep
+    # enough that the tail decays before reaching the surface. Otherwise
     # the measurement clips it and the moments do not come back.
     g6 = -0.85
     floor6 = beta_type_iv_floor(g6)
@@ -1086,7 +1086,7 @@ def _selftest(check=lambda label: None):
     # Test 4h: type III, on its own line. Ashworth eq 14 exists because
     # b2 vanishes at beta = 3 + 1.5 gamma^2, taking the type IV
     # exponent -1/(2 b2) to infinity with it. Check that the dedicated
-    # builder round-trips there, and that the type IV builder really
+    # builder round-trips there, and that the type IV builder
     # does fail on the line, which is why eq 14 is carried.
     g3 = -0.5
     b3 = 3.0 + 1.5 * g3 ** 2

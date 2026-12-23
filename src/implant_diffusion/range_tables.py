@@ -24,7 +24,7 @@ ever mixes them.
 4. Ashworth (1990) figure captions. Complete four-moment sets for
    four specific implants, the only fully specified Pearson anchors.
 
-Why carry SRIM at all? ICF cites Gibbons as reference [8.5] for Table
+Reason for carrying SRIM: ICF cites Gibbons as reference [8.5] for Table
 8.1, yet the two disagree by up to 46 percent on straggle. SRIM was
 run to see which sits closer to modern data. The answer is species
 dependent; PROVENANCE.md says what could and could not be
@@ -294,7 +294,7 @@ def build_implant_profile_joined(x_um, species: str, energy_kev: float,
     section 4.3 needs no fourth moment. The Pearson path, by contrast,
     has to manufacture beta from the eq 11 fit.
 
-    Use this when the honest sourcing matters more than having a
+    Use this when full sourcing matters more than having a
     Pearson curve. Use build_implant_profile_gibbons when a Pearson
     type is wanted and the eq 11 estimate is acceptable.
     """
@@ -1043,9 +1043,9 @@ def _selftest(check=lambda label: None):
     check("19")
     # Test 19: the low-energy band. Printed tables here stop at 10 keV,
     # which is above the whole modern low-energy implant range, so the
-    # question is whether the tables can simply be run off the bottom.
+    # question is whether the tables can be extrapolated below that floor.
     # They cannot: fitting the four lowest tabulated points and
-    # evaluating below them misses the measured runs badly, and the
+    # evaluating below them misses the measured runs by a wide margin, and the
     # sign of the miss is not even consistent between species. That is
     # the case for carrying the runs rather than extrapolating.
     worst_ex = 0.0
@@ -1085,8 +1085,8 @@ def _selftest(check=lambda label: None):
 
     check("21")
     # Test 21: are the low-energy moments binned? Every low-energy run
-    # used a 5000 A layer against ranges of 35 to 229 A, which looks
-    # like it should ruin the resolution. It does not, and the runs
+    # used a 5000 A layer against ranges of 35 to 229 A, which might be
+    # expected to degrade the resolution. It does not, and the runs
     # settle it without needing the manual, which is a scanned document
     # here with no searchable text.
     #
@@ -1152,9 +1152,9 @@ def _selftest(check=lambda label: None):
     # sits within a few percent of measurement, and at its 10 keV floor
     # it is off by 12 to 34 percent depending on species, with the sign
     # changing between them. The table degrades toward its own bottom
-    # row. That is consistent with how badly extrapolating past that
-    # row goes in test 19, and it is a reason to treat the 10 keV
-    # entries as the weakest thing Table 8.1 prints.
+    # row. That is consistent with the large errors when extrapolating
+    # past that row in test 19, and it is a reason to treat the 10 keV
+    # entries as the least reliable in Table 8.1.
     overlap = [(s, e) for (s, e) in TRIM_RUNS
                if e in TABLE_8_1_NM.get(s, {})]
     assert len(overlap) == 5, sorted(overlap)

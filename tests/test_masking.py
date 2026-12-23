@@ -103,7 +103,7 @@ def test_lateral_decades_scale_linearly_with_dRperp():
             assert abs(d_s - scale * d_nm) <= 1e-10 * d_nm
 
 
-# Referee audit, Dec 12, findings 2 and 3. Expectations by construction, not from the code's output:
+# Referee audit, 2026-12-12, findings 2 and 3. Expectations by construction, not from the code's output:
 # eq 8.19 is the whole oxide loss, so the dose in the silicon equals it (one loss, not two), and the
 # silicon-equivalent thickness is t_ox Rp_Si / Rp_SiO2 with both ranges from the same Gibbons tables.
 

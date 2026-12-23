@@ -1,5 +1,5 @@
 """An external supersaturation (oxidation-enhanced diffusion) acts for the duration it is given, as its own phase
-beside the implant's eq 8.43 transient (referee audit Dec 12, finding 1: before the fix it lasted only tau).
+beside the implant's eq 8.43 transient (referee audit 2026-12-12, finding 1: before the fix it lasted only tau).
 
 Expectation by derivation, not from the code's output: for boron, f_I = 1 (ICF Table 7.4), so eq 7.52 with the
 frozen vacancy model gives D_eff = D* S. With the excesses of the transient (S_ted for tau) and the external

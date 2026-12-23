@@ -43,7 +43,7 @@ SQRT2 = math.sqrt(2.0)
 # Registry imp.furukawa.dX.* (VERIFIED VR#27). Only these five entries are transcribed.
 # Boron has two rows on that page: B, with LSS electronic stopping (1267 A at 100 keV), and B*, with Eisen's
 # experimental electronic stopping (857 A), which the footnote says fits the measured boron range. The B* row is
-# used (Track default, referee audit Dec 12 finding 7; page image read Dec 12): it also matches Gibbons
+# used (Track default, referee audit 2026-12-12 finding 7; page image read 2026-12-12): it also matches Gibbons
 # dR_perp/sqrt(2) = 851 A, where the B row was 48 % high. The B row is kept below, labelled, unused.
 FURUKAWA_DX_ANGSTROM = {
     "phosphorus": {40.0: 175.0, 60.0: 249.0, 100.0: 393.0},

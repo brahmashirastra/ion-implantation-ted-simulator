@@ -19,7 +19,7 @@ can be summarized by moments the same way any distribution can.
         Straggle: standard deviation about Rp.
 
   8.12  gamma = [ integral (x - Rp)^3 C(x) dx ] / (Q dRp^3)
-        Skewness, dimensionless. Which way the profile leans.
+        Skewness, dimensionless. Direction of the asymmetry.
           gamma < 0  tail toward the surface (light ions, boron)
           gamma = 0  symmetric, a Gaussian
           gamma > 0  tail toward the bulk (heavy ions)

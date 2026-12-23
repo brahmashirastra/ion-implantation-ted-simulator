@@ -62,7 +62,7 @@ Add `lateral.py`: the separable 2D masked-implant model (depth profile times a l
 - The 31 nm "dR_perp" of the blueprint has no source; it is not a parameter of this spec, only the flagged placeholder input of the F9 figure.
 
 ## Acceptance (2026-12-02)
-Status set to accepted by Claude under the maintainer's delegation, 2026-12-02 (the maintainer asked for open items to be resolved on judgement from the plan's research). Basis: every benchmark row now has a source or a named own-calculation script, and each open item above is resolved as listed here. Tolerances: rows marked TBD, not stated or blank take the class in `specs/README.md` (Tolerance classes, from tcad-plan `notes/TOLERANCES.md`); stated tolerances are unchanged.
+Status set to accepted by the assistant under the maintainer's delegation, 2026-12-02 (the maintainer asked for open items to be resolved on judgement from the plan's research). Basis: every benchmark row now has a source or a named own-calculation script, and each open item above is resolved as listed here. Tolerances: rows marked TBD, not stated or blank take the class in `specs/README.md` (Tolerance classes, from tcad-plan `notes/TOLERANCES.md`); stated tolerances are unchanged.
 
 - C-13 and C-41: settled (D-5). The Gibbons lateral column is 1.425-1.430 x Furukawa <dX> for P at 40, 60, 100 keV (sqrt 2 within 1.1 %; gibbons1975_si_sheets p24 read from the page image 2026-12-02), so Gibbons gives the radial dR_perp; the Cartesian sigma in the erfc is dR_perp/sqrt(2) (Furukawa p.142). Default lateral source: Gibbons column / sqrt(2); Hobler is a named alternative only after a second reading of its Tables 3, 4, 6 (not part of I5 acceptance).
 - C-42: SRIM lateral numbers not used.

@@ -106,7 +106,7 @@ def silicon_equivalent_thickness_um(t_ox_um, species, energy_kev):
 
     Both ranges come from Gibbons, the silicon one from the silicon sheets
     and the oxide one from the dioxide sheets, at the same energy, so the
-    ratio is taken within one stopping model. (Before Dec 12 the code
+    ratio is taken within one stopping model. (Before 2026-12-12 the code
     divided the ICF Table 8.1 silicon range by the Gibbons oxide range,
     which made t_eq 12-69 % too large, most for antimony; referee audit
     finding 3.) The caller subtracts t_eq from whichever silicon range
@@ -135,7 +135,7 @@ def screen_oxide_profile(x_um, species, energy_kev, dose_cm2, t_ox_um):
     t_ox, by eq 8.19. That dose is the oxide's whole loss, so the shifted
     Gaussian is normalised to it on x >= 0; the part of the shifted shape
     that would sit at x < 0 is the oxide again and is not taken a second
-    time. (Before Dec 12 it was, cutting As 50 keV through 20 nm by a
+    time. (Before 2026-12-12 it was, cutting As 50 keV through 20 nm by a
     further 29 %; referee audit finding 2.)
 
     Returns (concentration array, info). info carries the equivalent
@@ -289,7 +289,7 @@ def _selftest(check=lambda label: None):
     expected = 0.5 * math.erfc(rp_ox0 / (math.sqrt(2.0) * drp_ox0))
     assert abs(i_thin["Rp_shifted_um"] - rp_bare) / rp_bare < 1e-6
     assert abs(above_surface - expected) < 1e-9
-    # Since Dec 12 the profile in the silicon carries the eq 8.19 dose
+    # Since 2026-12-12 the profile in the silicon carries the eq 8.19 dose
     # (normalised on x >= 0, one oxide loss), so the shape is the bare one
     # scaled to that dose.
     bare = gaussian_profile(xs, 1.0, rp_bare, drp_bare)

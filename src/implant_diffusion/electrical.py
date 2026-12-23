@@ -642,7 +642,7 @@ def _selftest(check=lambda label: None):
     # spreading the same dopant over more depth drops the local
     # concentration, and eq 1 raises the mobility there. With a
     # constant mobility this number would not move at all, which is
-    # the clearest statement of what the doping dependence buys.
+    # the clearest statement of what the doping dependence adds.
     assert rs1 < rs0
 
     print("self-test OK: eq 7.4 reduces to eq 7.3 when doping is "

@@ -63,7 +63,7 @@ Keep the explicit solver (`solver.py`) as the verification reference and add `so
 - The prototype is not repository code; Vol I ch03 says the engine solver "must reproduce it" but gives no reproduction tolerance (same T-I6-1).
 
 ## Acceptance (2026-12-02)
-Status set to accepted by Claude under the maintainer's delegation, 2026-12-02 (the maintainer asked for open items to be resolved on judgement from the plan's research). Basis: every benchmark row now has a source or a named own-calculation script, and each open item above is resolved as listed here. Tolerances: rows marked TBD, not stated or blank take the class in `specs/README.md` (Tolerance classes, from tcad-plan `notes/TOLERANCES.md`); stated tolerances are unchanged.
+Status set to accepted by the assistant under the maintainer's delegation, 2026-12-02 (the maintainer asked for open items to be resolved on judgement from the plan's research). Basis: every benchmark row now has a source or a named own-calculation script, and each open item above is resolved as listed here. Tolerances: rows marked TBD, not stated or blank take the class in `specs/README.md` (Tolerance classes, from tcad-plan `notes/TOLERANCES.md`); stated tolerances are unchanged.
 
 - C-32: settled, four half-steps default.
 - T-I6-1: TBD rows take T2 on their quoted value ("about -0.035": -0.035 +/- 0.0005; "about 3.8": +/- 0.05); erfc and spreading-law matches take the explicit solver's stated 0.01 % above 1e-3 Cs. The n=1024 error table is reproduced by the prototype script only; the engine asserts the order and ratio rows.

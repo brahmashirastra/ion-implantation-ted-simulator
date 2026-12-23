@@ -1,4 +1,4 @@
-"""Input refusals: nonsense inputs raise ValueError instead of returning a number (D-38).
+"""Input refusals: invalid inputs raise ValueError instead of returning a number (D-38).
 
 These are physical bounds only (sign, finiteness, the silicon melting point). They are not the fitted
 ranges of the parameter sets; a set that prints a range refuses it itself.

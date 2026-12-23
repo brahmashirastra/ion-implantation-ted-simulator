@@ -53,7 +53,7 @@ One release for the work first planned as three (branches v0.01 and v0.02, PRs #
   or Si-consumption basis (D-40); works with the D-45 duration argument.
 - `tests/test_l0_solver_order.py`: the explicit solver is second order in space (observed 2.00).
 - `tests/test_reference_data.py`: shipped reference copies identical to their originals; SUPREM-IV data reproduce
-  the Dec 18 numbers.
+  the 2026-12-18 numbers.
 
 ### Changed
 - `PROVENANCE.md` Sources is now a table of every work the code, data, tests, figures and README cite (33 rows), with
@@ -70,7 +70,7 @@ One release for the work first planned as three (branches v0.01 and v0.02, PRs #
 ### Fixed
 - Figure 3 report caption said "vermillion" for the magenta 0-degree curves.
 - Figure 13: the key covered the supersaturation curve.
-- `ruff check .` failed on two Dec 18 files (`tests/test_l0_solver_order.py`, `nist_compare.py`), so CI on the Dec 18
+- `ruff check .` failed on two 2026-12-18 files (`tests/test_l0_solver_order.py`, `nist_compare.py`), so CI on the 2026-12-18
   branch would have failed.
 
 ## [v0.0.0] - 2026-12-12 (everything below, up to PR #15)
@@ -84,7 +84,7 @@ One release for the work first planned as three (branches v0.01 and v0.02, PRs #
 ### Added
 - Provenance records for every constant and a checker that rebuilds each chain from the printed text (`scripts/check_provenance.py`); unit-typed functions in `typed.py` (pint); SymPy re-derivations in `tests/derivations/`; source uncertainties carried into results (`uncertainty.py`). New dependencies pyyaml and pint; sympy in `dev`. D-35.
 
-- Nonsense inputs (negative doses or times, zero straggle, temperatures above the silicon melting point and others) now raise `ValueError`; `anneal_with_ted` warns with `AmorphizingDoseWarning` at amorphizing doses and reports `amorphization_dose_cm2`; the live TED panel says so in its title. D-38.
+- Invalid inputs (negative doses or times, zero straggle, temperatures above the silicon melting point and others) now raise `ValueError`; `anneal_with_ted` warns with `AmorphizingDoseWarning` at amorphizing doses and reports `amorphization_dose_cm2`; the live TED panel says so in its title. D-38.
 
 ### Added
 - Comparison with Hofker's 1975 boron measurements (`tests/test_validation_hofker.py`), `LIMITATIONS.md`, `DISPUTES.md`. D-39.

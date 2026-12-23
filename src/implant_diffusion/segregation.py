@@ -224,7 +224,7 @@ def diffuse_with_moving_interface(x_um, c0_cm3, d_cm2s, time_s, species,
     Anneal a profile while the Si/SiO2 interface advances into the wafer.
 
     The other solver here holds the interface still. A growing oxide does
-    not: it eats silicon, so the boundary sweeps through the dopant profile.
+    not: it consumes silicon, so the boundary sweeps through the dopant profile.
     That is what produces the pile-up of figure 7.21, which a static
     interface cannot show at all.
 

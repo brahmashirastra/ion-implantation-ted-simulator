@@ -56,7 +56,7 @@ Each row: every numbered check of the module passes with its own printed toleran
 - Self-test counts above are copied from Vol I ch03; the count test must be written against the code, not against this table, if they differ (report, do not edit assertions).
 
 ## Acceptance (2026-12-02)
-Status set to accepted by Claude under the maintainer's delegation, 2026-12-02 (the maintainer asked for open items to be resolved on judgement from the plan's research). Basis: every benchmark row now has a source or a named own-calculation script, and each open item above is resolved as listed here. Tolerances: rows marked TBD, not stated or blank take the class in `specs/README.md` (Tolerance classes, from tcad-plan `notes/TOLERANCES.md`); stated tolerances are unchanged.
+Status set to accepted by the assistant under the maintainer's delegation, 2026-12-02 (the maintainer asked for open items to be resolved on judgement from the plan's research). Basis: every benchmark row now has a source or a named own-calculation script, and each open item above is resolved as listed here. Tolerances: rows marked TBD, not stated or blank take the class in `specs/README.md` (Tolerance classes, from tcad-plan `notes/TOLERANCES.md`); stated tolerances are unchanged.
 
 - C-10: settled (D-4): `exact` is the default; the port keeps `book_examples` only in tests that reproduce printed worked examples, with unchanged assertions.
 - C-22: settled: no cross-repo import.

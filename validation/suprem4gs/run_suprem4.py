@@ -10,7 +10,7 @@ Writes, in src/implant_diffusion/data/reference/:
   1e14 cm^-2) for B, P and As at 10-200 keV, measured with implant_diffusion.moments.measure_moments.
 - suprem4gs_profiles.csv: SUPREM-IV depth profiles: the NIST SRM 2137 case (B 50 keV 1e15), and boron 30 keV 1e14
   into 1e15 phosphorus before and after 1000 C anneals (inert 30 min: method fermi, two.dim, two.dim + damage,
-  full.cpl + damage; dry O2 60 min: method fermi, two.dim), the decks of the Dec 18 TED/OED comparison.
+  full.cpl + damage; dry O2 60 min: method fermi, two.dim), the decks of the 2026-12-18 TED/OED comparison.
 - oed_handoff_1000C_60min.json: the oxidation package's mean interstitial supersaturation for dry 1000 C, 60 min
   (thin set icf_massoud), the number the OED comparison passes to anneal_with_ted.
 Code-against-code data: model-form spread, not measurements, never used as parameters by the package.
@@ -56,7 +56,7 @@ region silicon xlo=top xhi=bottom
 bound exposed xlo=top xhi=top
 init phosphorus conc=1e15 orient=100
 """
-# The six decks of the Dec 18 TED/OED comparison (tcad-plan research/1218/v002/run_s4_ted_oed.py), unchanged.
+# The six decks of the 2026-12-18 TED/OED comparison (tcad-plan research/1218/v002/run_s4_ted_oed.py), unchanged.
 ANNEALS = {
     "inert30_fermi": ("", "fermi", "diffuse time=30 temp=1000"),
     "inert30_twodim": ("", "two.dim", "diffuse time=30 temp=1000"),

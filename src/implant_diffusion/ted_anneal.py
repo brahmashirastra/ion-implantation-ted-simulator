@@ -315,7 +315,7 @@ def _amorphization_check(sp, dose_cm2, depth_cm):
 
     Phosphorus and arsenic use eq 8.34 (100 keV nuclear stopping). Boron uses Hofker 1975 p.11's room-temperature
     bound, > 1e17 cm^-2: eq 8.34's 1.6e15 is the 77 K value for boron (no dynamic annealing), so warning from it
-    at room temperature was wrong (referee audit Dec 12, finding 5)."""
+    at room temperature was wrong (referee audit 2026-12-12, finding 5)."""
     nsn = _NSN_100KEV.get(sp)
     if nsn is None:
         return None
@@ -450,9 +450,9 @@ def anneal_with_ted(x_um, c0_cm3, species, temp_c, time_s, rp_cm,
     supersaturation_override is a supersaturation supplied from outside,
     and supersaturation_duration_s is how long it acts, counted from the
     start of this anneal; the two go together and an override without a
-    duration is refused. Eq 7.52 does not care where an interstitial excess
-    comes from, so the same machinery anneals under a perturbation this
-    project does not model, provided somebody else quantifies it. The
+    duration is refused. Eq 7.52 does not depend on the origin of an interstitial
+    excess, so the same machinery anneals under a perturbation this
+    project does not model, provided it is quantified elsewhere. The
     Deal-Grove oxidation project reports the supersaturation a growing
     oxide injects; passing it here with the oxidizing step's length gives
     oxidation-enhanced diffusion. Set vacancy_model to "steady_state" when
@@ -465,7 +465,7 @@ def anneal_with_ted(x_um, c0_cm3, species, temp_c, time_s, rp_cm,
     That superposition is a stated assumption (the excesses come from
     independent sources and recombination is not modelled), not a printed
     equation; when tau is far shorter than the oxidation, as for boron at
-    1000 C, the overlap changes little. Before Dec 12 the override replaced
+    1000 C, the overlap changes little. Before 2026-12-12 the override replaced
     the eq 8.43 value and so lasted only tau (0.75 s for boron 1e14 30 keV
     at 1000 C), which left oxidation-enhanced diffusion out (referee audit
     finding 1).
@@ -749,9 +749,9 @@ def _selftest(check=lambda label: None):
     # Run on a coarser grid for one second rather than ten. The two
     # enhancements multiply here, so D reaches a few times 10^4 of
     # intrinsic, and an explicit scheme under eq 7.38 needs a step to
-    # match. That cost is the honest price of the coupling, and it is
+    # match. That cost is inherent in the coupling, and it is
     # the practical argument for an implicit solver if this path is
-    # ever used in anger.
+    # used for production runs.
     xh = np.linspace(0.0, 0.4, 401)
     dose_hi = 1e15
     c_hi, _ = build_implant_profile(xh, "boron", 10.0, dose_hi)
@@ -821,7 +821,7 @@ def _selftest(check=lambda label: None):
     # Test 11: the two vacancy models, and how little the choice matters.
     # Eq 7.60 is the long-time limit and the transient never reaches it,
     # which is why "frozen" is the default, but the spread between them is
-    # the honest measure of what the unsourced choice costs.
+    # the measure of what the unsourced choice costs.
     spread = {}
     for sp in ("boron", "arsenic", "antimony"):
         a = anneal_with_ted(x, c0, sp, 1000.0, 10.0, rp_cm, 5e13,

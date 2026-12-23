@@ -97,14 +97,14 @@ NSN_B_100KEV_GIBBONS = 31.45         # keV/um
 
 # Eq 8.34 counts deposited energy only, with no dynamic annealing during the
 # implant, so it is a low-temperature limit. For boron that matters:
-# Hofker 1975 p.11 (PDF p.19, read Dec 12) finds a continuous amorphous
+# Hofker 1975 p.11 (PDF p.19, read 2026-12-12) finds a continuous amorphous
 # layer at 77 K at 1e15 cm^-2, but at room temperature "a dose of > 1e17
 # ions cm^-2 is required", because defects recombine and diffuse out of
 # light-ion cascades (and the damage is dose-rate dependent). Eq 8.34 with
 # the Gibbons stopping gives 1.6e15, the 77 K behaviour. The room-temperature
 # check for boron therefore uses Hofker's bound, a lower limit ("> 1e17").
 # No printed room-temperature value is carried for P, As or Sb; their eq 8.34
-# values may also be low at room temperature (referee audit Dec 12, finding 5).
+# values may also be low at room temperature (referee audit 2026-12-12, finding 5).
 BORON_AMORPHIZATION_RT_CM2 = 1.0e17  # Hofker 1975 p.11, room temperature, lower bound
 
 
@@ -234,7 +234,7 @@ def _selftest(check=lambda label: None):
 
     check("2")
     # Test 2: cascade arithmetic, with the range coming from Table 8.1
-    # rather than being typed in. The example reads 23 nm, about 90
+    # rather than entered by hand. The example reads 23 nm, about 90
     # planes, about 333 eV each. range_tables gives 22.6 nm.
     rp_um, _ = range_statistics("arsenic", 30.0)
     rp_nm = rp_um * 1e3
@@ -338,7 +338,7 @@ def _selftest(check=lambda label: None):
     assert not is_amorphizing(used, NSN_P_100KEV_GIBBONS)
     assert used / phi_p < 0.5
     # Arsenic at the same energy and dose is the other side of the
-    # line, which is why the caveat exists at all.
+    # line, which is why the caveat exists.
     assert is_amorphizing(used, NSN_AS_100KEV_GIBBONS)
     print(f"    arsenic at the same energy and dose does cross it, "
           f"threshold {amorphization_dose_cm2(NSN_AS_100KEV_GIBBONS):.2e}"

@@ -62,7 +62,7 @@ Make mobility a named set in `electrical.py`: `caughey_thomas1967` (legacy defau
 - C-11, C-31: doping above 1e20 is outside the project's validity (`PROVENANCE.md` "Where the doping limits apply").
 
 ## Acceptance (2026-12-02)
-Status set to accepted by Claude under the maintainer's delegation, 2026-12-02 (the maintainer asked for open items to be resolved on judgement from the plan's research). Basis: every benchmark row now has a source or a named own-calculation script, and each open item above is resolved as listed here. Tolerances: rows marked TBD, not stated or blank take the class in `specs/README.md` (Tolerance classes, from tcad-plan `notes/TOLERANCES.md`); stated tolerances are unchanged.
+Status set to accepted by the assistant under the maintainer's delegation, 2026-12-02 (the maintainer asked for open items to be resolved on judgement from the plan's research). Basis: every benchmark row now has a source or a named own-calculation script, and each open item above is resolved as listed here. Tolerances: rows marked TBD, not stated or blank take the class in `specs/README.md` (Tolerance classes, from tcad-plan `notes/TOLERANCES.md`); stated tolerances are unchanged.
 
 - C-07: settled for this repo (D-6): Masetti boron alpha 0.719 and p_c 9.23e16 are labelled `own calculation` (inferred from the printed 160.3 because the print is blotted); B C_s 6.10e20 and As C_s 3.43e20 as listed.
 - T-I8-1: Masetti and CT-at-1e18 rows take T2.

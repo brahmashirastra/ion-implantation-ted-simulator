@@ -135,7 +135,7 @@ def retardation_window(species):
     slower than its intrinsic rate, rather than faster.
 
     An interstitial excess helps a dopant that moves by interstitials and
-    hurts one that moves by vacancies, because eq 7.60 says the excess
+    slows one that moves by vacancies, because eq 7.60 says the excess
     consumes them. Setting eq 7.52 to unity with C_V/C_V* = 1/S gives
 
         f_I S^2 - S + f_V = 0
