@@ -88,7 +88,7 @@ Status set to accepted by Claude under the maintainer's delegation, 2026-12-02 (
 
 - C-05, C-27, C-21, C-30, C-06: as listed; default `icf`.
 - T-I3-1: own-calc D values and ratios take class T2.
-- T-I3-2: settled by the maintainer (2026-12-01, "use the published one, 3.84"), D-2, register C-45: `fahey1989_suprem` P D0 = 3.84.
+- T-I3-2: settled by the maintainer (2026-12-01: adopt the published value, 3.84), D-2, register C-45: `fahey1989_suprem` P D0 = 3.84.
 - T-I3-3: the Haddara overlay refuses outside the temperature range read on the paper's page; until that page is read in the I3 task, only the boron overlay is enabled and the P low-T fit is not exposed (D-7).
 - Unverified registry values (Fair D0, Fahey, Haddara energy) are labelled second-hand in PROVENANCE; tests assert T1 against the registry digits, not a verification claim.
 
