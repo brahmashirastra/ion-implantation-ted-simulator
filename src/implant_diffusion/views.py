@@ -247,10 +247,11 @@ def mask_edge(species="phosphorus", energy_kev=50.0, dose_cm2=1e15, lateral_sour
     xl = np.linspace(-half - reach, half + reach, 161)
     c, info = masked_implant_2d(xl, gaussian_profile(y, dose, rp, drp), source=src, **({"a_um": half} if half > 0 else {}), **lat)
     rel = c / c.max()
-    ser = [vk.image(xl * 1e3, y * 1e3, 1.0 + np.log10(np.maximum(rel, 1e-6)) / 6.0, "concentration, six decades from white to blue")]
-    for level, role, name in ((0.5, "model", "half the peak"), (1e-1, "c1", "10⁻¹"), (1e-2, "c2", "10⁻²"), (1e-3, "c3", "10⁻³")):
+    ser = [vk.image(xl * 1e3, y * 1e3, 1.0 + np.log10(np.maximum(rel, 1e-6)) / 6.0, "concentration, six decades from white to magenta")]
+    for level, role, name, f in ((0.5, "model", "half the peak", 0.825), (1e-1, "c1", "10⁻¹", 0.65), (1e-2, "c2", "10⁻²", 0.475),
+                                 (1e-3, "c3", "10⁻³", 0.3)):              # colours of README Figure 6
         a, b = _contour(xl, y, rel, level)
-        ser.append(vk.line(a * 1e3, b * 1e3, role, name))
+        ser.append(vk.line(a * 1e3, b * 1e3, role, name, color=vk.ramp(f)))
     sig = info["sigma_x_um"]
     row = rel[int(np.argmin(np.abs(y - rp)))]
     lateral = vk.plot(f"Across the edge at the depth of the peak, {vk.num(rp * 1e3, 0)} nm", vk.axis("Lateral position (nm)", xl[0] * 1e3, xl[-1] * 1e3),
