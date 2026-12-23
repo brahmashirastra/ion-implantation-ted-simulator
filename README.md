@@ -15,7 +15,10 @@ $`Dt`$. Implant damage holds a larger interstitial supersaturation at the lower 
 the boron further (ICF figure 8.35). Sets: diffusivity `icf`, TED `icf`.
 
 **Live demo:** [brahmashirastra.github.io/ion-implantation-ted-simulator](https://brahmashirastra.github.io/ion-implantation-ted-simulator/).
-Pyodide runs this package in the page; each panel calls one function of `implant_diffusion.interactive`.
+Pyodide runs this package in the page. Each tab calls one function of `implant_diffusion.views`; the Validation tab sets every
+published measurement beside the package, point by point.
+
+<p align="center"><img src="docs/figures/live_page.png" width="100%" alt="The live page: conditions, plot, deviation from measurements and results"></p>
 
 **Suite:** [oxidation](https://github.com/brahmashirastra/deal-grove-thermal-oxidation) ·
 implant (this repository) · [device](https://github.com/brahmashirastra/drift-diffusion-tcad).
@@ -413,13 +416,14 @@ of the field effect, oxidation itself (only its supersaturation and growth rate 
 src/implant_diffusion/            the library; no printing or plotting at import
 src/implant_diffusion/data/       parameter sets, provenance records, example recipes, reference/ (measurements and
                                   SUPREM-IV runs used only for comparison)
-src/implant_diffusion/interactive.py  plot functions for the notebooks and the live page (matplotlib inside them)
+src/implant_diffusion/interactive.py  plot functions for the notebooks (matplotlib inside them)
+src/implant_diffusion/views.py         curves and tables of the live page (no matplotlib); viewkit.py formats them
 src/implant_diffusion/paperstyle.py   figure settings, identical in the three repositories
 src/implant_diffusion/solvers/    finite-volume solver
 examples/                         YAML recipes (ICF figure 8.35 pair); notebooks/
 scripts/make_figures.py           every figure in docs/figures/ and the V5 text report
 scripts/make_demos.py             the three GIFs
-scripts/make_site.py              panels of the live page (site/panels.json)
+scripts/make_site.py              data files of the live page; its tabs and controls are in site_config.py
 site/                             live page, published by .github/workflows/pages.yml
 scripts/data/                     sourced numbers plotted but not computed (Stolk's printed supersaturations)
 scripts/legacy/                   the 13 standalone module scripts

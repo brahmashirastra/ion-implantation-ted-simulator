@@ -8,6 +8,26 @@ number was never tagged). The structure-file schema version is separate and stor
 
 ## [Unreleased]
 
+## [v0.0.2] - 2026-12-22
+
+### Added
+- `implant_diffusion.views`: one function per tab of the live page. Each returns curves, points, tables, validity and sources as a
+  plain dictionary, without matplotlib (`viewkit.py`, identical in the three repositories). `tests/test_views.py` holds
+  them to the notebook figures and the README.
+- Validation tab: Hofker 1975, the NIST SRM 2137 profile and, labelled as another code, two SUPREM-IV.GS anneals;
+  median and worst deviation per data set, then the selected set point by point.
+
+### Changed
+- Live page redesigned as a workbench: conditions, plot with the deviation from measurements, results, validity range and
+  sources. Tabs: implant and anneal, range and shape, Pearson, mask edge, diffusivity, two anneals, drive-in, solver and validation.
+  Export CSV, Copy link (conditions in the URL), Cite, and the Python call that gives the same result.
+- The page uses the palette, dash order and concentration map of the README figures; `tests/test_site.py` compares them.
+- The page opens with every tab already computed at build time (`site/defaults.json`) and recomputes with the package
+  once Pyodide has loaded. It no longer downloads matplotlib; fonts are served from `site/fonts/` (IBM Plex, OFL).
+- The page draws SUPREM-IV.GS's dry O2 profile from the silicon surface (21 nm down); the earlier figure also drew the
+  boron inside the grown oxide.
+- Refused combinations show the package's own reason.
+
 ## [v0.0.1] - 2026-12-20
 
 One release for the work first planned as three (branches v0.01 and v0.02, PRs #16 and #17, and the planned v0.03; D-50).

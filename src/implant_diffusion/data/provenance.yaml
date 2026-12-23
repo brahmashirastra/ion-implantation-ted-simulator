@@ -6,6 +6,7 @@ scan:
   python_exclude:
   - paperstyle.py
   - interactive.py
+  - views.py
   - units.py
   - provenance.py
   - typed.py
