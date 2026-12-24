@@ -27,6 +27,12 @@ number was never tagged). The structure-file schema version is separate and stor
 - The page draws SUPREM-IV.GS's dry O2 profile from the silicon surface (21 nm down); the earlier figure also drew the
   boron inside the grown oxide.
 - Refused combinations show the package's own reason.
+- Labels of horizontal lines sit below the line, clear of the marker's label.
+
+### Fixed
+- Implant and anneal: the depth grid now ends where the profile is 100 times below the background. It ended just below
+  the background before, which moved the junction by up to 2.8 % (boron, 20 keV, 10 s, 10¹⁷ cm⁻³); 610 conditions now
+  agree within 0.12 % with a deeper grid (own calculation, `tests/test_views.py`).
 
 ## [v0.0.1] - 2026-12-20
 

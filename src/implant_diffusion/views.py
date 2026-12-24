@@ -60,6 +60,7 @@ CONC, DEPTH = "Concentration (cm⁻³)", "Depth (nm)"
 SUPREM = "SUPREM-IV.GS"
 HEADROOM = 1.02          # axis limit over the largest drawn value
 PAST_JUNCTION = 1.35     # depth axis over the junction depth
+TAIL = 100               # the depth grid ends where the profile is this many times below the background
 ICF = "Plummer and Griffin 2023 (ICF)"
 HOFKER = "Hofker, Philips Res. Rep. Suppl. 8 (1975)"
 
@@ -84,11 +85,12 @@ def _duration(s):
 
 
 def _anneal(species, energy, dose, temp, seconds, ted, need_cm3):
-    """(x um, as-implanted, annealed, total Dt cm2, rp um, drp um) on a grid deep enough to fall below need_cm3."""
+    """(x um, as-implanted, annealed, total Dt cm2, rp um, drp um) on a grid deep enough to fall well below need_cm3,
+    so that the closed end of the grid does not move the junction."""
     rp, drp = range_statistics(species, energy)
     d = intrinsic_diffusivity(species, temp)
     depth = max(0.4, rp + 10.0 * drp, rp + 8.0 * math.sqrt(drp ** 2 + 2.0 * d * seconds * 1e8))
-    for _ in range(3):                          # deeper grid while the transient carries the tail past its end
+    for _ in range(6):                          # deeper grid while the transient carries the tail past its end
         x = np.linspace(0.0, depth, int(round(depth / max(0.001, depth / 1000.0))) + 1)
         c0, _ = build_implant_profile(x, species, energy, dose)
         if ted:
@@ -97,7 +99,7 @@ def _anneal(species, energy, dose, temp, seconds, ted, need_cm3):
         else:
             c, _ = diffuse(x, c0, d, seconds)
             info, dt = {"dt_enhanced_cm2": 0.0}, d * seconds
-        if c[-1] < need_cm3:
+        if TAIL * c[-1] < need_cm3:
             break
         depth += 6.0 * math.sqrt(dt) * 1e4
     return x, c0, c, dt, info, rp, drp

@@ -84,3 +84,12 @@ def test_refusals_are_returned_with_the_package_reason():
     assert "Pearson" in views.moments_to_shape(gamma=2.0, beta=3.5)["refusal"]
     with pytest.raises(TypeError):
         views.mask_edge(nonsense=1)
+
+
+def test_the_end_of_the_depth_grid_does_not_move_the_junction():
+    """Own calculation: the same anneal on a much deeper grid. The first case moved by 2.8 % before the grid was extended."""
+    for sp, energy, seconds in (("boron", 20.0, 10.0), ("phosphorus", 80.0, 600.0)):
+        nb = 1e17
+        near, deep = (views._anneal(sp, energy, 1e15, 1000.0, seconds, True, need) for need in (nb, nb * 1e-9))
+        a, b = (views.junction_depth_on_grid(r[0], r[2], nb) for r in (near, deep))
+        assert deep[0][-1] > near[0][-1] and a == pytest.approx(b, rel=2e-3)
